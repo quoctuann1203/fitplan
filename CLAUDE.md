@@ -46,7 +46,7 @@ scripts/                 # generate_exercise.py, validate_content.py, build_cont
 - `make test`   → `cd Packages/FitKit && swift test`
 - `make content` → validate + build nội dung vào FitContent/Resources
 - `make check`  → format + test (chạy trước mỗi commit)
-- Build app: `xcodebuild -scheme FitPlan -destination 'platform=iOS Simulator,name=iPhone 16' build`
+- Build app: `xcodebuild -scheme FitPlan -destination 'platform=iOS Simulator,name=iPhone 16,OS=18.6' build`
 
 ## Cách làm việc
 - Làm theo backlog tuần trong tài liệu; mỗi lần một nhóm việc nhỏ, chạy `make test` trước khi báo xong.

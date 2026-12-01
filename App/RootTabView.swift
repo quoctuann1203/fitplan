@@ -16,9 +16,11 @@ struct RootTabView: View {
 
     private func placeholder(_ title: String, systemImage: String) -> some View {
         NavigationStack {
-            ContentUnavailableView(title, systemImage: systemImage,
-                                   description: Text("Sắp có"))
-                .navigationTitle(title)
+            ContentUnavailableView(
+                title, systemImage: systemImage,
+                description: Text("Sắp có")
+            )
+            .navigationTitle(title)
         }
     }
 }
