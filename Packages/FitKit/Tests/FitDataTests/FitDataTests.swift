@@ -1,7 +1,225 @@
+import FitCore
+import Foundation
+import SwiftData
 import Testing
 
 @testable import FitData
 
-@Test func moduleLoads() {
-    #expect(Bool(true))
+private let day0 = Date(timeIntervalSince1970: 1_800_000_000)
+private func day(_ n: Int) -> Date { day0.addingTimeInterval(Double(n) * 86_400) }
+
+/// Each test gets a fresh in-memory store. The suite instance keeps the container alive:
+/// a `ModelContext` does not retain its container, so dropping it crashes SwiftData.
+@MainActor
+private protocol InMemoryStore {
+    var container: ModelContainer { get }
+}
+
+extension InMemoryStore {
+    var context: ModelContext { container.mainContext }
+}
+
+@MainActor
+@discardableResult
+private func referenceProfile(_ context: ModelContext) throws -> UserProfile {
+    try ProfileRepository(context: context).save(
+        sex: .male, ageYears: 26, heightCm: 168, programStartDate: day0, now: day0)
+}
+
+@Suite("Schema")
+@MainActor
+struct SchemaTests: InMemoryStore {
+    let container: ModelContainer
+
+    init() throws { container = try makeContainer(inMemory: true) }
+
+    @Test func migrationPlanHasOnlyV1() {
+        #expect(FitMigrationPlan.schemas.count == 1)
+        #expect(FitMigrationPlan.schemas.first == SchemaV1.self)
+        #expect(FitMigrationPlan.stages.isEmpty)
+        #expect(SchemaV1.versionIdentifier == Schema.Version(1, 0, 0))
+    }
+
+    @Test func inMemoryContainerStartsEmpty() throws {
+        #expect(try context.fetchCount(FetchDescriptor<UserProfile>()) == 0)
+        #expect(try context.fetchCount(FetchDescriptor<BodyMeasurement>()) == 0)
+        #expect(try context.fetchCount(FetchDescriptor<FitnessTest>()) == 0)
+    }
+
+    @Test func enumsRoundTripThroughRawStorage() throws {
+        let profile = try referenceProfile(context)
+        profile.sex = .female
+        #expect(profile.sexRaw == "female")
+        #expect(profile.sex == .female)
+    }
+}
+
+@Suite("ProfileRepository")
+@MainActor
+struct ProfileRepositoryTests: InMemoryStore {
+    let container: ModelContainer
+
+    init() throws { container = try makeContainer(inMemory: true) }
+
+    @Test func currentIsNilBeforeOnboarding() throws {
+        #expect(try ProfileRepository(context: context).current() == nil)
+    }
+
+    @Test func saveCreatesProfile() throws {
+        try referenceProfile(context)
+
+        // Visible from a separate context → it was saved, not just inserted.
+        let other = ModelContext(container)
+        let profile = try #require(try ProfileRepository(context: other).current())
+        #expect(profile.sex == .male)
+        #expect(profile.ageYears == 26)
+        #expect(profile.heightCm == 168)
+        #expect(profile.programStartDate == day0)
+    }
+
+    @Test func saveTwiceUpdatesSingleProfile() throws {
+        let repo = ProfileRepository(context: context)
+        let first = try referenceProfile(context)
+        let second = try repo.save(
+            sex: .male, ageYears: 27, heightCm: 169, programStartDate: day(7), now: day(7))
+
+        #expect(first.id == second.id)
+        #expect(try context.fetchCount(FetchDescriptor<UserProfile>()) == 1)
+        #expect(try repo.current()?.ageYears == 27)
+        #expect(try repo.current()?.createdAt == day0)
+    }
+
+    @Test func saveRejectsInvalidInput() throws {
+        let repo = ProfileRepository(context: context)
+        #expect(throws: FormulaError.outOfRange(field: "ageYears")) {
+            try repo.save(sex: .male, ageYears: 5, heightCm: 168, programStartDate: day0, now: day0)
+        }
+        #expect(throws: FormulaError.notPositive(field: "heightCm")) {
+            try repo.save(sex: .male, ageYears: 26, heightCm: 0, programStartDate: day0, now: day0)
+        }
+        #expect(try repo.current() == nil)
+    }
+}
+
+@Suite("MeasurementRepository")
+@MainActor
+struct MeasurementRepositoryTests: InMemoryStore {
+    let container: ModelContainer
+
+    init() throws { container = try makeContainer(inMemory: true) }
+
+    @Test func storesBodyFatAtMeasurementTime() throws {
+        let profile = try referenceProfile(context)
+        let repo = MeasurementRepository(context: context)
+
+        let m = try repo.addMeasurement(
+            kind: .baseline, date: day0, weightKg: 69, waistCm: 84, neckCm: 37, profile: profile)
+        let bodyFat = try #require(m.bodyFatPercent)
+        #expect(abs(bodyFat - 18.1) <= 0.05)
+
+        // Changing the profile later does not rewrite the stored value.
+        profile.heightCm = 180
+        #expect(try repo.baselineMeasurement()?.bodyFatPercent == bodyFat)
+    }
+
+    @Test func rejectsInvalidMeasurementWithoutSaving() throws {
+        let profile = try referenceProfile(context)
+        let repo = MeasurementRepository(context: context)
+
+        #expect(throws: FormulaError.inconsistentCircumferences) {
+            try repo.addMeasurement(
+                kind: .weekly, date: day0, weightKg: 69, waistCm: 30, neckCm: 37, profile: profile)
+        }
+        #expect(throws: FormulaError.notPositive(field: "weightKg")) {
+            try repo.addMeasurement(
+                kind: .weekly, date: day0, weightKg: 0, waistCm: 84, neckCm: 37, profile: profile)
+        }
+        #expect(try repo.measurements().isEmpty)
+    }
+
+    @Test func femaleMeasurementNeedsHip() throws {
+        let profile = try ProfileRepository(context: context).save(
+            sex: .female, ageYears: 26, heightCm: 165, programStartDate: day0, now: day0)
+        let repo = MeasurementRepository(context: context)
+
+        #expect(throws: FormulaError.missingHip) {
+            try repo.addMeasurement(
+                kind: .baseline, date: day0, weightKg: 58, waistCm: 70, neckCm: 32,
+                profile: profile)
+        }
+        let m = try repo.addMeasurement(
+            kind: .baseline, date: day0, weightKg: 58, waistCm: 70, neckCm: 32, hipCm: 95,
+            profile: profile)
+        #expect(m.hipCm == 95)
+    }
+
+    @Test func queriesOrderAndFilterByKind() throws {
+        let profile = try referenceProfile(context)
+        let repo = MeasurementRepository(context: context)
+
+        // Inserted out of order on purpose.
+        try repo.addMeasurement(
+            kind: .weekly, date: day(14), weightKg: 68, waistCm: 82, neckCm: 37, profile: profile)
+        try repo.addMeasurement(
+            kind: .baseline, date: day0, weightKg: 69, waistCm: 84, neckCm: 37, profile: profile)
+        try repo.addMeasurement(
+            kind: .weekly, date: day(7), weightKg: 68.5, waistCm: 83, neckCm: 37, profile: profile)
+
+        #expect(try repo.measurements().map(\.date) == [day0, day(7), day(14)])
+        #expect(try repo.latestMeasurement()?.date == day(14))
+        #expect(try repo.latestMeasurement(kind: .baseline)?.date == day0)
+        #expect(try repo.latestMeasurement(kind: .final) == nil)
+        #expect(try repo.baselineMeasurement()?.weightKg == 69)
+    }
+
+    @Test func deleteRemovesMeasurement() throws {
+        let profile = try referenceProfile(context)
+        let repo = MeasurementRepository(context: context)
+        let m = try repo.addMeasurement(
+            kind: .weekly, date: day0, weightKg: 69, waistCm: 84, neckCm: 37, profile: profile)
+
+        try repo.delete(m)
+        #expect(try repo.measurements().isEmpty)
+    }
+
+    @Test func fitnessTestsStoredInDateOrder() throws {
+        let repo = MeasurementRepository(context: context)
+        try repo.addFitnessTest(
+            kind: .final, date: day(84), pushUps: 30, squatsIn60s: 50, plankSeconds: 90)
+        try repo.addFitnessTest(
+            kind: .baseline, date: day0, pushUps: 15, squatsIn60s: 35, plankSeconds: 45)
+
+        let tests = try repo.fitnessTests()
+        #expect(tests.map(\.kind) == [.baseline, .final])
+        #expect(tests.last?.pushUps == 30)
+    }
+
+    @Test func fitnessTestRejectsNegativeValues() throws {
+        let repo = MeasurementRepository(context: context)
+        #expect(throws: FormulaError.outOfRange(field: "plankSeconds")) {
+            try repo.addFitnessTest(
+                kind: .baseline, date: day0, pushUps: 10, squatsIn60s: 30, plankSeconds: -1)
+        }
+        #expect(try repo.fitnessTests().isEmpty)
+    }
+}
+
+@Suite("SampleData")
+@MainActor
+struct SampleDataTests: InMemoryStore {
+    let container = SampleData.makePreviewContainer()
+
+    @Test func previewContainerHasReferenceUser() throws {
+        let profile = try #require(try ProfileRepository(context: context).current())
+        #expect(profile.sex == .male)
+        #expect(profile.ageYears == 26)
+        #expect(profile.heightCm == 168)
+
+        let baseline = try #require(
+            try MeasurementRepository(context: context).baselineMeasurement())
+        #expect(baseline.weightKg == 69)
+        #expect(baseline.waistCm == 84)
+        #expect(baseline.neckCm == 37)
+        #expect(try MeasurementRepository(context: context).fitnessTests().count == 1)
+    }
 }
