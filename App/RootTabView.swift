@@ -1,3 +1,4 @@
+import FitData
 import SwiftUI
 
 struct RootTabView: View {
@@ -27,4 +28,5 @@ struct RootTabView: View {
 
 #Preview {
     RootTabView()
+        .modelContainer(SampleData.makePreviewContainer())
 }
