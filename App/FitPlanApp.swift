@@ -7,7 +7,7 @@ struct FitPlanApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootTabView()
+            RootTabView(content: container.content)
         }
         .modelContainer(container.modelContainer)
     }

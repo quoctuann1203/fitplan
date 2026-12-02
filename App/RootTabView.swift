@@ -1,13 +1,27 @@
 // Mẫu: thanh tab gốc (4 tab cố định). Các tab chưa làm dùng mẫu A với FitEmptyState.
+// App ghép điều hướng giữa các Feature: Hôm nay / Lịch → chi tiết buổi (Workout) → động tác
+// (Library); Thư viện mở từ tab Lịch. Không có tab Thư viện.
+import FitContent
 import FitData
 import FitDesign
+import FitFeatureLibrary
 import FitFeatureOnboarding
+import FitFeatureSchedule
 import FitFeatureSettings
+import FitFeatureToday
+import FitFeatureWorkout
 import SwiftData
 import SwiftUI
 
 struct RootTabView: View {
     enum Tab: Hashable { case today, schedule, progress, settings }
+
+    @State private var content: Result<ContentBundle, Error>
+    @Environment(\.modelContext) private var modelContext
+
+    init(content: Result<ContentBundle, Error>) {
+        _content = State(initialValue: content)
+    }
 
     @State private var tab: Tab = {
         #if DEBUG
@@ -30,16 +44,16 @@ struct RootTabView: View {
 
     var body: some View {
         TabView(selection: $tab) {
-            ComingSoonTab(
-                title: "Hôm nay", systemImage: FitIcon.today,
-                message: "Buổi tập hôm nay sẽ hiện ở đây, kèm video hướng dẫn từng động tác."
-            )
+            withContent(title: "Hôm nay") { content in
+                TodayRootView(content: content) { workout(id: $0, content: content) }
+            }
             .tabItem { Label("Hôm nay", systemImage: FitIcon.today) }
             .tag(Tab.today)
-            ComingSoonTab(
-                title: "Lịch", systemImage: FitIcon.schedule,
-                message: "Lịch 12 tuần theo những ngày bạn đã chọn sẽ hiện ở đây."
-            )
+            withContent(title: "Lịch") { content in
+                ScheduleRootView(
+                    content: content, workoutDestination: { workout(id: $0, content: content) },
+                    libraryDestination: { AnyView(LibraryRootView(content: content)) })
+            }
             .tabItem { Label("Lịch", systemImage: FitIcon.schedule) }
             .tag(Tab.schedule)
             ComingSoonTab(
@@ -55,6 +69,55 @@ struct RootTabView: View {
         .tint(FitColor.accent)
         .fullScreenCover(isPresented: .constant(needsOnboarding)) {
             OnboardingRootView()
+        }
+        .task(id: profiles.first?.id) { ensureEnrollment() }
+    }
+
+    // MARK: Composition
+
+    /// Session detail; its exercise rows push the Library's exercise detail.
+    private func workout(id: UUID, content: ContentBundle) -> AnyView {
+        AnyView(
+            WorkoutRootView(workoutID: id, content: content) { exerciseID in
+                AnyView(LibraryRootView(content: content, exerciseID: exerciseID))
+            })
+    }
+
+    /// The tab's feature, or an error state with retry when the bundled content did not load.
+    @ViewBuilder
+    private func withContent(
+        title: String, @ViewBuilder _ build: (ContentBundle) -> some View
+    ) -> some View {
+        switch content {
+        case .success(let bundle):
+            build(bundle)
+        case .failure:
+            NavigationStack {
+                FitErrorState(
+                    "Không đọc được nội dung bài tập",
+                    message: "Dữ liệu bài tập trong app bị lỗi. Bạn thử lại nhé."
+                ) {
+                    content = Result { try ContentBundle.bundled() }
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(FitColor.background)
+                .navigationTitle(title)
+            }
+        }
+    }
+
+    /// A profile without a program (just finished onboarding, or created before programs
+    /// existed) gets the default program from its start date.
+    private func ensureEnrollment() {
+        guard let profile = profiles.first,
+            let program = try? content.get().defaultProgram
+        else { return }
+        do {
+            try EnrollmentRepository(context: modelContext).ensureEnrollment(
+                program: program, profile: profile, now: .now, calendar: .current)
+        } catch {
+            // Invalid saved preferences: Today and Lịch show their empty state instead.
+            assertionFailure("Could not create the program schedule: \(error)")
         }
     }
 }
@@ -75,16 +138,20 @@ private struct ComingSoonTab: View {
     }
 }
 
+private let previewContent = Result { try ContentBundle.bundled() }
+
 #Preview("Onboarding (chưa có hồ sơ)") {
-    RootTabView().modelContainer(try! makeContainer(inMemory: true))  // Preview only.
+    // Preview only.
+    RootTabView(content: previewContent).modelContainer(try! makeContainer(inMemory: true))
 }
 #Preview("Light") {
-    RootTabView().modelContainer(SampleData.makePreviewContainer())
+    RootTabView(content: previewContent).modelContainer(SampleData.makePreviewContainer())
 }
 #Preview("Dark") {
-    RootTabView().modelContainer(SampleData.makePreviewContainer()).preferredColorScheme(.dark)
+    RootTabView(content: previewContent).modelContainer(SampleData.makePreviewContainer())
+        .preferredColorScheme(.dark)
 }
 #Preview("A11y 3") {
-    RootTabView().modelContainer(SampleData.makePreviewContainer())
+    RootTabView(content: previewContent).modelContainer(SampleData.makePreviewContainer())
         .dynamicTypeSize(.accessibility3)
 }

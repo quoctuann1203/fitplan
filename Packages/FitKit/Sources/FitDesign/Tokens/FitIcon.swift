@@ -46,4 +46,17 @@ public enum FitIcon {
     public static let retry = "arrow.clockwise"
     /// "from → to" in goals.
     public static let towards = "arrow.right"
+
+    // Library and schedule
+    public static let library = "books.vertical"
+    public static let filter = "line.3.horizontal.decrease.circle"
+    public static let filterActive = "line.3.horizontal.decrease.circle.fill"
+    public static let walk = "figure.walk"
+    public static let stretch = "figure.flexibility"
+    public static let breathing = "wind"
+    public static let mistake = "exclamationmark.circle"
+    public static let fix = "checkmark.circle"
+    public static let easier = "tortoise"
+    public static let harder = "hare"
+    public static let equipment = "dumbbell"
 }

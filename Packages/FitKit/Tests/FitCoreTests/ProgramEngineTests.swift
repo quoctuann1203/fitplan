@@ -181,6 +181,34 @@ struct ProgramOutlineTests {
         return (exercises, finisher)
     }
 
+    @Test func titlesAndRanges() throws {
+        let program = try homeRecomp()
+        #expect(program.title(for: try workout(week: 1, template: "fullbody-a")) == "Toàn thân A")
+        #expect(
+            program.title(for: try workout(week: 4, template: "fullbody-c")) == "Kiểm tra thể lực")
+        #expect(
+            program.title(for: try workout(week: 12, template: "fullbody-c"))
+                == "Kiểm tra cuối chương trình")
+        #expect(ProgramDefinition.Range(min: 8, max: 12).closed == 8...12)
+        #expect(ProgramDefinition.Range(min: 12, max: 8).closed == 8...12)
+    }
+
+    @Test func exerciseCountPerKind() throws {
+        let program = try homeRecomp()
+        let strength = try engine.outline(
+            for: workout(week: 1, template: "fullbody-a"), program: program, sessionMinutes: 45,
+            canDo: { _ in true })
+        #expect(strength.exerciseCount == 5)
+        let cardio = try engine.outline(
+            for: workout(week: 1, template: "cardio-z2", days: 4), program: program,
+            sessionMinutes: 45, canDo: { _ in true })
+        #expect(cardio.exerciseCount == 1)
+        let test = try engine.outline(
+            for: workout(week: 4, template: "fullbody-c"), program: program, sessionMinutes: 45,
+            canDo: { _ in true })
+        #expect(test.exerciseCount == 4)
+    }
+
     @Test func foundationIsBodyweightWithPhaseTargets() throws {
         let outline = try engine.outline(
             for: workout(week: 1, template: "fullbody-a"), program: homeRecomp(),

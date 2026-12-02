@@ -181,3 +181,26 @@ func progressionChainsHaveNoLoops(direction: String) throws {
         }
     }
 }
+
+@Test func bundleHasDefaultProgramAndOutlinesIt() throws {
+    let content = try ContentBundle.bundled()
+    let program = try #require(content.defaultProgram)
+    var calendar = Calendar(identifier: .gregorian)
+    calendar.timeZone = try #require(TimeZone(identifier: "Asia/Ho_Chi_Minh"))
+    let start = try #require(calendar.date(from: DateComponents(year: 2026, month: 12, day: 7)))
+    var prefs = TrainingPreferences.defaults
+    prefs.equipment = []
+    let first = try #require(
+        try ProgramEngine().schedule(
+            program: program, preferences: prefs, startDate: start, calendar: calendar
+        ).first)
+    let outline = try content.outline(for: first, program: program, preferences: prefs)
+    guard case .strength(let exercises, _) = outline.main else {
+        Issue.record("expected strength")
+        return
+    }
+    // No equipment: nothing that needs a dumbbell or band.
+    #expect(!exercises.isEmpty)
+    #expect(
+        exercises.allSatisfy { content.exercises.canDo($0.exerciseID, with: []) })
+}
