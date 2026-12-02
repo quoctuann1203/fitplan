@@ -52,7 +52,7 @@ Khi duyệt mỗi động tác, xem:
 
 ## Video hướng dẫn
 
-Mỗi động tác có `"video": {"youtube": "<link>", "credit": "<kênh>"}`, phát trong app bằng `ExerciseVideoPlayer` (docs/design-system.md mục 5b). Cả 25 link đã được kiểm qua oEmbed của YouTube (video công khai, cho nhúng); validator kiểm link đúng dạng YouTube. Ưu tiên kênh PureGym khi có đúng động tác, còn lại là các thư viện bài tập (Horton Barbell, NASM, Travis Tarrant, LLL Exercise Library…).
+Mỗi động tác bắt buộc có `"video": {"youtube": "<link>", "credit": "<kênh>"}` (thiếu thì validator báo lỗi, không build được), phát trong app bằng `ExerciseVideoPlayer` (docs/design-system.md mục 5b). Cả 25 link đã được kiểm qua oEmbed của YouTube (video công khai, cho nhúng); validator kiểm link đúng dạng YouTube. Ưu tiên kênh PureGym khi có đúng động tác, còn lại là các thư viện bài tập (Horton Barbell, NASM, Travis Tarrant, LLL Exercise Library…).
 
 | Động tác | Video | Kênh |
 | --- | --- | --- |

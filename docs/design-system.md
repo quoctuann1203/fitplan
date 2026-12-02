@@ -159,7 +159,7 @@ Mỗi màn PHẢI thuộc đúng một mẫu dưới đây.
 
 ## 5b. Video động tác
 
-- Không tự quay/vẽ ảnh động tác. Mỗi động tác trỏ tới một video YouTube đã duyệt: trong `content/exercises/<id>.json`: `"video": { "youtube": "<link hoặc id>", "credit": "<kênh>", "start": 10, "end": 45 }` (`start`/`end` tuỳ chọn; không có `start` thì lấy `?t=` trong link). Đọc bằng `Exercise.video?.youTubeVideo`. `FitCore.YouTubeVideo(link:)` đọc mọi dạng link (youtu.be, watch, shorts, embed).
+- Không tự quay/vẽ ảnh động tác. Mỗi động tác **bắt buộc** có một video YouTube (validator báo lỗi nếu thiếu): trong `content/exercises/<id>.json`: `"video": { "youtube": "<link hoặc id>", "credit": "<kênh>", "start": 10, "end": 45 }` (`start`/`end` tuỳ chọn; không có `start` thì lấy `?t=` trong link). Đọc bằng `Exercise.video.youTubeVideo` (nil chỉ khi link sai dạng). `FitCore.YouTubeVideo(link:)` đọc mọi dạng link (youtu.be, watch, shorts, embed).
 - Phát bằng player `youtube-nocookie.com` nhúng trong trang có origin `https://<bundle id>` (YouTube từ chối nhúng không có Referer, lỗi 153). Không tự tải video khi chưa bấm.
 - Ghi nguồn (kênh) dưới video. Video bị chặn nhúng/không mạng: người dùng vẫn có "Mở YouTube".
 - Quyền (thông báo, camera): màn giải thích ngắn (mẫu E) trước khi hệ thống hỏi; bị từ chối thì app vẫn dùng được và có nút mở Cài đặt.

@@ -94,9 +94,7 @@ def youtube_id(link):
 
 
 def video_errors(ex, path):
-    video = ex.get("video")
-    if video is None:
-        return []
+    video = ex["video"]  # Required by the schema, checked before this runs.
     errors = []
     if youtube_id(video["youtube"]) is None:
         errors.append(f"{path}: video.youtube '{video['youtube']}' is not a YouTube link")
@@ -150,8 +148,7 @@ def main():
     for e in errors:
         print("error:", e, file=sys.stderr)
     reviewed = sum(ex.get("reviewed") is True for ex in exercises.values())
-    videos = sum("video" in ex for ex in exercises.values())
-    print(f"{len(exercises)} exercises, {reviewed} reviewed, {videos} with video, {len(errors)} errors")
+    print(f"{len(exercises)} exercises, {reviewed} reviewed, {len(errors)} errors")
     sys.exit(1 if errors else 0)
 
 

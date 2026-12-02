@@ -62,6 +62,6 @@ public struct Exercise: Codable, Hashable, Identifiable, Sendable {
     public let mistakes: [Mistake]
     public let easier: String?
     public let harder: String?
-    /// Demo video; nil until one is chosen and reviewed.
-    public let video: Video?
+    /// Demo video. Required: the app has no other media for an exercise.
+    public let video: Video
 }

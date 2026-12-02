@@ -23,7 +23,9 @@ private func sourceExercises() throws -> [Exercise] {
 }
 
 private func fixture(
-    easier: String? = nil, formatVersion: Int = 1, videoJSON: String? = nil
+    easier: String? = nil, formatVersion: Int = 1,
+    videoJSON: String? =
+        #"{"youtube": "https://youtu.be/IODxDxX7oi4", "credit": "Calisthenicmovement"}"#
 ) -> Data {
     let easierJSON = easier.map { "\"\($0)\"" } ?? "null"
     let video = videoJSON.map { ", \"video\": \($0)" } ?? ""
@@ -52,9 +54,10 @@ private func fixture(
     #expect(catalog.easier(than: pushUp) == nil)  // not in catalog
 }
 
-@Test func videoIsOptional() throws {
-    let catalog = try ExerciseCatalog(data: fixture())
-    #expect(catalog.exercise(id: "push-up")?.video == nil)
+@Test func catalogRejectsExerciseWithoutVideo() {
+    #expect(throws: DecodingError.self) {
+        try ExerciseCatalog(data: fixture(videoJSON: nil))
+    }
 }
 
 @Test func videoDecodesAndClips() throws {
@@ -63,7 +66,7 @@ private func fixture(
             videoJSON:
                 #"{"youtube": "https://youtu.be/IODxDxX7oi4?t=12", "end": 60, "credit": "Calisthenicmovement"}"#
         ))
-    let video = try #require(catalog.exercise(id: "push-up")?.video)
+    let video = try #require(catalog.exercise(id: "push-up")).video
     #expect(video.credit == "Calisthenicmovement")
     let parsed = try #require(video.youTubeVideo)
     #expect(parsed.id == "IODxDxX7oi4")
@@ -77,13 +80,13 @@ private func fixture(
             videoJSON:
                 #"{"youtube": "https://youtu.be/IODxDxX7oi4?t=12", "start": 5, "credit": "x"}"#
         ))
-    #expect(catalog.exercise(id: "push-up")?.video?.youTubeVideo?.startSeconds == 5)
+    #expect(catalog.exercise(id: "push-up")?.video.youTubeVideo?.startSeconds == 5)
 }
 
 @Test func invalidVideoLinkGivesNoVideo() throws {
     let catalog = try ExerciseCatalog(
         data: fixture(videoJSON: #"{"youtube": "https://vimeo.com/123", "credit": "x"}"#))
-    #expect(catalog.exercise(id: "push-up")?.video?.youTubeVideo == nil)
+    #expect(catalog.exercise(id: "push-up")?.video.youTubeVideo == nil)
 }
 
 @Test func catalogRejectsUnknownFormat() {
@@ -104,15 +107,13 @@ private func fixture(
         for link in [exercise.easier, exercise.harder].compactMap({ $0 }) {
             #expect(ids.contains(link) && link != exercise.id, "\(exercise.id) → \(link)")
         }
-        if let video = exercise.video {
-            #expect(video.youTubeVideo != nil, "\(exercise.id) video link")
-            #expect(!video.credit.isEmpty, "\(exercise.id) video credit")
-        }
+        #expect(exercise.video.youTubeVideo != nil, "\(exercise.id) video link")
+        #expect(!exercise.video.credit.isEmpty, "\(exercise.id) video credit")
     }
 }
 
 @Test func everySourceExerciseHasADistinctVideo() throws {
-    let ids = try sourceExercises().compactMap { $0.video?.youTubeVideo?.id }
+    let ids = try sourceExercises().compactMap { $0.video.youTubeVideo?.id }
     #expect(ids.count == 25)
     #expect(Set(ids).count == ids.count)
 }
