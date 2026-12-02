@@ -1,6 +1,8 @@
-// Mẫu: B (Danh sách) — tab Lịch: NavigationStack, large title, List insetGrouped,
-// mỗi tuần chương trình một section, hàng WorkoutRow có chip trạng thái / Deload / Test.
-// Mở thẳng ở tuần hiện tại. Toolbar có nút mở Thư viện (push trong stack của tab này).
+// Tab Lịch: NavigationStack, large title, chọn chế độ xem (segmented) dưới thanh điều hướng.
+// - Lộ trình (mẫu A, mặc định): thẻ tóm tắt "Ngày x/84" + vòng buổi xong, rồi lưới DayCell
+//   7 ô/tuần × 12 tuần. Ô có buổi → chi tiết buổi; ngày nghỉ không bấm được.
+// - Danh sách (mẫu B): List insetGrouped, mỗi tuần một section, WorkoutRow có chip.
+// Cả hai mở ở tuần hiện tại. Toolbar có nút mở Thư viện (push trong stack của tab này).
 import FitContent
 import FitCore
 import FitData
@@ -13,6 +15,7 @@ public struct ScheduleRootView: View {
     private let content: ContentBundle
     private let workoutDestination: (UUID) -> AnyView
     private let libraryDestination: () -> AnyView
+    @State private var mode: Mode = .grid
     @Query(
         filter: #Predicate<Enrollment> { $0.statusRaw == "active" },
         sort: \Enrollment.createdAt, order: .reverse)
@@ -36,9 +39,20 @@ public struct ScheduleRootView: View {
                 if let enrollment = enrollments.first,
                     let program = content.programs.program(id: enrollment.programID)
                 {
-                    ScheduleList(
-                        enrollment: enrollment, program: program, catalog: content.exercises,
-                        workoutDestination: workoutDestination)
+                    Group {
+                        switch mode {
+                        case .grid:
+                            ProgramGrid(
+                                enrollment: enrollment, program: program,
+                                workoutDestination: workoutDestination)
+                        case .list:
+                            ScheduleList(
+                                enrollment: enrollment, program: program,
+                                catalog: content.exercises,
+                                workoutDestination: workoutDestination)
+                        }
+                    }
+                    .safeAreaInset(edge: .top, spacing: 0) { modePicker }
                 } else {
                     FitEmptyState(
                         "Chưa có lịch tập", systemImage: FitIcon.schedule,
@@ -58,6 +72,169 @@ public struct ScheduleRootView: View {
                     }
                 }
             }
+        }
+    }
+}
+
+extension ScheduleRootView {
+    enum Mode: Hashable { case grid, list }
+
+    private var modePicker: some View {
+        Picker("Chế độ xem", selection: $mode) {
+            Text("Lộ trình").tag(Mode.grid)
+            Text("Danh sách").tag(Mode.list)
+        }
+        .pickerStyle(.segmented)
+        .padding(.horizontal, FitSpacing.l)
+        .padding(.bottom, FitSpacing.s)
+        .frame(maxWidth: .infinity)
+        .background(FitColor.background)
+    }
+}
+
+/// Day 1…84: a summary card, then one row of seven `DayCell`s per program week.
+private struct ProgramGrid: View {
+    let enrollment: Enrollment
+    let program: ProgramDefinition
+    let workoutDestination: (UUID) -> AnyView
+
+    private let calendar = Calendar.current
+    @State private var didScroll = false
+
+    var body: some View {
+        let today = Date.now
+        let days = enrollment.programDays(calendar: calendar)
+        let weeks = Dictionary(grouping: days, by: \.week)
+        let currentWeek = enrollment.week(containing: today, calendar: calendar)
+        ScrollViewReader { proxy in
+            FitScreen {
+                summary(today: today)
+                ForEach(weeks.keys.sorted(), id: \.self) { week in
+                    weekRow(
+                        week, days: weeks[week] ?? [], today: today, current: week == currentWeek
+                    )
+                    .id(week)
+                }
+            }
+            .task {
+                // Open at this week once, with the week before it on top for context.
+                guard !didScroll, currentWeek > 2 else { return }
+                didScroll = true
+                proxy.scrollTo(currentWeek - 1, anchor: .top)
+            }
+        }
+    }
+
+    // MARK: Summary
+
+    private func summary(today: Date) -> some View {
+        let workouts = enrollment.workouts
+        let done = workouts.filter { $0.status == .completed }.count
+        let left = workouts.filter { $0.status == .planned }.count
+        let start = calendar.startOfDay(for: enrollment.startDate)
+        let day = enrollment.dayNumber(of: today, calendar: calendar)
+        let week = enrollment.week(containing: today, calendar: calendar)
+        let phase = program.week(week).flatMap { program.phase(id: $0.phase) }
+        let status: String =
+            if today < start {
+                "Bắt đầu \(FitFormat.day(start, calendar: calendar))"
+            } else if left == 0 {
+                "Đã xong lộ trình"
+            } else {
+                "Còn \(FitFormat.integer(left)) buổi"
+            }
+        return FitCard {
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: FitSpacing.l) {
+                    ring(done, of: workouts.count)
+                    summaryText(day: day, week: week, phase: phase, status: status)
+                }
+                VStack(alignment: .leading, spacing: FitSpacing.m) {
+                    ring(done, of: workouts.count)
+                    summaryText(day: day, week: week, phase: phase, status: status)
+                }
+            }
+        }
+    }
+
+    private func ring(_ done: Int, of total: Int) -> some View {
+        ProgressRing(
+            progress: total == 0 ? 0 : Double(done) / Double(total),
+            value: FitFormat.fraction(done, of: total), caption: "buổi",
+            accessibilityLabel: "Buổi tập đã xong trong lộ trình")
+    }
+
+    private func summaryText(
+        day: Int, week: Int, phase: ProgramDefinition.Phase?, status: String
+    ) -> some View {
+        VStack(alignment: .leading, spacing: FitSpacing.xs) {
+            Text(FitFormat.programDay(day, of: enrollment.dayCount))
+                .font(FitFont.metricValue)
+                .foregroundStyle(FitColor.textPrimary)
+            Text(
+                [FitFormat.week(week, of: program.weeks), phase?.name].compactMap { $0 }
+                    .joined(separator: " · ")
+            )
+            .font(FitFont.body)
+            .foregroundStyle(FitColor.textSecondary)
+            Text(status)
+                .font(FitFont.caption)
+                .foregroundStyle(FitColor.textSecondary)
+        }
+    }
+
+    // MARK: Weeks
+
+    private func weekRow(_ week: Int, days: [ProgramDay], today: Date, current: Bool)
+        -> some View
+    {
+        let phase = program.week(week).flatMap { program.phase(id: $0.phase) }?.name
+        let title = [FitFormat.week(week, of: program.weeks), phase, current ? "Tuần này" : nil]
+            .compactMap { $0 }.joined(separator: " · ")
+        return VStack(alignment: .leading, spacing: FitSpacing.s) {
+            // Title and Deload chip side by side; stacked when large text no longer fits.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: FitSpacing.s) { weekHeader(title, week: week, current: current) }
+                VStack(alignment: .leading, spacing: FitSpacing.xs) {
+                    weekHeader(title, week: week, current: current)
+                }
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityAddTraits(.isHeader)
+            HStack(spacing: FitSpacing.xs) {
+                ForEach(days) { day in cell(day, today: today) }
+            }
+        }
+        .padding(.top, FitSpacing.s)
+    }
+
+    @ViewBuilder private func weekHeader(_ title: String, week: Int, current: Bool) -> some View {
+        Text(title)
+            .font(FitFont.caption.weight(current ? .semibold : .regular))
+            .foregroundStyle(current ? FitColor.accent : FitColor.textSecondary)
+        if program.week(week)?.kind == .deload { FitChip(.deload).fixedSize() }
+    }
+
+    @ViewBuilder private func cell(_ day: ProgramDay, today: Date) -> some View {
+        let isToday = calendar.isDate(day.date, inSameDayAs: today)
+        if let workout = day.workout {
+            NavigationLink {
+                workoutDestination(workout.id)
+            } label: {
+                DayCell(number: day.number, status: status(workout, today: today), isToday: isToday)
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint(program.title(for: workout.planned))
+        } else {
+            DayCell(number: day.number, status: .rest, isToday: isToday)
+        }
+    }
+
+    private func status(_ workout: ScheduledWorkout, today: Date) -> DayCell.Status {
+        switch workout.progress(today: today, calendar: calendar) {
+        case .completed: .completed
+        case .missed: .missed
+        case .planned: workout.test != nil ? .test : .planned
         }
     }
 }

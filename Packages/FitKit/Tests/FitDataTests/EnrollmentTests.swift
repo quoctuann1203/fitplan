@@ -284,3 +284,52 @@ extension Array where Element: Hashable {
         return filter { seen.insert($0).inserted }
     }
 }
+
+@Suite("Program days")
+@MainActor
+struct ProgramDayTests {
+    let container: ModelContainer
+    var repo: EnrollmentRepository { EnrollmentRepository(context: container.mainContext) }
+
+    init() throws { container = try makeContainer(inMemory: true) }
+
+    @Test func eightyFourDaysWithSessionsOnTrainingDays() throws {
+        // Wednesday 2 Dec 2026, Mon/Wed/Fri.
+        let enrollment = try repo.enroll(
+            program: homeRecomp(), preferences: threeDays(), startDate: date(2026, 12, 2, hour: 20),
+            now: date(2026, 12, 2), calendar: vietnam)
+        let days = enrollment.programDays(calendar: vietnam)
+        #expect(days.count == 84)
+        #expect(days.first?.date == date(2026, 12, 2))
+        #expect(days.map(\.number) == Array(1...84))
+        #expect(days[6].week == 1)
+        #expect(days[7].week == 2)
+        #expect(days.last?.week == 12)
+        #expect(days.compactMap(\.workout).count == 36)
+        // Wed 2 (session), Thu 3 (rest), Fri 4 (session).
+        #expect(days[0].workout != nil)
+        #expect(days[1].workout == nil)
+        #expect(days[2].workout != nil)
+    }
+
+    @Test func dayNumberClamps() throws {
+        let enrollment = try repo.enroll(
+            program: homeRecomp(), preferences: threeDays(), startDate: date(2026, 12, 2),
+            now: date(2026, 12, 2), calendar: vietnam)
+        #expect(enrollment.dayNumber(of: date(2026, 12, 2, hour: 23), calendar: vietnam) == 1)
+        #expect(enrollment.dayNumber(of: date(2026, 12, 11), calendar: vietnam) == 10)
+        #expect(enrollment.dayNumber(of: date(2026, 11, 1), calendar: vietnam) == 1)
+        #expect(enrollment.dayNumber(of: date(2027, 6, 1), calendar: vietnam) == 84)
+    }
+
+    @Test func movedSessionShowsOnItsNewDay() throws {
+        let enrollment = try repo.enroll(
+            program: homeRecomp(), preferences: threeDays(), startDate: date(2026, 12, 2),
+            now: date(2026, 12, 2), calendar: vietnam)
+        let first = try #require(enrollment.sortedWorkouts.first)
+        first.date = date(2026, 12, 3)
+        let days = enrollment.programDays(calendar: vietnam)
+        #expect(days[0].workout == nil)
+        #expect(days[1].workout?.id == first.id)
+    }
+}

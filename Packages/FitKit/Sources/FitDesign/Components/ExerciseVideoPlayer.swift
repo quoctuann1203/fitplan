@@ -37,9 +37,15 @@ public struct ExerciseVideoPlayer: View {
     /// - Parameters:
     ///   - video: nil shows "Chưa có video hướng dẫn".
     ///   - title: exercise name, used for VoiceOver ("Phát video hướng dẫn Squat").
-    public init(video: FitVideo?, title: String) {
+    ///   - autoplays: loads and plays at once instead of waiting for a tap. Only in the
+    ///     Workout Player, where the person already pressed "Bắt đầu"; pair it with an
+    ///     embed URL from `embedURL(loopsMuted: true)`.
+    public init(video: FitVideo?, title: String, autoplays: Bool = false) {
         self.video = video
         self.title = title
+        #if canImport(UIKit) && canImport(WebKit)
+            _phase = State(initialValue: autoplays && video != nil ? .loading : .idle)
+        #endif
     }
 
     public var body: some View {

@@ -86,8 +86,28 @@ public enum FitFormat {
     }
     /// Appends "mỗi bên" to a target: "3 hiệp × 8–12 mỗi bên".
     public static func perSide(_ target: String) -> String { "\(target) mỗi\(unitSpace)bên" }
+    /// Single rep target in the player: "×12".
+    public static func reps(_ reps: Int) -> String { "×\(integer(reps))" }
+    /// "12 lần"
+    public static func times(_ count: Int) -> String { "\(integer(count))\(unitSpace)lần" }
+    /// "Hiệp 2/3"
+    public static func set(_ set: Int, of total: Int) -> String {
+        "Hiệp\(unitSpace)\(fraction(set, of: total))"
+    }
+    /// "Vòng 2/4"
+    public static func round(_ round: Int, of total: Int) -> String {
+        "Vòng\(unitSpace)\(fraction(round, of: total))"
+    }
+    /// "400–600 ml"
+    public static func milliliters(_ ml: ClosedRange<Int>) -> String {
+        "\(range(ml))\(unitSpace)ml"
+    }
     /// "60 giây"
     public static func seconds(_ seconds: Int) -> String { "\(seconds)\(unitSpace)giây" }
+    /// "Ngày 17/84"
+    public static func programDay(_ day: Int, of total: Int) -> String {
+        "Ngày\(unitSpace)\(fraction(day, of: total))"
+    }
     /// "Tuần 3/12"
     public static func week(_ week: Int, of total: Int) -> String {
         "Tuần\(unitSpace)\(fraction(week, of: total))"
@@ -104,6 +124,16 @@ public enum FitFormat {
     public static func minutes(_ minutes: Int) -> String { "\(minutes)\(unitSpace)phút" }
     /// "6 bài"
     public static func exerciseCount(_ count: Int) -> String { "\(count)\(unitSpace)bài" }
+
+    /// Session length for a MetricCard value: whole minutes, or seconds under a minute.
+    /// Pair with `durationUnit`: 44 → "44" "giây", 754 → "13" "phút".
+    public static func durationValue(_ seconds: TimeInterval) -> String {
+        let s = max(0, seconds)
+        return s < 60 ? integer(Int(s.rounded())) : integer(Int((s / 60).rounded()))
+    }
+    public static func durationUnit(_ seconds: TimeInterval) -> String {
+        max(0, seconds) < 60 ? "giây" : "phút"
+    }
 
     /// Countdown "m:ss": 90 → "1:30", 5 → "0:05". Rounds partial seconds up.
     public static func timer(_ seconds: TimeInterval) -> String {

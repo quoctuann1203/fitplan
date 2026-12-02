@@ -1,6 +1,6 @@
 // Mẫu: C (Chi tiết) — chi tiết buổi tập, push từ Hôm nay hoặc Lịch.
 // Thứ tự: thẻ buổi (thời lượng, số bài, chip) → ghi chú giảm tải → khởi động → bài chính → thả lỏng.
-// Chưa có BottomActionBar: nút "Bắt đầu" sẽ mở Workout Player (mẫu E) khi có.
+// BottomActionBar "Bắt đầu" mở Workout Player (mẫu E); xong buổi → màn hoàn thành + gợi ý ăn.
 import FitContent
 import FitCore
 import FitData
@@ -15,6 +15,7 @@ public struct WorkoutRootView: View {
     private let exerciseDestination: (String) -> AnyView
     @Query private var workouts: [ScheduledWorkout]
     @Query(sort: \UserProfile.createdAt) private var profiles: [UserProfile]
+    @Query(sort: \BodyMeasurement.date, order: .reverse) private var measurements: [BodyMeasurement]
 
     /// - Parameters:
     ///   - workoutID: `ScheduledWorkout.id`.
@@ -39,6 +40,7 @@ public struct WorkoutRootView: View {
                 WorkoutDetailView(
                     workout: workout, program: program, content: content,
                     preferences: profiles.first?.preferences ?? .defaults,
+                    nutrition: nutrition, profile: profiles.first,
                     exerciseDestination: exerciseDestination)
             } else {
                 FitEmptyState(
@@ -53,6 +55,22 @@ public struct WorkoutRootView: View {
                 #endif
             }
         }
+    }
+}
+
+extension WorkoutRootView {
+    /// Latest weight, and the full report when the profile and measurement allow it.
+    fileprivate var nutrition: NutritionInputs? {
+        guard let latest = measurements.first else { return nil }
+        let report = profiles.first.flatMap { profile in
+            try? BaselineReport(
+                metrics: BodyMetrics(
+                    sex: profile.sex,
+                    ageYears: profile.ageYears(at: .now, calendar: .current),
+                    weightKg: latest.weightKg, heightCm: profile.heightCm,
+                    waistCm: latest.waistCm, neckCm: latest.neckCm, hipCm: latest.hipCm))
+        }
+        return NutritionInputs(weightKg: latest.weightKg, report: report)
     }
 }
 

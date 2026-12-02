@@ -55,7 +55,7 @@ Dùng text style của hệ thống để theo Dynamic Type.
 `card 16` · `control 12` · `chip` = Capsule. Luôn dùng `.continuous`.
 
 ### Kích thước (`FitSize`)
-Vùng chạm tối thiểu 44×44 pt (`minTapTarget`). Nút chính cao tối thiểu 50 pt (`buttonHeight`), rộng full.
+Vùng chạm tối thiểu 44×44 pt (`minTapTarget`). Nút chính cao tối thiểu 50 pt (`buttonHeight`), rộng full. Cột icon trong danh sách `Label` rộng 28 pt (`iconColumn`, bọc `@ScaledMetric`) để chữ thẳng hàng.
 
 ### Định dạng số và ngày (`FitFormat`)
 Locale `vi_VN`: `69,0 kg`, `84 cm`, `18,1%`, `1.920 kcal`, ngày `T2, 8/12`, giờ `18:30`. Mọi chỗ hiển thị số đều đi qua `FitFormat`, không tự `String(format:)`.
@@ -106,6 +106,11 @@ SF Symbols, cỡ theo chữ bên cạnh. Bộ icon cố định:
 | Lỗi hay gặp / Cách sửa | exclamationmark.circle / checkmark.circle |
 | Bài dễ hơn / khó hơn | tortoise / hare |
 | Dụng cụ | dumbbell |
+| Tạm dừng / Bài trước / Bỏ qua (Workout Player) | pause.fill / backward.end.fill / forward.end.fill |
+| Thêm giờ nghỉ / Xong động tác | plus / checkmark |
+| Nước / Tinh bột (dinh dưỡng sau tập) | drop / leaf |
+| Âm thanh bật / tắt (Workout Player) | speaker.wave.2 / speaker.slash |
+| Ghi kết quả kiểm tra | square.and.pencil |
 Thêm icon mới thì bổ sung vào bảng này trước.
 
 ## 3. Component (module `FitDesign`)
@@ -124,12 +129,13 @@ Chỉ dùng những component này. Thiếu thì thêm vào `FitDesign` + `Desig
 | `BottomActionBar` | `safeAreaInset(edge: .bottom)` chứa 1 PrimaryButton (+ tối đa 1 SecondaryButton) |
 | `FitChip` | Nhãn capsule: Deload, Test, Hoàn thành, Bỏ lỡ |
 | `ProgressRing` | Vòng tiến độ (buổi trong tuần, % đạt mục tiêu) |
-| `CircularTimer` | Hẹn giờ nghỉ theo `endsAt`, số ở giữa dùng `metricHero` |
+| `CircularTimer` | Đếm ngược theo `endsAt` (nghỉ, hoặc động tác tính giờ trong Workout Player), số ở giữa dùng `metricHero`; nhãn, icon tuỳ chỉnh; `pausedRemaining` để đứng yên khi tạm dừng |
 | `WorkoutCard` | Thẻ buổi tập: tên, thời lượng, số bài, chip trạng thái |
 | `ExerciseRow` | Hàng động tác: ảnh nhỏ (hoặc ảnh video YouTube kèm huy hiệu ▶, hoặc SF Symbol accent cho động tác khởi động/thả lỏng không có trong thư viện), tên, hiệp × rep, chevron |
 | `WorkoutRow` | Hàng buổi tập trong List (mẫu B): "Hôm nay ·" (accent) + ngày, tên buổi, mô tả ngắn, FitChip trạng thái/Deload/Test |
+| `DayCell` | Ô một ngày trong lưới lộ trình Ngày 1…84: số ngày + symbol nhỏ (buổi tập / Test / ✓ / ✗). Xong: nền accent; hôm nay: viền accent; nghỉ: không nền, không icon. 7 ô một hàng, chữ chặn ở xxxLarge |
 | `FitStepList` | Các bước đánh số (số trong vòng tròn accent), chữ xuống dòng tự do — trong FitCard ở chi tiết động tác |
-| `ExerciseVideoPlayer` | Video YouTube 16:9, bo `card`: ảnh thu nhỏ + nút ▶ kính, bấm mới tải và phát tại chỗ; lỗi thì "Thử lại"; luôn có "Mở YouTube". Nhận `FitVideo` (tạo từ `FitCore.YouTubeVideo`) |
+| `ExerciseVideoPlayer` | Video YouTube 16:9, bo `card`: ảnh thu nhỏ + nút ▶ kính, bấm mới tải và phát tại chỗ (`autoplays: true` thì tải ngay — chỉ Workout Player); lỗi thì "Thử lại"; luôn có "Mở YouTube". Nhận `FitVideo` (tạo từ `FitCore.YouTubeVideo`) |
 | `MetricGauge` | Chỉ số trên thang màu (`Gauge` .accessoryLinear): nhãn, số, vùng đang ở (icon + chữ), hai đầu thang, chú thích |
 | `fitGlass(in:)` | Nền kính cho nút nhỏ nổi trên ảnh/video: Liquid Glass từ iOS 26, `ultraThinMaterial` ở iOS 17–18 |
 | `MeasurementField` | Ô nhập số có đơn vị, bàn phím decimalPad, nút Xong |
@@ -149,8 +155,8 @@ Mỗi màn PHẢI thuộc đúng một mẫu dưới đây.
 
 | Mẫu | Cấu trúc | Màn áp dụng |
 | --- | --- | --- |
-| **A. Tab gốc dạng thẻ** | NavigationStack, large title, `FitScreen` chứa các FitCard | Hôm nay, Tiến trình, Hồ sơ xuất phát, Kết quả |
-| **B. Danh sách** | NavigationStack, `List(.insetGrouped)`, hàng chuẩn có chevron, search nếu nhiều mục | Lịch, Thư viện, Cài đặt, Lịch sử buổi tập |
+| **A. Tab gốc dạng thẻ** | NavigationStack, large title, `FitScreen` chứa các FitCard | Hôm nay, Lịch (chế độ Lộ trình: lưới DayCell), Tiến trình, Hồ sơ xuất phát, Kết quả |
+| **B. Danh sách** | NavigationStack, `List(.insetGrouped)`, hàng chuẩn có chevron, search nếu nhiều mục | Lịch (chế độ Danh sách), Thư viện, Cài đặt, Lịch sử buổi tập |
 | **C. Chi tiết** | Push từ A/B, title inline, `FitScreen`, media ở đầu, BottomActionBar nếu có hành động | Chi tiết động tác, chi tiết buổi, so sánh ảnh |
 | **D. Nhập liệu (sheet)** | `.sheet`, NavigationStack, Huỷ trái / Lưu phải, `Form` insetGrouped dùng MeasurementField | Check-in tuần, sửa hồ sơ, dời buổi |
 | **E. Toàn màn hình tập trung** | `.fullScreenCover`, không tab bar, nút đóng (xmark) trái trên, nội dung giữa, BottomActionBar | Onboarding (màn chào + 4 bước), Workout Player, test thể lực, chụp ảnh |
@@ -170,7 +176,7 @@ Mỗi màn PHẢI thuộc đúng một mẫu dưới đây.
 ## 5b. Video động tác
 
 - Không tự quay/vẽ ảnh động tác. Mỗi động tác **bắt buộc** có một video YouTube (validator báo lỗi nếu thiếu): trong `content/exercises/<id>.json`: `"video": { "youtube": "<link hoặc id>", "credit": "<kênh>", "start": 10, "end": 45 }` (`start`/`end` tuỳ chọn; không có `start` thì lấy `?t=` trong link). Đọc bằng `Exercise.video.youTubeVideo` (nil chỉ khi link sai dạng). `FitCore.YouTubeVideo(link:)` đọc mọi dạng link (youtu.be, watch, shorts, embed).
-- Phát bằng player `youtube-nocookie.com` nhúng trong trang có origin `https://<bundle id>` (YouTube từ chối nhúng không có Referer, lỗi 153). Không tự tải video khi chưa bấm.
+- Phát bằng player `youtube-nocookie.com` nhúng trong trang có origin `https://<bundle id>` (YouTube từ chối nhúng không có Referer, lỗi 153). Không tự tải video khi chưa bấm — trừ Workout Player: người dùng đã bấm "Bắt đầu", nên video tự phát, tắt tiếng, lặp lại (`ExerciseVideoPlayer(autoplays: true)`, `embedURL(loopsMuted: true)`).
 - Ghi nguồn (kênh) dưới video. Video bị chặn nhúng/không mạng: người dùng vẫn có "Mở YouTube".
 - Quyền (thông báo, camera): màn giải thích ngắn (mẫu E) trước khi hệ thống hỏi; bị từ chối thì app vẫn dùng được và có nút mở Cài đặt.
 

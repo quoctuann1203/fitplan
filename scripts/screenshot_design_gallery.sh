@@ -10,7 +10,7 @@
 #   magick in.png -resize 50% -colors 256 PNG8:docs/screenshots/design-gallery/in.png
 set -euo pipefail
 APP=$1; OUT=$2; shift 2
-SECTIONS=(colors colors2 type spacing format icons card metrics metrics2 gauge buttons status timer timerDone workout workout2 exerciseRow workoutRow stepList media media2 field rpe steps states statesError comparison charts charts2)
+SECTIONS=(colors colors2 type spacing format icons card metrics metrics2 gauge buttons status timer timerDone workout workout2 exerciseRow workoutRow dayCell stepList media media2 field rpe steps states statesError comparison charts charts2)
 for pair in "$@"; do
   name=${pair%%:*}; D=${pair#*:}
   xcrun simctl install "$D" "$APP"

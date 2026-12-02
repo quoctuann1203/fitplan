@@ -69,8 +69,9 @@ public struct YouTubeVideo: Hashable, Sendable, Codable {
 
     /// Privacy-enhanced embed player: plays inline, no related videos from other channels,
     /// clipped to `startSeconds`…`endSeconds`. `origin` should be the page origin the player
-    /// is embedded in (the app's `https://<bundle id>`).
-    public func embedURL(origin: String? = nil) -> URL {
+    /// is embedded in (the app's `https://<bundle id>`). `loopsMuted` plays without sound and
+    /// starts over at the end (the Workout Player's demo).
+    public func embedURL(origin: String? = nil, loopsMuted: Bool = false) -> URL {
         var components = URLComponents()
         components.scheme = "https"
         components.host = "www.youtube-nocookie.com"
@@ -84,6 +85,13 @@ public struct YouTubeVideo: Hashable, Sendable, Codable {
         if let startSeconds { items.append(URLQueryItem(name: "start", value: "\(startSeconds)")) }
         if let endSeconds { items.append(URLQueryItem(name: "end", value: "\(endSeconds)")) }
         if let origin { items.append(URLQueryItem(name: "origin", value: origin)) }
+        if loopsMuted {
+            // A single video only loops when it is also its own playlist.
+            items += [
+                URLQueryItem(name: "mute", value: "1"), URLQueryItem(name: "loop", value: "1"),
+                URLQueryItem(name: "playlist", value: id),
+            ]
+        }
         components.queryItems = items
         return components.url!  // Every part is fixed or validated: id is [A-Za-z0-9_-]{11}.
     }
