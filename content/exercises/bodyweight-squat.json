@@ -1,7 +1,7 @@
 {
   "id": "bodyweight-squat",
   "name": "Bodyweight Squat",
-  "reviewed": false,
+  "reviewed": true,
   "pattern": "squat",
   "equipment": [],
   "muscles": [

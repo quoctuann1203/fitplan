@@ -1,7 +1,7 @@
 {
   "id": "knee-push-up",
   "name": "Knee Push-Up",
-  "reviewed": false,
+  "reviewed": true,
   "pattern": "push_horizontal",
   "equipment": [],
   "muscles": [

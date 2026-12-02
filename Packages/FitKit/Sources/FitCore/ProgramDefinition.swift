@@ -214,3 +214,19 @@ public struct ProgramDefinition: Codable, Hashable, Sendable, Identifiable {
         return ids
     }
 }
+
+extension ProgramDefinition.Range {
+    /// `min...max` as a Swift range (ends swapped if authored backwards).
+    public var closed: ClosedRange<Int> { Swift.min(min, max)...Swift.max(min, max) }
+}
+
+extension ProgramDefinition {
+    /// Name shown for a session: the template name, or the test it was replaced by.
+    public func title(for planned: PlannedWorkout) -> String {
+        switch planned.test {
+        case .checkpoint: "Kiểm tra thể lực"
+        case .final: "Kiểm tra cuối chương trình"
+        case nil: template(id: planned.templateID)?.name ?? planned.templateID
+        }
+    }
+}

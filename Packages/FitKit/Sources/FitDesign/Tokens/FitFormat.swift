@@ -76,6 +76,30 @@ public enum FitFormat {
     public static func setsSeconds(sets: Int, seconds: Int) -> String {
         "\(sets)\(unitSpace)hiệp × \(seconds)\(unitSpace)giây"
     }
+    /// "3 hiệp × 8–12" ("3 hiệp × 10" when the range is one value).
+    public static func setsReps(sets: Int, reps: ClosedRange<Int>) -> String {
+        "\(sets)\(unitSpace)hiệp × \(range(reps))"
+    }
+    /// "3 hiệp × 20–40 giây"
+    public static func setsSeconds(sets: Int, seconds: ClosedRange<Int>) -> String {
+        "\(sets)\(unitSpace)hiệp × \(range(seconds))\(unitSpace)giây"
+    }
+    /// Appends "mỗi bên" to a target: "3 hiệp × 8–12 mỗi bên".
+    public static func perSide(_ target: String) -> String { "\(target) mỗi\(unitSpace)bên" }
+    /// "60 giây"
+    public static func seconds(_ seconds: Int) -> String { "\(seconds)\(unitSpace)giây" }
+    /// "Tuần 3/12"
+    public static func week(_ week: Int, of total: Int) -> String {
+        "Tuần\(unitSpace)\(fraction(week, of: total))"
+    }
+    /// "2/3"
+    public static func fraction(_ value: Int, of total: Int) -> String { "\(value)/\(total)" }
+    /// "8–12", or "10" when both ends are equal.
+    public static func range(_ range: ClosedRange<Int>) -> String {
+        range.lowerBound == range.upperBound
+            ? integer(range.lowerBound)
+            : "\(integer(range.lowerBound))–\(integer(range.upperBound))"
+    }
     /// "45 phút"
     public static func minutes(_ minutes: Int) -> String { "\(minutes)\(unitSpace)phút" }
     /// "6 bài"

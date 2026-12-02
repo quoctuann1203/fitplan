@@ -1,7 +1,7 @@
 {
   "id": "calf-raise",
   "name": "Calf Raise",
-  "reviewed": false,
+  "reviewed": true,
   "pattern": "calf",
   "equipment": [],
   "muscles": [
@@ -28,7 +28,7 @@
     },
     {
       "mistake": "Nhón chưa hết biên độ.",
-      "fix": "Đứng mũi chân trên bậc cầu thang để hạ gót thấp hơn."
+      "fix": "Đứng mũi chân trên bậc cầu thang, vịn tay vào tường hoặc lan can, để hạ gót thấp hơn."
     }
   ],
   "easier": null,

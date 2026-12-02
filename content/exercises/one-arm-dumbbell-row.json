@@ -1,7 +1,7 @@
 {
   "id": "one-arm-dumbbell-row",
   "name": "One-Arm Dumbbell Row",
-  "reviewed": false,
+  "reviewed": true,
   "pattern": "pull",
   "equipment": [
     "dumbbell",

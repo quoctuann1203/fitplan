@@ -25,8 +25,11 @@ public struct ProgressRing: View {
 
     public var body: some View {
         ZStack {
-            Circle().stroke(FitColor.fill, lineWidth: lineWidth)
+            // Inset by half the line so the stroke stays inside the frame (a centred stroke
+            // spills lineWidth/2 past it, into the card padding at large sizes).
+            Circle().inset(by: lineWidth / 2).stroke(FitColor.fill, lineWidth: lineWidth)
             Circle()
+                .inset(by: lineWidth / 2)
                 .trim(from: 0, to: progress)
                 .stroke(FitColor.accent, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
                 .rotationEffect(.degrees(-90))

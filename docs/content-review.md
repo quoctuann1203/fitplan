@@ -1,6 +1,6 @@
 # Duyệt nội dung động tác
 
-25 động tác trong `content/exercises/` đều đang `"reviewed": false`, nên **chưa có động tác nào vào app**: `make content` hiện build 0 động tác. Duyệt xong động tác nào thì đổi `"reviewed": true` trong file đó, chạy `make content` và `make test`, rồi commit cả file JSON lẫn `Packages/FitKit/Sources/FitContent/BundledContent`.
+Cả 25 động tác trong `content/exercises/` đã duyệt (`"reviewed": true`, 2/12/2026), nên `make content` build đủ 25 động tác và chương trình `home-recomp-12w`. Thêm hoặc sửa động tác sau này: đặt `"reviewed": false` cho đến khi duyệt lại, chạy `make content` và `make test`, rồi commit cả file JSON lẫn `Packages/FitKit/Sources/FitContent/BundledContent`.
 
 Khi duyệt mỗi động tác, xem:
 - **Đúng kỹ thuật và an toàn**: các bước, nhịp thở, lỗi hay gặp và cách sửa.
@@ -13,36 +13,38 @@ Khi duyệt mỗi động tác, xem:
 
 | Duyệt | # | Động tác | Dụng cụ | Đếm | Dễ hơn | Khó hơn |
 | --- | --- | --- | --- | --- | --- | --- |
-| [ ] | 1 | [Bodyweight Squat](../content/exercises/bodyweight-squat.json) | — | lần | — | goblet-squat |
-| [ ] | 2 | [Goblet Squat](../content/exercises/goblet-squat.json) | tạ đơn | lần | bodyweight-squat | bulgarian-split-squat |
-| [ ] | 3 | [Reverse Lunge](../content/exercises/reverse-lunge.json) | — | lần / bên | split-squat | bulgarian-split-squat |
-| [ ] | 4 | [Split Squat](../content/exercises/split-squat.json) | — | lần / bên | bodyweight-squat | reverse-lunge |
-| [ ] | 5 | [Bulgarian Split Squat](../content/exercises/bulgarian-split-squat.json) | ghế | lần / bên | reverse-lunge | — |
-| [ ] | 6 | [Glute Bridge](../content/exercises/glute-bridge.json) | — | lần | — | single-leg-glute-bridge |
-| [ ] | 7 | [Single-Leg Glute Bridge](../content/exercises/single-leg-glute-bridge.json) | — | lần / bên | glute-bridge | — |
-| [ ] | 8 | [Dumbbell Romanian Deadlift](../content/exercises/dumbbell-romanian-deadlift.json) | tạ đơn | lần | glute-bridge | — |
-| [ ] | 9 | [Calf Raise](../content/exercises/calf-raise.json) | — | lần | — | — |
-| [ ] | 10 | [Knee Push-Up](../content/exercises/knee-push-up.json) | — | lần | incline-push-up | push-up |
-| [ ] | 11 | [Incline Push-Up](../content/exercises/incline-push-up.json) | bàn | lần | — | knee-push-up |
-| [ ] | 12 | [Push-Up](../content/exercises/push-up.json) | — | lần | knee-push-up | decline-push-up |
-| [ ] | 13 | [Decline Push-Up](../content/exercises/decline-push-up.json) | ghế | lần | push-up | — |
-| [ ] | 14 | [Pike Push-Up](../content/exercises/pike-push-up.json) | — | lần | dumbbell-shoulder-press | — |
-| [ ] | 15 | [Dumbbell Floor Press](../content/exercises/dumbbell-floor-press.json) | tạ đơn | lần | — | — |
-| [ ] | 16 | [Dumbbell Shoulder Press](../content/exercises/dumbbell-shoulder-press.json) | tạ đơn | lần | — | pike-push-up |
-| [ ] | 17 | [One-Arm Dumbbell Row](../content/exercises/one-arm-dumbbell-row.json) | tạ đơn, ghế | lần / bên | band-row | inverted-table-row |
-| [ ] | 18 | [Band Row](../content/exercises/band-row.json) | dây kháng lực | lần | band-pull-apart | one-arm-dumbbell-row |
-| [ ] | 19 | [Band Pull-Apart](../content/exercises/band-pull-apart.json) | dây kháng lực | lần | — | band-row |
-| [ ] | 20 | [Inverted Table Row](../content/exercises/inverted-table-row.json) | bàn | lần | one-arm-dumbbell-row | — |
-| [ ] | 21 | [Plank](../content/exercises/plank.json) | — | giây | dead-bug | side-plank |
-| [ ] | 22 | [Side Plank](../content/exercises/side-plank.json) | — | giây / bên | plank | — |
-| [ ] | 23 | [Dead Bug](../content/exercises/dead-bug.json) | — | lần / bên | bird-dog | plank |
-| [ ] | 24 | [Bird Dog](../content/exercises/bird-dog.json) | — | lần / bên | — | dead-bug |
-| [ ] | 25 | [Mountain Climber](../content/exercises/mountain-climber.json) | — | giây | plank | — |
+| [x] | 1 | [Bodyweight Squat](../content/exercises/bodyweight-squat.json) | — | lần | — | goblet-squat |
+| [x] | 2 | [Goblet Squat](../content/exercises/goblet-squat.json) | tạ đơn | lần | bodyweight-squat | bulgarian-split-squat |
+| [x] | 3 | [Reverse Lunge](../content/exercises/reverse-lunge.json) | — | lần / bên | split-squat | bulgarian-split-squat |
+| [x] | 4 | [Split Squat](../content/exercises/split-squat.json) | — | lần / bên | bodyweight-squat | reverse-lunge |
+| [x] | 5 | [Bulgarian Split Squat](../content/exercises/bulgarian-split-squat.json) | ghế | lần / bên | reverse-lunge | — |
+| [x] | 6 | [Glute Bridge](../content/exercises/glute-bridge.json) | — | lần | — | single-leg-glute-bridge |
+| [x] | 7 | [Single-Leg Glute Bridge](../content/exercises/single-leg-glute-bridge.json) | — | lần / bên | glute-bridge | — |
+| [x] | 8 | [Dumbbell Romanian Deadlift](../content/exercises/dumbbell-romanian-deadlift.json) | tạ đơn | lần | glute-bridge | — |
+| [x] | 9 | [Calf Raise](../content/exercises/calf-raise.json) | — | lần | — | — |
+| [x] | 10 | [Knee Push-Up](../content/exercises/knee-push-up.json) | — | lần | incline-push-up | push-up |
+| [x] | 11 | [Incline Push-Up](../content/exercises/incline-push-up.json) | bàn | lần | — | knee-push-up |
+| [x] | 12 | [Push-Up](../content/exercises/push-up.json) | — | lần | knee-push-up | decline-push-up |
+| [x] | 13 | [Decline Push-Up](../content/exercises/decline-push-up.json) | ghế | lần | push-up | — |
+| [x] | 14 | [Pike Push-Up](../content/exercises/pike-push-up.json) | — | lần | — | — |
+| [x] | 15 | [Dumbbell Floor Press](../content/exercises/dumbbell-floor-press.json) | tạ đơn | lần | — | — |
+| [x] | 16 | [Dumbbell Shoulder Press](../content/exercises/dumbbell-shoulder-press.json) | tạ đơn | lần | — | pike-push-up |
+| [x] | 17 | [One-Arm Dumbbell Row](../content/exercises/one-arm-dumbbell-row.json) | tạ đơn, ghế | lần / bên | band-row | inverted-table-row |
+| [x] | 18 | [Band Row](../content/exercises/band-row.json) | dây kháng lực | lần | band-pull-apart | one-arm-dumbbell-row |
+| [x] | 19 | [Band Pull-Apart](../content/exercises/band-pull-apart.json) | dây kháng lực | lần | — | band-row |
+| [x] | 20 | [Inverted Table Row](../content/exercises/inverted-table-row.json) | bàn | lần | one-arm-dumbbell-row | — |
+| [x] | 21 | [Plank](../content/exercises/plank.json) | — | giây | dead-bug | side-plank |
+| [x] | 22 | [Side Plank](../content/exercises/side-plank.json) | — | giây / bên | plank | — |
+| [x] | 23 | [Dead Bug](../content/exercises/dead-bug.json) | — | lần / bên | bird-dog | plank |
+| [x] | 24 | [Bird Dog](../content/exercises/bird-dog.json) | — | lần / bên | — | dead-bug |
+| [x] | 25 | [Mountain Climber](../content/exercises/mountain-climber.json) | — | giây | plank | — |
 
-## Những chỗ tôi chưa chắc, cần bạn quyết
+## Quyết định khi duyệt (2/12/2026)
+
+Giữ nguyên các điểm dưới đây, trừ mục 2: Pike Push-Up để trống "dễ hơn".
 
 1. **Thứ tự chống đẩy**: Incline → Knee → Push-Up → Decline. Có tài liệu xếp Knee Push-Up dễ hơn Incline Push-Up. Thứ tự này dựa trên mặt bàn cao khoảng 75 cm; nếu bạn chống lên ghế thấp thì Incline sẽ khó hơn Knee.
-2. **Pike Push-Up → dễ hơn là Dumbbell Shoulder Press**: không cùng kiểu dụng cụ, nhưng cùng chuyển động đẩy lên trên và chỉnh mức tạ được. Một lựa chọn khác là để trống.
+2. **Pike Push-Up → dễ hơn là Dumbbell Shoulder Press**: không cùng kiểu dụng cụ, nhưng cùng chuyển động đẩy lên trên và chỉnh mức tạ được. Một lựa chọn khác là để trống. **Đã chọn: để trống.**
 3. **Bỏ trống "khó hơn"** ở Single-Leg Glute Bridge, Dumbbell Romanian Deadlift, Bulgarian Split Squat, Decline Push-Up, Side Plank, Mountain Climber, Inverted Table Row, và bỏ trống cả hai chiều ở Calf Raise, Dumbbell Floor Press: trong danh sách này không có bài nào khó hơn mà cùng chuyển động. Cách tăng độ khó lúc đó là thêm lần, thêm tạ hoặc chậm nhịp (ProgressionRules lo).
 4. **Chuỗi bài bụng**: Bird Dog → Dead Bug → Plank → Side Plank. Mountain Climber có "dễ hơn" là Plank.
 5. **Đếm theo giây**: Plank, Side Plank, Mountain Climber. Dead Bug, Bird Dog đếm lần **mỗi bên**.

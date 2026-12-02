@@ -1,7 +1,7 @@
 {
   "id": "band-pull-apart",
   "name": "Band Pull-Apart",
-  "reviewed": false,
+  "reviewed": true,
   "pattern": "pull",
   "equipment": [
     "band"

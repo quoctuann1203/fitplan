@@ -98,6 +98,14 @@ SF Symbols, cỡ theo chữ bên cạnh. Bộ icon cố định:
 | Riêng tư, dữ liệu trên máy | lock.shield |
 | Thử lại | arrow.clockwise |
 | Từ … đến (mục tiêu) | arrow.right |
+| Thư viện động tác | books.vertical |
+| Lọc (đang lọc: bản .fill) | line.3.horizontal.decrease.circle / line.3.horizontal.decrease.circle.fill |
+| Đi bộ (ngày nghỉ) | figure.walk |
+| Giãn cơ (ngày nghỉ) | figure.flexibility |
+| Nhịp thở | wind |
+| Lỗi hay gặp / Cách sửa | exclamationmark.circle / checkmark.circle |
+| Bài dễ hơn / khó hơn | tortoise / hare |
+| Dụng cụ | dumbbell |
 Thêm icon mới thì bổ sung vào bảng này trước.
 
 ## 3. Component (module `FitDesign`)
@@ -118,7 +126,9 @@ Chỉ dùng những component này. Thiếu thì thêm vào `FitDesign` + `Desig
 | `ProgressRing` | Vòng tiến độ (buổi trong tuần, % đạt mục tiêu) |
 | `CircularTimer` | Hẹn giờ nghỉ theo `endsAt`, số ở giữa dùng `metricHero` |
 | `WorkoutCard` | Thẻ buổi tập: tên, thời lượng, số bài, chip trạng thái |
-| `ExerciseRow` | Hàng động tác: ảnh nhỏ (hoặc ảnh video YouTube kèm huy hiệu ▶), tên, hiệp × rep, chevron |
+| `ExerciseRow` | Hàng động tác: ảnh nhỏ (hoặc ảnh video YouTube kèm huy hiệu ▶, hoặc SF Symbol accent cho động tác khởi động/thả lỏng không có trong thư viện), tên, hiệp × rep, chevron |
+| `WorkoutRow` | Hàng buổi tập trong List (mẫu B): "Hôm nay ·" (accent) + ngày, tên buổi, mô tả ngắn, FitChip trạng thái/Deload/Test |
+| `FitStepList` | Các bước đánh số (số trong vòng tròn accent), chữ xuống dòng tự do — trong FitCard ở chi tiết động tác |
 | `ExerciseVideoPlayer` | Video YouTube 16:9, bo `card`: ảnh thu nhỏ + nút ▶ kính, bấm mới tải và phát tại chỗ; lỗi thì "Thử lại"; luôn có "Mở YouTube". Nhận `FitVideo` (tạo từ `FitCore.YouTubeVideo`) |
 | `MetricGauge` | Chỉ số trên thang màu (`Gauge` .accessoryLinear): nhãn, số, vùng đang ở (icon + chữ), hai đầu thang, chú thích |
 | `fitGlass(in:)` | Nền kính cho nút nhỏ nổi trên ảnh/video: Liquid Glass từ iOS 26, `ultraThinMaterial` ở iOS 17–18 |

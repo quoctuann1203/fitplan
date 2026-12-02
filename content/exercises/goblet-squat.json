@@ -1,7 +1,7 @@
 {
   "id": "goblet-squat",
   "name": "Goblet Squat",
-  "reviewed": false,
+  "reviewed": true,
   "pattern": "squat",
   "equipment": [
     "dumbbell"

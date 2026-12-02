@@ -176,3 +176,15 @@ public struct ProgramEngine: Sendable {
         }
     }
 }
+
+extension WorkoutOutline {
+    /// Exercises in the main part, as shown on a workout card: strength slots (finisher not
+    /// counted), test items, or 1 for a cardio block.
+    public var exerciseCount: Int {
+        switch main {
+        case .strength(let exercises, _): exercises.count
+        case .cardio: 1
+        case .test(let test): test.items.count
+        }
+    }
+}

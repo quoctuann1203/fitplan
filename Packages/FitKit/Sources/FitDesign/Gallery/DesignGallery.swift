@@ -38,7 +38,7 @@
             "colors", "colors2", "type", "spacing", "format", "icons", "card", "metrics",
             "metrics2", "gauge",
             "buttons", "status", "timer", "timerDone", "workout", "workout2", "exerciseRow",
-            "media",
+            "workoutRow", "stepList", "media",
             "media2", "field", "rpe", "steps", "states", "statesError", "comparison", "charts",
             "charts2",
         ]
@@ -308,12 +308,41 @@
                 ExerciseRow(
                     name: "Plank", detail: FitFormat.setsSeconds(sets: 3, seconds: 30),
                     thumbnail: Image(systemName: "figure.core.training"), showsChevron: false)
+                Divider()
+                ExerciseRow(
+                    name: "Xoay khớp (icon)", detail: FitFormat.seconds(60),
+                    systemImage: FitIcon.stretch)
             }
 
             FitCard {
                 ExerciseRow(
                     name: "Squat (video)", detail: FitFormat.setsReps(sets: 3, reps: 12),
                     videoThumbnailURL: FitVideo.sampleSquat.thumbnailURL)
+            }
+
+            SectionHeader("WorkoutRow")
+                .id("workoutRow")
+            FitCard {
+                WorkoutRow(
+                    title: "Toàn thân A", dateText: "T2, 7/12", detail: "Gập gối, đẩy ngang, kéo",
+                    chips: [.missed])
+                Divider()
+                WorkoutRow(
+                    title: "Toàn thân C", dateText: "T6, 11/12",
+                    detail: "Chân một bên, đẩy ngang, kéo", isToday: true)
+                Divider()
+                WorkoutRow(
+                    title: "Kiểm tra thể lực", dateText: "T6, 1/1", chips: [.deload, .fitnessTest])
+            }
+
+            SectionHeader("FitStepList")
+                .id("stepList")
+            FitCard {
+                FitStepList([
+                    "Chống hai tay rộng hơn vai một chút, duỗi thẳng chân.",
+                    "Gập khuỷu tay, hạ ngực đến cách sàn khoảng một nắm tay.",
+                    "Đẩy sàn ra xa để duỗi thẳng tay.",
+                ])
             }
 
             SectionHeader("ExerciseVideoPlayer")
@@ -456,6 +485,11 @@
             ("decrease", FitIcon.decrease),
             ("unchanged", FitIcon.unchanged), ("error", FitIcon.error),
             ("designGallery", FitIcon.designGallery),
+            ("library", FitIcon.library), ("filter", FitIcon.filter),
+            ("filterActive", FitIcon.filterActive), ("walk", FitIcon.walk),
+            ("stretch", FitIcon.stretch), ("breathing", FitIcon.breathing),
+            ("mistake", FitIcon.mistake), ("fix", FitIcon.fix), ("easier", FitIcon.easier),
+            ("harder", FitIcon.harder), ("equipment", FitIcon.equipment),
         ]
     }
 

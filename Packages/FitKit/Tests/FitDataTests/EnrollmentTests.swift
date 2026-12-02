@@ -150,6 +150,96 @@ struct EnrollmentRepositoryTests {
     }
 }
 
+@Suite("Schedule queries")
+@MainActor
+struct ScheduleQueryTests {
+    let container: ModelContainer
+    var context: ModelContext { container.mainContext }
+    var repo: EnrollmentRepository { EnrollmentRepository(context: context) }
+
+    init() throws { container = try makeContainer(inMemory: true) }
+
+    private func profile(start: Date) throws -> UserProfile {
+        try ProfileRepository(context: context).save(
+            ProfileInput(sex: .male, birthYear: 2000, heightCm: 168, preferences: threeDays()),
+            programStartDate: start, now: start, calendar: vietnam)
+    }
+
+    @Test func ensureEnrollmentCreatesOnceFromProfile() throws {
+        let profile = try profile(start: date(2026, 12, 7))
+        let first = try #require(
+            try repo.ensureEnrollment(
+                program: homeRecomp(), profile: profile, now: date(2026, 12, 6), calendar: vietnam))
+        #expect(first.startDate == date(2026, 12, 7))
+        #expect(first.weekdays == [2, 4, 6])
+        let again = try repo.ensureEnrollment(
+            program: homeRecomp(), profile: profile, now: date(2026, 12, 8), calendar: vietnam)
+        #expect(again?.id == first.id)
+        #expect(try context.fetchCount(FetchDescriptor<Enrollment>()) == 1)
+    }
+
+    @Test func ensureEnrollmentLeavesFinishedProgramAlone() throws {
+        let profile = try profile(start: date(2026, 12, 7))
+        let enrollment = try #require(
+            try repo.ensureEnrollment(
+                program: homeRecomp(), profile: profile, now: date(2026, 12, 6), calendar: vietnam))
+        enrollment.status = .completed
+        try context.save()
+        #expect(
+            try repo.ensureEnrollment(
+                program: homeRecomp(), profile: profile, now: date(2027, 3, 1), calendar: vietnam)
+                == nil)
+        #expect(try context.fetchCount(FetchDescriptor<Enrollment>()) == 1)
+    }
+
+    @Test func weekContainingClampsToProgram() throws {
+        let enrollment = try repo.enroll(
+            program: homeRecomp(), preferences: threeDays(), startDate: date(2026, 12, 7),
+            now: date(2026, 12, 6), calendar: vietnam)
+        #expect(enrollment.lastWeek == 12)
+        #expect(enrollment.week(containing: date(2026, 12, 1), calendar: vietnam) == 1)
+        #expect(enrollment.week(containing: date(2026, 12, 13, hour: 23), calendar: vietnam) == 1)
+        #expect(enrollment.week(containing: date(2026, 12, 14), calendar: vietnam) == 2)
+        #expect(enrollment.week(containing: date(2027, 6, 1), calendar: vietnam) == 12)
+        #expect(enrollment.workouts(inWeek: 2).map(\.sessionInWeek) == [1, 2, 3])
+    }
+
+    @Test func progressMarksPastPlannedAsMissed() throws {
+        let enrollment = try repo.enroll(
+            program: homeRecomp(), preferences: threeDays(), startDate: date(2026, 12, 7),
+            now: date(2026, 12, 6), calendar: vietnam)
+        let week1 = enrollment.workouts(inWeek: 1)
+        try repo.markCompleted(week1[0], at: date(2026, 12, 7))
+        let today = date(2026, 12, 9, hour: 10)
+        #expect(week1[0].progress(today: today, calendar: vietnam) == .completed)
+        #expect(week1[1].progress(today: today, calendar: vietnam) == .planned)  // today
+        #expect(week1[2].progress(today: today, calendar: vietnam) == .planned)
+        #expect(
+            week1[1].progress(today: date(2026, 12, 10), calendar: vietnam) == .missed)
+        try repo.markSkipped(week1[2], at: today)
+        #expect(week1[2].progress(today: today, calendar: vietnam) == .missed)
+    }
+
+    @Test func sampleProgramHasTodayAndHistory() throws {
+        try SampleData.insert(into: context, now: date(2026, 12, 9, hour: 10))
+        let enrollment = try SampleData.insertProgram(
+            homeRecomp(), into: context, now: date(2026, 12, 9, hour: 10), calendar: vietnam)
+        #expect(enrollment.week(containing: date(2026, 12, 9), calendar: vietnam) == 2)
+        #expect(try repo.workouts(on: date(2026, 12, 9), calendar: vietnam).count == 1)
+        let week1 = enrollment.workouts(inWeek: 1)
+        #expect(week1.map(\.status) == [.skipped, .completed, .completed])
+
+        let rest = try makeContainer(inMemory: true)
+        try SampleData.insert(into: rest.mainContext, now: date(2026, 12, 9, hour: 10))
+        try SampleData.insertProgram(
+            homeRecomp(), into: rest.mainContext, trainsToday: false,
+            now: date(2026, 12, 9, hour: 10), calendar: vietnam)
+        #expect(
+            try EnrollmentRepository(context: rest.mainContext)
+                .workouts(on: date(2026, 12, 9), calendar: vietnam).isEmpty)
+    }
+}
+
 @Suite("Migration V1 → V2")
 @MainActor
 struct MigrationTests {

@@ -8,6 +8,7 @@ public struct ExerciseRow: View {
     private let detail: String
     private let thumbnail: Image?
     private let thumbnailURL: URL?
+    private let systemImage: String?
     private let showsChevron: Bool
     @ScaledMetric(relativeTo: .body) private var thumbSize: CGFloat = 56
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -18,6 +19,18 @@ public struct ExerciseRow: View {
         self.detail = detail
         self.thumbnail = thumbnail
         self.thumbnailURL = nil
+        self.systemImage = nil
+        self.showsChevron = showsChevron
+    }
+
+    /// Row for a move with no library entry (warm-up, cool-down): an accent SF Symbol on the
+    /// neutral tile instead of a photo.
+    public init(name: String, detail: String, systemImage: String, showsChevron: Bool = false) {
+        self.name = name
+        self.detail = detail
+        self.thumbnail = nil
+        self.thumbnailURL = nil
+        self.systemImage = systemImage
         self.showsChevron = showsChevron
     }
 
@@ -28,13 +41,14 @@ public struct ExerciseRow: View {
         self.detail = detail
         self.thumbnail = nil
         self.thumbnailURL = videoThumbnailURL
+        self.systemImage = nil
         self.showsChevron = showsChevron
     }
 
     public var body: some View {
         HStack(spacing: FitSpacing.m) {
             if !typeSize.isAccessibilitySize {
-                ExerciseThumbnail(image: thumbnail, url: thumbnailURL)
+                ExerciseThumbnail(image: thumbnail, url: thumbnailURL, systemImage: systemImage)
                     .frame(width: thumbSize, height: thumbSize)
             }
             VStack(alignment: .leading, spacing: FitSpacing.xs) {
@@ -63,6 +77,7 @@ public struct ExerciseRow: View {
 struct ExerciseThumbnail: View {
     let image: Image?
     var url: URL? = nil
+    var systemImage: String? = nil
 
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: FitRadius.control, style: .continuous)
@@ -84,6 +99,10 @@ struct ExerciseThumbnail: View {
                             .padding(FitSpacing.s)
                             .fitGlass(in: Circle())
                     }
+                } else if let systemImage {
+                    Image(systemName: systemImage)
+                        .font(FitFont.sectionTitle)
+                        .foregroundStyle(FitColor.accent)
                 } else if let image {
                     image.resizable().scaledToFill()
                 } else {
@@ -119,6 +138,11 @@ private struct ExerciseRowSample: View {
                     ExerciseRow(
                         name: "Hít đất", detail: FitFormat.setsReps(sets: 3, reps: 10),
                         videoThumbnailURL: FitVideo.samplePushUp.thumbnailURL)
+                }
+                Section("Icon (khởi động, thả lỏng)") {
+                    ExerciseRow(
+                        name: "Xoay khớp cổ, vai, hông, gối", detail: "60\u{00A0}giây",
+                        systemImage: FitIcon.stretch)
                 }
                 Section("Chưa có ảnh") {
                     ExerciseRow(

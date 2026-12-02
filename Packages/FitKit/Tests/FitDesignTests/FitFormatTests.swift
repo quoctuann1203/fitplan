@@ -37,6 +37,14 @@ struct FitFormatTests {
     @Test func workout() {
         #expect(FitFormat.setsReps(sets: 3, reps: 12) == "3\u{00A0}hiệp × 12")
         #expect(FitFormat.minutes(45) == nb("45 phút"))
+        #expect(FitFormat.setsReps(sets: 3, reps: 8...12) == "3\u{00A0}hiệp × 8–12")
+        #expect(FitFormat.setsReps(sets: 2, reps: 10...10) == "2\u{00A0}hiệp × 10")
+        #expect(
+            FitFormat.setsSeconds(sets: 3, seconds: 20...40) == "3\u{00A0}hiệp × 20–40\u{00A0}giây")
+        #expect(FitFormat.perSide("10") == "10 mỗi\u{00A0}bên")
+        #expect(FitFormat.seconds(60) == nb("60 giây"))
+        #expect(FitFormat.week(3, of: 12) == nb("Tuần 3/12"))
+        #expect(FitFormat.range(1000...1200) == "1.000–1.200")
     }
 
     @Test func dayAndTime() throws {
