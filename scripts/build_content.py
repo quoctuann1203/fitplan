@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build content/build from content/exercises + content/media.
+"""Build content/build/exercises.json from content/exercises.
 
 Only exercises with "reviewed": true are included. easier/harder links pointing at an
 exercise left out of the build are set to null so the app never shows a dead link.
@@ -40,10 +40,7 @@ def main():
         for child in BUILD.iterdir():
             if child.name != ".gitkeep":
                 shutil.rmtree(child) if child.is_dir() else child.unlink()
-    (BUILD / "media").mkdir(parents=True, exist_ok=True)
-    for ex in out:
-        for name in ex["media"].values():
-            shutil.copy2(CONTENT / "media" / name, BUILD / "media" / name)
+    BUILD.mkdir(parents=True, exist_ok=True)
     payload = {"formatVersion": FORMAT_VERSION, "exercises": out}
     (BUILD / "exercises.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
     skipped = len(exercises) - len(out)

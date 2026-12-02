@@ -16,13 +16,13 @@ Tài liệu nghiệp vụ và kế hoạch kỹ thuật đầy đủ nằm trong
 App/                     # target Xcode mỏng: FitPlanApp, AppContainer (DI), RootTabView
 Packages/FitKit/         # 1 Package.swift, nhiều target
   Sources/FitCore        # chỉ Foundation: công thức, ProgramEngine, ProgressionRules, PlayerState, ReminderPlanner
-  Sources/FitContent     # nạp JSON + ảnh từ Resources (copy từ content/build, KHÔNG sửa tay)
+  Sources/FitContent     # nạp JSON từ Resources (copy từ content/build, KHÔNG sửa tay)
   Sources/FitData        # @Model, schema, migration, repository
   Sources/FitReminders   # NotificationScheduler, BGAppRefreshTask
   Sources/FitDesign      # màu, font, component dùng chung
   Sources/FitFeature*    # Onboarding, Today, Workout, Library, Schedule, Progress, Settings
   Tests/                 # FitCoreTests, FitContentTests, FitDataTests
-content/                 # nguồn duy nhất của dữ liệu bài tập: schema/, exercises/, programs/, media/, build/
+content/                 # nguồn duy nhất của dữ liệu bài tập: schema/, exercises/, programs/, build/ (video: link YouTube trong JSON)
 scripts/                 # generate_exercise.py, validate_content.py, build_content.sh
 ```
 

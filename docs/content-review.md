@@ -7,6 +7,7 @@ Khi duyệt mỗi động tác, xem:
 - **Văn phong** (design-system mục 6): ngắn, xưng "bạn", không dấu chấm than, giữ tên tiếng Anh của động tác.
 - **Dễ hơn / khó hơn**: có hợp lý để đổi bài khi tập quá nặng hoặc quá nhẹ không.
 - **Cách đếm**: đếm lần hay giữ giây, có tính riêng mỗi bên không.
+- **Video**: mở link trong `video.youtube`. Video phải đúng biến thể trong các bước (ví dụ Band Row ngồi, dây quấn qua bàn chân) và đúng kỹ thuật. Nếu đoạn hướng dẫn nằm giữa video, thêm `"start"`/`"end"` (giây).
 
 ## Danh sách
 
@@ -49,8 +50,36 @@ Khi duyệt mỗi động tác, xem:
 7. **Pike Push-Up**: cách sửa "đặt gối hoặc khăn gấp dưới đầu" để tránh đập đầu, xem có giữ không.
 8. **Dumbbell Romanian Deadlift**: độ sâu gợi ý "khoảng giữa ống chân", tuỳ độ dẻo đùi sau.
 
-## Ảnh minh hoạ
+## Video hướng dẫn
 
-Mọi động tác dùng ảnh tạm cùng một kiểu: PNG 1200×900 (4:3), nền xám trung tính #E4E4E8, tên động tác + nhãn START/END + 1/2, 2/2. `ExerciseMedia` luân phiên 2 khung này. Ảnh thật thay vào `content/media/` **cùng tên file** (`<id>_start.png`, `<id>_end.png`, 4:3); validator báo lỗi nếu sai tỉ lệ. Tạo lại ảnh tạm: `make placeholders`.
+Mỗi động tác có `"video": {"youtube": "<link>", "credit": "<kênh>"}`, phát trong app bằng `ExerciseVideoPlayer` (docs/design-system.md mục 5b). Cả 25 link đã được kiểm qua oEmbed của YouTube (video công khai, cho nhúng); validator kiểm link đúng dạng YouTube. Ưu tiên kênh PureGym khi có đúng động tác, còn lại là các thư viện bài tập (Horton Barbell, NASM, Travis Tarrant, LLL Exercise Library…).
 
-Cần bạn xem: nền sáng này nằm trong khung `FitColor.fill` của `ExerciseMedia`, nên ở Dark Mode sẽ là một khối sáng. Ổn cho ảnh tạm, nhưng ảnh thật nên chọn nền hợp cả hai chế độ.
+| Động tác | Video | Kênh |
+| --- | --- | --- |
+| Bodyweight Squat | https://youtu.be/l83R5PblSMA | PureGym |
+| Goblet Squat | https://youtu.be/OmPAYXdeRAo | MuscleWiki |
+| Reverse Lunge | https://youtu.be/xrPteyQLGAo | PureGym |
+| Split Squat | https://youtu.be/qtblVwEz2a8 | Travis Tarrant |
+| Bulgarian Split Squat | https://youtu.be/TEXl2b3__S4 | PureGym |
+| Glute Bridge | https://youtu.be/MD_-0I7LIiQ | Travis Tarrant |
+| Single-Leg Glute Bridge | https://youtu.be/kZwLhgwfkwc | Horton Barbell |
+| Dumbbell Romanian Deadlift | https://youtu.be/zIJ2E001FgI | J2FIT Strength & Conditioning |
+| Calf Raise | https://youtu.be/Wh8EXjjr6JU | Horton Barbell |
+| Knee Push-Up | https://youtu.be/KFxW5amBbsw | Leap Fitness |
+| Incline Push-Up | https://youtu.be/yAbg3_pJKvw | PureGym |
+| Push-Up | https://youtu.be/IODxDxX7oi4 | Calisthenicmovement |
+| Decline Push-Up | https://youtu.be/SKPab2YC8BE | ScottHermanFitness |
+| Pike Push-Up | https://youtu.be/XckEEwa1BPI | NASM |
+| Dumbbell Floor Press | https://youtu.be/T0Y3OBF1bNI | PureGym |
+| Dumbbell Shoulder Press | https://youtu.be/aI2hGzsAMXs | PureGym |
+| One-Arm Dumbbell Row | https://youtu.be/2AUbzsDCgaQ | Horton Barbell |
+| Band Row | https://youtu.be/pnIhONUd1iU | aifitmate |
+| Band Pull-Apart | https://youtu.be/GdnB8B5RmzI | LLL Exercise Library |
+| Inverted Table Row | https://youtu.be/4mgx5wCw49M | Reiver Performance |
+| Plank | https://youtu.be/q4rDeHYMcIg | PureGym |
+| Side Plank | https://youtu.be/ZpBJIRLGEgg | NASM |
+| Dead Bug | https://youtu.be/TyqJaYqDvaE | LLL Exercise Library |
+| Bird Dog | https://youtu.be/QABW99qPiNM | Muscle & Motion |
+| Mountain Climber | https://youtu.be/kLh-uczlPLg | PureGym |
+
+Video có thể bị chủ kênh xoá hoặc tắt nhúng sau này; khi đó app vẫn hiện nút "Mở YouTube" và người dùng thấy "Không phát được video". Thay link trong JSON rồi `make content`.

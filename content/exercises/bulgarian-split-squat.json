@@ -36,8 +36,8 @@
   ],
   "easier": "reverse-lunge",
   "harder": null,
-  "media": {
-    "start": "bulgarian-split-squat_start.png",
-    "end": "bulgarian-split-squat_end.png"
+  "video": {
+    "youtube": "https://youtu.be/TEXl2b3__S4",
+    "credit": "PureGym"
   }
 }

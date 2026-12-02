@@ -38,6 +38,7 @@ struct MeasurementStepView: View {
                 }
             }
         }
+        .scrollDismissesKeyboard(.interactively)
     }
 }
 

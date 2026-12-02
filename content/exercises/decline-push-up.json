@@ -37,8 +37,8 @@
   ],
   "easier": "push-up",
   "harder": null,
-  "media": {
-    "start": "decline-push-up_start.png",
-    "end": "decline-push-up_end.png"
+  "video": {
+    "youtube": "https://youtu.be/SKPab2YC8BE",
+    "credit": "ScottHermanFitness"
   }
 }

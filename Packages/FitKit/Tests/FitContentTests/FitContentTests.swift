@@ -22,8 +22,11 @@ private func sourceExercises() throws -> [Exercise] {
     .map { try JSONDecoder().decode(Exercise.self, from: Data(contentsOf: $0)) }
 }
 
-private func fixture(easier: String? = nil, formatVersion: Int = 1) -> Data {
+private func fixture(
+    easier: String? = nil, formatVersion: Int = 1, videoJSON: String? = nil
+) -> Data {
     let easierJSON = easier.map { "\"\($0)\"" } ?? "null"
+    let video = videoJSON.map { ", \"video\": \($0)" } ?? ""
     return Data(
         """
         {"formatVersion": \(formatVersion), "exercises": [
@@ -31,8 +34,7 @@ private func fixture(easier: String? = nil, formatVersion: Int = 1) -> Data {
            "equipment": [], "muscles": ["Ngực"], "measure": "reps", "perSide": false,
            "summary": "Hạ ngực rồi đẩy lên", "steps": ["a", "b", "c"], "breathing": "Thở ra khi đẩy lên.",
            "mistakes": [{"mistake": "x", "fix": "y"}, {"mistake": "z", "fix": "w"}],
-           "easier": \(easierJSON), "harder": null,
-           "media": {"start": "push-up_start.png", "end": "push-up_end.png"}}
+           "easier": \(easierJSON), "harder": null\(video)}
         ]}
         """.utf8)
 }
@@ -40,9 +42,6 @@ private func fixture(easier: String? = nil, formatVersion: Int = 1) -> Data {
 @Test func bundledCatalogLoads() throws {
     let catalog = try ExerciseCatalog.bundled()
     #expect(catalog.exercises.allSatisfy { $0.reviewed })
-    for exercise in catalog.exercises {
-        #expect(catalog.frameURLs(for: exercise).count == 2)
-    }
 }
 
 @Test func catalogDecodesAndResolvesLinks() throws {
@@ -51,7 +50,40 @@ private func fixture(easier: String? = nil, formatVersion: Int = 1) -> Data {
     #expect(pushUp.pattern == .pushHorizontal)
     #expect(pushUp.measure == .reps)
     #expect(catalog.easier(than: pushUp) == nil)  // not in catalog
-    #expect(catalog.frameURLs(for: pushUp).isEmpty)
+}
+
+@Test func videoIsOptional() throws {
+    let catalog = try ExerciseCatalog(data: fixture())
+    #expect(catalog.exercise(id: "push-up")?.video == nil)
+}
+
+@Test func videoDecodesAndClips() throws {
+    let catalog = try ExerciseCatalog(
+        data: fixture(
+            videoJSON:
+                #"{"youtube": "https://youtu.be/IODxDxX7oi4?t=12", "end": 60, "credit": "Calisthenicmovement"}"#
+        ))
+    let video = try #require(catalog.exercise(id: "push-up")?.video)
+    #expect(video.credit == "Calisthenicmovement")
+    let parsed = try #require(video.youTubeVideo)
+    #expect(parsed.id == "IODxDxX7oi4")
+    #expect(parsed.startSeconds == 12)  // from ?t=
+    #expect(parsed.endSeconds == 60)
+}
+
+@Test func videoStartOverridesLink() throws {
+    let catalog = try ExerciseCatalog(
+        data: fixture(
+            videoJSON:
+                #"{"youtube": "https://youtu.be/IODxDxX7oi4?t=12", "start": 5, "credit": "x"}"#
+        ))
+    #expect(catalog.exercise(id: "push-up")?.video?.youTubeVideo?.startSeconds == 5)
+}
+
+@Test func invalidVideoLinkGivesNoVideo() throws {
+    let catalog = try ExerciseCatalog(
+        data: fixture(videoJSON: #"{"youtube": "https://vimeo.com/123", "credit": "x"}"#))
+    #expect(catalog.exercise(id: "push-up")?.video?.youTubeVideo == nil)
 }
 
 @Test func catalogRejectsUnknownFormat() {
@@ -72,11 +104,17 @@ private func fixture(easier: String? = nil, formatVersion: Int = 1) -> Data {
         for link in [exercise.easier, exercise.harder].compactMap({ $0 }) {
             #expect(ids.contains(link) && link != exercise.id, "\(exercise.id) → \(link)")
         }
-        for name in [exercise.media.start, exercise.media.end] {
-            let url = contentDirectory.appendingPathComponent("media").appendingPathComponent(name)
-            #expect(FileManager.default.fileExists(atPath: url.path), "\(name) missing")
+        if let video = exercise.video {
+            #expect(video.youTubeVideo != nil, "\(exercise.id) video link")
+            #expect(!video.credit.isEmpty, "\(exercise.id) video credit")
         }
     }
+}
+
+@Test func everySourceExerciseHasADistinctVideo() throws {
+    let ids = try sourceExercises().compactMap { $0.video?.youTubeVideo?.id }
+    #expect(ids.count == 25)
+    #expect(Set(ids).count == ids.count)
 }
 
 @Test(arguments: ["easier", "harder"])

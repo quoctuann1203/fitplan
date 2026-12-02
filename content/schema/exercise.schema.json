@@ -7,7 +7,7 @@
   "additionalProperties": false,
   "required": [
     "id", "name", "reviewed", "pattern", "equipment", "muscles", "measure", "perSide",
-    "summary", "steps", "breathing", "mistakes", "easier", "harder", "media"
+    "summary", "steps", "breathing", "mistakes", "easier", "harder"
   ],
   "properties": {
     "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Trùng tên file, không đổi sau khi phát hành." },
@@ -23,7 +23,7 @@
     "muscles": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
     "measure": { "enum": ["reps", "time"], "description": "reps: đếm lần; time: giữ theo giây." },
     "perSide": { "type": "boolean", "description": "true: số lần/giây tính cho mỗi bên." },
-    "summary": { "type": "string", "minLength": 1, "maxLength": 60, "description": "Một dòng mô tả chuyển động, dùng cho VoiceOver của ExerciseMedia." },
+    "summary": { "type": "string", "minLength": 1, "maxLength": 60, "description": "Một dòng mô tả chuyển động, dùng cho VoiceOver." },
     "steps": { "type": "array", "minItems": 3, "maxItems": 4, "items": { "type": "string", "minLength": 1, "maxLength": 110 } },
     "breathing": { "type": "string", "minLength": 1 },
     "mistakes": {
@@ -42,15 +42,17 @@
     },
     "easier": { "type": ["string", "null"], "description": "id động tác dễ hơn, phải có trong content/exercises." },
     "harder": { "type": ["string", "null"], "description": "id động tác khó hơn, phải có trong content/exercises." },
-    "media": {
+    "video": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["start", "end"],
+      "required": ["youtube", "credit"],
       "properties": {
-        "start": { "type": "string", "pattern": "\\.png$" },
-        "end": { "type": "string", "pattern": "\\.png$" }
+        "youtube": { "type": "string", "minLength": 11, "description": "Link YouTube (youtu.be, watch, shorts, embed) hoặc id 11 ký tự. ?t= trong link là điểm bắt đầu." },
+        "start": { "type": "integer", "minimum": 0, "description": "Giây bắt đầu; ghi đè ?t= trong link." },
+        "end": { "type": "integer", "minimum": 1, "description": "Giây dừng; phải sau start." },
+        "credit": { "type": "string", "minLength": 1, "description": "Tên kênh YouTube, hiện dưới video." }
       },
-      "description": "Tên file trong content/media, ảnh 4:3."
+      "description": "Video hướng dẫn trên YouTube (docs/design-system.md mục 5b). Duyệt cùng động tác: đúng biến thể, đúng kỹ thuật."
     }
   }
 }

@@ -37,4 +37,13 @@ public enum FitIcon {
     public static let unchanged = "equal"
     public static let error = "exclamationmark.triangle"
     public static let designGallery = "paintpalette"
+
+    // Video and onboarding
+    public static let video = "play.rectangle"
+    public static let play = "play.fill"
+    public static let openExternal = "arrow.up.right.square"
+    public static let privacy = "lock.shield"
+    public static let retry = "arrow.clockwise"
+    /// "from → to" in goals.
+    public static let towards = "arrow.right"
 }

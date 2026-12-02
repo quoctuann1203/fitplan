@@ -24,7 +24,10 @@ public struct StepProgressBar: View {
                         .frame(height: barHeight)
                 }
             }
+            .animation(.snappy, value: current)
             Text("Bước \(current)/\(total)")
+                .contentTransition(.numericText(value: Double(current)))
+                .animation(.snappy, value: current)
                 .font(FitFont.caption)
                 .foregroundStyle(FitColor.textSecondary)
         }

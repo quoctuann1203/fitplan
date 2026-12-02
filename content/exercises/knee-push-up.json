@@ -35,8 +35,8 @@
   ],
   "easier": "incline-push-up",
   "harder": "push-up",
-  "media": {
-    "start": "knee-push-up_start.png",
-    "end": "knee-push-up_end.png"
+  "video": {
+    "youtube": "https://youtu.be/KFxW5amBbsw",
+    "credit": "Leap Fitness"
   }
 }

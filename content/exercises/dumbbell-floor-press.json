@@ -36,8 +36,8 @@
   ],
   "easier": null,
   "harder": null,
-  "media": {
-    "start": "dumbbell-floor-press_start.png",
-    "end": "dumbbell-floor-press_end.png"
+  "video": {
+    "youtube": "https://youtu.be/T0Y3OBF1bNI",
+    "credit": "PureGym"
   }
 }

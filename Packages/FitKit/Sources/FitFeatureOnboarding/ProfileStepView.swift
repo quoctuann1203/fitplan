@@ -78,6 +78,7 @@ struct ProfileStepView: View {
                 }
             }
         }
+        .scrollDismissesKeyboard(.interactively)
     }
 
     private var birthYearPicker: some View {

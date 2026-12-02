@@ -70,6 +70,7 @@ private struct FitButtonStyle: ButtonStyle {
     enum Kind { case primary, secondary }
     let kind: Kind
     @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     func makeBody(configuration: Configuration) -> some View {
         let shape = RoundedRectangle(cornerRadius: FitRadius.control, style: .continuous)
@@ -87,7 +88,11 @@ private struct FitButtonStyle: ButtonStyle {
                 }
             }
             .contentShape(shape)
-            .opacity(configuration.isPressed ? 0.7 : 1)
+            // A small press-in reads as "pushed" without the flash of a big opacity drop.
+            .scaleEffect(configuration.isPressed && !reduceMotion ? 0.97 : 1)
+            .opacity(configuration.isPressed ? 0.85 : 1)
+            .animation(.snappy(duration: 0.2), value: configuration.isPressed)
+            .animation(.easeInOut(duration: 0.2), value: isEnabled)
     }
 
     private var foreground: Color {

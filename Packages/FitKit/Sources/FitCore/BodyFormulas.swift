@@ -22,6 +22,16 @@ public enum BMICategoryAsian: Sendable, Equatable, CaseIterable {
     case overweight
     /// ≥ 25
     case obese
+
+    /// Exclusive upper cut-off of the band; nil for the open-ended top band.
+    public var upperBound: Double? {
+        switch self {
+        case .underweight: 18.5
+        case .normal: 23
+        case .overweight: 25
+        case .obese: nil
+        }
+    }
 }
 
 /// Pure body-composition and energy formulas. Results are unrounded; round on display.
@@ -44,12 +54,9 @@ public enum BodyFormulas {
     /// Classifies a BMI value with the Asian cut-offs.
     public static func bmiCategoryAsian(_ bmi: Double) throws(FormulaError) -> BMICategoryAsian {
         try requirePositive(bmi, "bmi")
-        switch bmi {
-        case ..<18.5: return .underweight
-        case ..<23: return .normal
-        case ..<25: return .overweight
-        default: return .obese
-        }
+        return BMICategoryAsian.allCases.first { category in
+            category.upperBound.map { bmi < $0 } ?? true
+        } ?? .obese
     }
 
     /// Waist-to-height ratio (WHtR).

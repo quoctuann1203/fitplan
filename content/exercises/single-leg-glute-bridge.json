@@ -34,8 +34,8 @@
   ],
   "easier": "glute-bridge",
   "harder": null,
-  "media": {
-    "start": "single-leg-glute-bridge_start.png",
-    "end": "single-leg-glute-bridge_end.png"
+  "video": {
+    "youtube": "https://youtu.be/kZwLhgwfkwc",
+    "credit": "Horton Barbell"
   }
 }

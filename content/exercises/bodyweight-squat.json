@@ -34,8 +34,8 @@
   ],
   "easier": null,
   "harder": "goblet-squat",
-  "media": {
-    "start": "bodyweight-squat_start.png",
-    "end": "bodyweight-squat_end.png"
+  "video": {
+    "youtube": "https://youtu.be/l83R5PblSMA",
+    "credit": "PureGym"
   }
 }
