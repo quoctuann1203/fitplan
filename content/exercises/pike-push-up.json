@@ -1,0 +1,41 @@
+{
+  "id": "pike-push-up",
+  "name": "Pike Push-Up",
+  "reviewed": false,
+  "pattern": "push_vertical",
+  "equipment": [],
+  "muscles": [
+    "Vai",
+    "Tay sau"
+  ],
+  "measure": "reps",
+  "perSide": false,
+  "summary": "Chổng hông cao, hạ đầu xuống sàn rồi đẩy lên",
+  "steps": [
+    "Từ tư thế chống đẩy, đi chân lại gần tay để hông nâng cao thành hình chữ V ngược.",
+    "Hai tay rộng bằng vai, đầu nằm giữa hai cánh tay.",
+    "Gập khuỷu tay, hạ đỉnh đầu xuống phía trước hai tay.",
+    "Đẩy sàn để duỗi thẳng tay, giữ hông cao."
+  ],
+  "breathing": "Hít vào khi hạ xuống, thở ra khi đẩy lên.",
+  "mistakes": [
+    {
+      "mistake": "Hông hạ thấp, thành chống đẩy thường.",
+      "fix": "Đi chân gần tay hơn để hông cao và thân dốc hơn."
+    },
+    {
+      "mistake": "Khuỷu tay bè rộng.",
+      "fix": "Giữ khuỷu tay hướng về phía sau, hơi khép."
+    },
+    {
+      "mistake": "Hạ quá nhanh, đầu đập xuống sàn.",
+      "fix": "Hạ chậm 2 giây, đặt gối hoặc khăn gấp dưới đầu."
+    }
+  ],
+  "easier": "dumbbell-shoulder-press",
+  "harder": null,
+  "media": {
+    "start": "pike-push-up_start.png",
+    "end": "pike-push-up_end.png"
+  }
+}

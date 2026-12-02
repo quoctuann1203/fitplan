@@ -1,0 +1,41 @@
+{
+  "id": "reverse-lunge",
+  "name": "Reverse Lunge",
+  "reviewed": false,
+  "pattern": "lunge",
+  "equipment": [],
+  "muscles": [
+    "Đùi trước",
+    "Mông"
+  ],
+  "measure": "reps",
+  "perSide": true,
+  "summary": "Bước một chân ra sau, hạ gối rồi về đứng",
+  "steps": [
+    "Đứng thẳng, hai chân rộng bằng hông.",
+    "Bước một chân ra sau khoảng một sải dài.",
+    "Hạ người đến khi gối sau gần chạm sàn, gối trước ở trên cổ chân.",
+    "Đạp gót chân trước để kéo người về tư thế đứng."
+  ],
+  "breathing": "Hít vào khi bước lùi và hạ xuống, thở ra khi về đứng.",
+  "mistakes": [
+    {
+      "mistake": "Gối trước lao quá mũi chân.",
+      "fix": "Bước chân sau dài hơn để ống chân trước gần thẳng đứng."
+    },
+    {
+      "mistake": "Người đổ về trước.",
+      "fix": "Giữ ngực mở, mắt nhìn thẳng."
+    },
+    {
+      "mistake": "Mất thăng bằng khi bước.",
+      "fix": "Đứng hai chân rộng bằng hông như đi trên hai đường ray, không trên một đường."
+    }
+  ],
+  "easier": "split-squat",
+  "harder": "bulgarian-split-squat",
+  "media": {
+    "start": "reverse-lunge_start.png",
+    "end": "reverse-lunge_end.png"
+  }
+}

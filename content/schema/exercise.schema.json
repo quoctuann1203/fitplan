@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fitplan/exercise.schema.json",
+  "title": "FitPlan exercise",
+  "description": "Một động tác. Tên giữ tiếng Anh, nội dung tiếng Việt theo docs/design-system.md mục 6. scripts/validate_content.py kiểm đúng các ràng buộc này.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id", "name", "reviewed", "pattern", "equipment", "muscles", "measure", "perSide",
+    "summary", "steps", "breathing", "mistakes", "easier", "harder", "media"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Trùng tên file, không đổi sau khi phát hành." },
+    "name": { "type": "string", "minLength": 1, "description": "Tên tiếng Anh." },
+    "reviewed": { "type": "boolean", "description": "false thì không được đưa vào build." },
+    "pattern": { "enum": ["squat", "lunge", "hinge", "calf", "push_horizontal", "push_vertical", "pull", "core"] },
+    "equipment": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "enum": ["dumbbell", "band", "chair", "table"] },
+      "description": "Rỗng = chỉ dùng trọng lượng cơ thể."
+    },
+    "muscles": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+    "measure": { "enum": ["reps", "time"], "description": "reps: đếm lần; time: giữ theo giây." },
+    "perSide": { "type": "boolean", "description": "true: số lần/giây tính cho mỗi bên." },
+    "summary": { "type": "string", "minLength": 1, "maxLength": 60, "description": "Một dòng mô tả chuyển động, dùng cho VoiceOver của ExerciseMedia." },
+    "steps": { "type": "array", "minItems": 3, "maxItems": 4, "items": { "type": "string", "minLength": 1, "maxLength": 110 } },
+    "breathing": { "type": "string", "minLength": 1 },
+    "mistakes": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["mistake", "fix"],
+        "properties": {
+          "mistake": { "type": "string", "minLength": 1 },
+          "fix": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "easier": { "type": ["string", "null"], "description": "id động tác dễ hơn, phải có trong content/exercises." },
+    "harder": { "type": ["string", "null"], "description": "id động tác khó hơn, phải có trong content/exercises." },
+    "media": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "end"],
+      "properties": {
+        "start": { "type": "string", "pattern": "\\.png$" },
+        "end": { "type": "string", "pattern": "\\.png$" }
+      },
+      "description": "Tên file trong content/media, ảnh 4:3."
+    }
+  }
+}

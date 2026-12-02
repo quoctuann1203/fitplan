@@ -1,0 +1,42 @@
+{
+  "id": "mountain-climber",
+  "name": "Mountain Climber",
+  "reviewed": false,
+  "pattern": "core",
+  "equipment": [],
+  "muscles": [
+    "Cơ bụng",
+    "Vai",
+    "Đùi trước"
+  ],
+  "measure": "time",
+  "perSide": false,
+  "summary": "Chống thẳng tay, kéo gối luân phiên về ngực",
+  "steps": [
+    "Bắt đầu ở tư thế chống thẳng tay, tay dưới vai, người thẳng.",
+    "Kéo một gối về phía ngực.",
+    "Đưa chân về và đổi chân liên tục.",
+    "Giữ hông thấp và vai trên tay suốt hiệp."
+  ],
+  "breathing": "Thở đều theo nhịp chân, không nín thở.",
+  "mistakes": [
+    {
+      "mistake": "Hông nhấp nhô lên xuống.",
+      "fix": "Siết bụng, giảm tốc độ đến khi hông giữ yên."
+    },
+    {
+      "mistake": "Vai lùi ra sau tay.",
+      "fix": "Giữ vai ngay trên cổ tay."
+    },
+    {
+      "mistake": "Mũi chân không chạm sàn khi đổi chân.",
+      "fix": "Làm chậm lại, mỗi bước chạm nhẹ mũi chân xuống sàn."
+    }
+  ],
+  "easier": "plank",
+  "harder": null,
+  "media": {
+    "start": "mountain-climber_start.png",
+    "end": "mountain-climber_end.png"
+  }
+}

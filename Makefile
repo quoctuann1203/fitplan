@@ -1,13 +1,16 @@
 SWIFT_FORMAT ?= xcrun swift-format
 FORMAT_PATHS := App Packages/FitKit/Package.swift Packages/FitKit/Sources Packages/FitKit/Tests
 
-.PHONY: test content format lint check hooks
+.PHONY: test content placeholders format lint check hooks
 
 test:
 	cd Packages/FitKit && swift test
 
 content:
-	@echo "TODO: validate content/ and build into Packages/FitKit/Sources/FitContent/Resources"
+	./scripts/build_content.sh
+
+placeholders:
+	swift scripts/make_placeholder_media.swift
 
 format:
 	$(SWIFT_FORMAT) format --in-place --recursive $(FORMAT_PATHS)

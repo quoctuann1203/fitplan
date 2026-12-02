@@ -1,0 +1,40 @@
+{
+  "id": "calf-raise",
+  "name": "Calf Raise",
+  "reviewed": false,
+  "pattern": "calf",
+  "equipment": [],
+  "muscles": [
+    "Bắp chân"
+  ],
+  "measure": "reps",
+  "perSide": false,
+  "summary": "Nhón gót lên cao rồi hạ xuống",
+  "steps": [
+    "Đứng thẳng, hai chân rộng bằng hông, tay vịn tường hoặc ghế.",
+    "Nhón gót lên cao hết mức.",
+    "Giữ 1 giây ở trên.",
+    "Hạ gót xuống chậm trong khoảng 2 giây."
+  ],
+  "breathing": "Thở ra khi nhón lên, hít vào khi hạ xuống.",
+  "mistakes": [
+    {
+      "mistake": "Nhún nhanh, dùng đà.",
+      "fix": "Đếm 1 giây lên, 1 giây giữ, 2 giây xuống."
+    },
+    {
+      "mistake": "Mắt cá đổ ra ngoài.",
+      "fix": "Dồn lực vào ngón cái và ngón thứ hai."
+    },
+    {
+      "mistake": "Nhón chưa hết biên độ.",
+      "fix": "Đứng mũi chân trên bậc cầu thang để hạ gót thấp hơn."
+    }
+  ],
+  "easier": null,
+  "harder": null,
+  "media": {
+    "start": "calf-raise_start.png",
+    "end": "calf-raise_end.png"
+  }
+}

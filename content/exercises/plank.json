@@ -1,0 +1,40 @@
+{
+  "id": "plank",
+  "name": "Plank",
+  "reviewed": false,
+  "pattern": "core",
+  "equipment": [],
+  "muscles": [
+    "Cơ bụng",
+    "Vai"
+  ],
+  "measure": "time",
+  "perSide": false,
+  "summary": "Giữ người thẳng trên khuỷu tay",
+  "steps": [
+    "Chống hai cẳng tay xuống sàn, khuỷu tay dưới vai.",
+    "Duỗi thẳng chân, người thành một đường thẳng từ đầu đến gót.",
+    "Siết bụng và mông, giữ nguyên tư thế."
+  ],
+  "breathing": "Thở đều, chậm qua mũi. Không nín thở.",
+  "mistakes": [
+    {
+      "mistake": "Hông võng xuống.",
+      "fix": "Siết mông và kéo rốn vào trong."
+    },
+    {
+      "mistake": "Hông chổng cao.",
+      "fix": "Hạ hông đến khi thẳng hàng với vai và gót."
+    },
+    {
+      "mistake": "Giữ quá lâu khi tư thế đã hỏng.",
+      "fix": "Dừng hiệp khi hông bắt đầu võng, nghỉ rồi làm tiếp."
+    }
+  ],
+  "easier": "dead-bug",
+  "harder": "side-plank",
+  "media": {
+    "start": "plank_start.png",
+    "end": "plank_end.png"
+  }
+}

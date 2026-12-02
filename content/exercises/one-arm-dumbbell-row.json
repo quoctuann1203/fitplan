@@ -1,0 +1,45 @@
+{
+  "id": "one-arm-dumbbell-row",
+  "name": "One-Arm Dumbbell Row",
+  "reviewed": false,
+  "pattern": "pull",
+  "equipment": [
+    "dumbbell",
+    "chair"
+  ],
+  "muscles": [
+    "Lưng giữa",
+    "Xô",
+    "Tay trước"
+  ],
+  "measure": "reps",
+  "perSide": true,
+  "summary": "Chống tay lên ghế, kéo tạ về hông",
+  "steps": [
+    "Chống một tay và một gối lên ghế, lưng thẳng gần song song sàn.",
+    "Tay còn lại cầm tạ đơn, buông thẳng xuống.",
+    "Kéo tạ về phía hông, khuỷu tay sát người.",
+    "Hạ tạ chậm đến khi duỗi thẳng tay."
+  ],
+  "breathing": "Thở ra khi kéo lên, hít vào khi hạ xuống.",
+  "mistakes": [
+    {
+      "mistake": "Xoay thân để kéo tạ lên.",
+      "fix": "Giữ hai vai ngang bằng, giảm mức tạ nếu cần."
+    },
+    {
+      "mistake": "Kéo tạ về ngực thay vì về hông.",
+      "fix": "Hình dung đưa khuỷu tay về túi quần sau."
+    },
+    {
+      "mistake": "Nhún vai lên tai.",
+      "fix": "Kéo vai xuống và ra sau trước khi kéo tạ."
+    }
+  ],
+  "easier": "band-row",
+  "harder": "inverted-table-row",
+  "media": {
+    "start": "one-arm-dumbbell-row_start.png",
+    "end": "one-arm-dumbbell-row_end.png"
+  }
+}

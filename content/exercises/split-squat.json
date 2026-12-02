@@ -1,0 +1,41 @@
+{
+  "id": "split-squat",
+  "name": "Split Squat",
+  "reviewed": false,
+  "pattern": "lunge",
+  "equipment": [],
+  "muscles": [
+    "Đùi trước",
+    "Mông"
+  ],
+  "measure": "reps",
+  "perSide": true,
+  "summary": "Đứng tấn trước sau, hạ gối sau xuống rồi đứng lên",
+  "steps": [
+    "Đứng một chân trước một chân sau, cách nhau khoảng một sải dài.",
+    "Nhón gót chân sau, giữ người thẳng.",
+    "Hạ thẳng người xuống đến khi gối sau gần chạm sàn.",
+    "Đạp chân trước để đứng lên, giữ nguyên vị trí hai chân."
+  ],
+  "breathing": "Hít vào khi hạ xuống, thở ra khi đứng lên.",
+  "mistakes": [
+    {
+      "mistake": "Hai chân đứng trên một đường thẳng nên bị lắc.",
+      "fix": "Tách hai chân rộng bằng hông theo chiều ngang."
+    },
+    {
+      "mistake": "Dồn lực vào chân sau.",
+      "fix": "Giữ phần lớn trọng lượng ở chân trước, chân sau chỉ để giữ thăng bằng."
+    },
+    {
+      "mistake": "Gối trước đổ vào trong.",
+      "fix": "Hướng gối theo ngón chân thứ hai."
+    }
+  ],
+  "easier": "bodyweight-squat",
+  "harder": "reverse-lunge",
+  "media": {
+    "start": "split-squat_start.png",
+    "end": "split-squat_end.png"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "push-up",
+  "name": "Push-Up",
+  "reviewed": false,
+  "pattern": "push_horizontal",
+  "equipment": [],
+  "muscles": [
+    "Ngực",
+    "Tay sau",
+    "Vai trước",
+    "Cơ bụng"
+  ],
+  "measure": "reps",
+  "perSide": false,
+  "summary": "Hạ ngực xuống sàn rồi đẩy lên",
+  "steps": [
+    "Chống hai tay rộng hơn vai một chút, duỗi thẳng chân, người thành một đường thẳng.",
+    "Siết bụng và mông.",
+    "Gập khuỷu tay, hạ ngực đến cách sàn khoảng một nắm tay.",
+    "Đẩy sàn ra xa để duỗi thẳng tay."
+  ],
+  "breathing": "Hít vào khi hạ xuống, thở ra khi đẩy lên.",
+  "mistakes": [
+    {
+      "mistake": "Hông võng hoặc chổng lên.",
+      "fix": "Siết bụng, mông và giữ người thẳng như một tấm ván."
+    },
+    {
+      "mistake": "Khuỷu tay bè ngang.",
+      "fix": "Khép khuỷu tay khoảng 45 độ so với thân."
+    },
+    {
+      "mistake": "Hạ nông để làm được nhiều lần.",
+      "fix": "Hạ hết biên độ; nếu không đủ sức, chuyển sang Knee Push-Up."
+    }
+  ],
+  "easier": "knee-push-up",
+  "harder": "decline-push-up",
+  "media": {
+    "start": "push-up_start.png",
+    "end": "push-up_end.png"
+  }
+}
