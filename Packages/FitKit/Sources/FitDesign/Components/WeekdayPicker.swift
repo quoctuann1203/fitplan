@@ -7,6 +7,16 @@ public struct WeekdayPicker: View {
     @Binding private var selection: Set<Int>
     private let maxCount: Int
     @ScaledMetric(relativeTo: .body) private var cellSize: CGFloat = FitSize.minTapTarget
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    /// One row of seven at normal sizes (so the week reads as a week); wraps at accessibility
+    /// sizes where seven cells no longer fit.
+    private var columns: [GridItem] {
+        if typeSize.isAccessibilitySize {
+            return [GridItem(.adaptive(minimum: cellSize), spacing: FitSpacing.s)]
+        }
+        return Array(repeating: GridItem(.flexible(), spacing: FitSpacing.xs), count: 7)
+    }
 
     /// Monday-first order with short labels.
     static let days: [(weekday: Int, short: String, long: String)] = [
@@ -21,15 +31,14 @@ public struct WeekdayPicker: View {
 
     public var body: some View {
         VStack(alignment: .leading, spacing: FitSpacing.s) {
-            LazyVGrid(
-                columns: [GridItem(.adaptive(minimum: cellSize), spacing: FitSpacing.s)],
-                spacing: FitSpacing.s
-            ) {
+            LazyVGrid(columns: columns, spacing: FitSpacing.s) {
                 ForEach(Self.days, id: \.weekday) { day in
                     dayButton(day)
                 }
             }
+            .animation(.snappy(duration: 0.2), value: selection)
             Text("Đã chọn \(selection.count)/\(maxCount) ngày")
+                .contentTransition(.numericText(value: Double(selection.count)))
                 .font(FitFont.caption)
                 .foregroundStyle(FitColor.textSecondary)
         }
@@ -52,9 +61,11 @@ public struct WeekdayPicker: View {
                         ? FitColor.onAccent
                         : (isEnabled ? FitColor.textPrimary : FitColor.textSecondary)
                 )
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
                 .frame(maxWidth: .infinity, minHeight: cellSize)
                 .background(isSelected ? FitColor.accent : FitColor.fill, in: Circle())
-                .contentShape(Circle())
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .disabled(!isEnabled)

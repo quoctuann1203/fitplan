@@ -29,6 +29,11 @@ public enum FitColor {
     public static let chartWaist = accent
     public static let chartWeight = system(.indigo)
     public static let chartBodyFat = system(.orange)
+
+    /// Text and icons drawn over video thumbnails, always on top of `mediaScrim`.
+    public static let onMedia = Color(light: 0xFFFFFF, dark: 0xFFFFFF)
+    /// Dark backdrop behind video and under text on thumbnails (used with opacity gradients).
+    public static let mediaScrim = Color(light: 0x000000, dark: 0x000000)
 }
 
 // MARK: - Platform plumbing

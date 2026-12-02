@@ -14,6 +14,10 @@ public enum FitFont {
         .monospacedDigit()
     /// Pair with `FitColor.textSecondary`.
     public static let metricUnit = Font.subheadline
+    /// One headline per full-screen intro (Onboarding welcome). Not for navigation titles.
+    public static let heroTitle = Font.largeTitle.bold()
+    /// Symbol inside a hero icon tile.
+    public static let heroIcon = Font.system(.largeTitle).weight(.semibold)
     /// Label inside primary/secondary buttons.
     public static let button = Font.headline
 }

@@ -36,7 +36,7 @@
         /// Section ids, top to bottom.
         public static let sectionIDs = [
             "colors", "colors2", "type", "spacing", "format", "icons", "card", "metrics",
-            "metrics2",
+            "metrics2", "gauge",
             "buttons", "status", "timer", "timerDone", "workout", "workout2", "exerciseRow",
             "media",
             "media2", "field", "rpe", "steps", "states", "statesError", "comparison", "charts",
@@ -205,6 +205,17 @@
             MetricGrid(MetricItem.samples)
             MetricGrid(Array(MetricItem.samples.prefix(3)))
                 .id("metrics2")
+            SectionHeader("MetricGauge")
+                .id("gauge")
+            MetricGauge(
+                icon: FitIcon.bmi, label: "BMI", value: 24.4,
+                valueText: FitFormat.number(24.4, fractionDigits: 1), range: 15...32,
+                zones: GaugeZone.bmiAsianSample, rangeLabels: ("15", "32"),
+                footnote: "Chuẩn châu Á")
+            MetricGauge(
+                icon: FitIcon.bmi, label: "BMI (bình thường)", value: 21,
+                valueText: FitFormat.number(21, fractionDigits: 1), range: 15...32,
+                zones: GaugeZone.bmiAsianSample, rangeLabels: ("15", "32"))
             MetricCard(
                 MetricItem(
                     icon: FitIcon.weight, label: "Không đổi", value: FitFormat.weightValue(69),
@@ -299,15 +310,16 @@
                     thumbnail: Image(systemName: "figure.core.training"), showsChevron: false)
             }
 
-            SectionHeader("ExerciseMedia")
+            FitCard {
+                ExerciseRow(
+                    name: "Squat (video)", detail: FitFormat.setsReps(sets: 3, reps: 12),
+                    videoThumbnailURL: FitVideo.sampleSquat.thumbnailURL)
+            }
+
+            SectionHeader("ExerciseVideoPlayer")
                 .id("media")
-            ExerciseMedia(
-                frames: [
-                    Image(systemName: "figure.stand"),
-                    Image(systemName: "figure.strengthtraining.functional"),
-                ],
-                accessibilityLabel: "Squat: hạ hông rồi đứng lên")
-            ExerciseMedia(frames: [], accessibilityLabel: "Plank")
+            ExerciseVideoPlayer(video: .sampleSquat, title: "Squat")
+            ExerciseVideoPlayer(video: nil, title: "Plank")
                 .id("media2")
         }
 

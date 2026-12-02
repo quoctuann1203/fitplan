@@ -7,6 +7,7 @@ Nguồn sự thật duy nhất cho giao diện FitPlan. Mọi màn hình chỉ �
 - **Native iOS trước tiên**: tab bar, navigation stack, sheet, list inset grouped, SF Symbols, Dynamic Type, Dark Mode. Không hamburger menu, không header tự vẽ thay navigation bar.
 - **Bình tĩnh, rõ ràng, tập trung vào con số**: nền hệ thống, một màu nhấn duy nhất, số liệu to và dễ đọc, ít trang trí.
 - **Một thao tác chính mỗi màn**: nút chính luôn ở cùng vị trí (thanh hành động đáy màn hình), cùng kiểu.
+- **Chỉ API SwiftUI gốc**: tham khảo cách dùng ở [Explore SwiftUI](https://exploreswiftui.com/) (catalog API, không phải thư viện cài thêm). Không thêm package UI bên thứ ba.
 
 ## 2. Token
 
@@ -27,6 +28,8 @@ Nguồn sự thật duy nhất cho giao diện FitPlan. Mọi màn hình chỉ �
 | `chartWaist` | = accent | = accent | Đường vòng eo (chỉ số chính) |
 | `chartWeight` | systemIndigo | systemIndigo | Đường cân nặng |
 | `chartBodyFat` | systemOrange | systemOrange | % mỡ |
+| `onMedia` | #FFFFFF | #FFFFFF | Chữ/icon đè lên ảnh, video (luôn có `mediaScrim` hoặc nền kính phía sau) |
+| `mediaScrim` | #000000 | #000000 | Nền sau video, lớp tối dần trên ảnh thu nhỏ |
 
 Quy tắc: không dùng `Color(red:...)` hay `.blue`, `.green`... trong Feature. Chữ thân bài không tô màu. Màu "tốt/xấu" luôn đi kèm mũi tên hoặc dấu +/− (không chỉ dựa vào màu).
 
@@ -42,6 +45,8 @@ Dùng text style của hệ thống để theo Dynamic Type.
 | `metricHero` | .system(.largeTitle, design: .rounded).bold().monospacedDigit() | Số lớn: giờ nghỉ, chỉ số chính |
 | `metricValue` | .system(.title2, design: .rounded).weight(.semibold).monospacedDigit() | Số trong MetricCard |
 | `metricUnit` | .subheadline, textSecondary | Đơn vị cạnh số |
+| `heroTitle` | .largeTitle.bold() | Tiêu đề lớn duy nhất của màn giới thiệu mẫu E (màn chào Onboarding) |
+| `heroIcon` | .system(.largeTitle).weight(.semibold) | Symbol trong ô icon lớn của màn giới thiệu |
 
 ### Khoảng cách (`FitSpacing`)
 `xs 4 · s 8 · m 12 · l 16 · xl 24 · xxl 32`. Lề ngang màn hình = `l` (16). Khoảng giữa các thẻ = `m` (12). Khoảng giữa các nhóm = `xl` (24).
@@ -87,6 +92,12 @@ SF Symbols, cỡ theo chữ bên cạnh. Bộ icon cố định:
 | Tăng / Giảm / Không đổi | arrowtriangle.up.fill / arrowtriangle.down.fill / equal |
 | Lỗi | exclamationmark.triangle |
 | Design Gallery (DEBUG) | paintpalette |
+| Video hướng dẫn | play.rectangle |
+| Phát video | play.fill |
+| Mở ngoài app (YouTube) | arrow.up.right.square |
+| Riêng tư, dữ liệu trên máy | lock.shield |
+| Thử lại | arrow.clockwise |
+| Từ … đến (mục tiêu) | arrow.right |
 Thêm icon mới thì bổ sung vào bảng này trước.
 
 ## 3. Component (module `FitDesign`)
@@ -107,8 +118,10 @@ Chỉ dùng những component này. Thiếu thì thêm vào `FitDesign` + `Desig
 | `ProgressRing` | Vòng tiến độ (buổi trong tuần, % đạt mục tiêu) |
 | `CircularTimer` | Hẹn giờ nghỉ theo `endsAt`, số ở giữa dùng `metricHero` |
 | `WorkoutCard` | Thẻ buổi tập: tên, thời lượng, số bài, chip trạng thái |
-| `ExerciseRow` | Hàng động tác: ảnh nhỏ, tên, hiệp × rep, chevron |
-| `ExerciseMedia` | Khung ảnh 2 khung luân phiên, tỉ lệ 4:3, bo `card` |
+| `ExerciseRow` | Hàng động tác: ảnh nhỏ (hoặc ảnh video YouTube kèm huy hiệu ▶), tên, hiệp × rep, chevron |
+| `ExerciseVideoPlayer` | Video YouTube 16:9, bo `card`: ảnh thu nhỏ + nút ▶ kính, bấm mới tải và phát tại chỗ; lỗi thì "Thử lại"; luôn có "Mở YouTube". Nhận `FitVideo` (tạo từ `FitCore.YouTubeVideo`) |
+| `MetricGauge` | Chỉ số trên thang màu (`Gauge` .accessoryLinear): nhãn, số, vùng đang ở (icon + chữ), hai đầu thang, chú thích |
+| `fitGlass(in:)` | Nền kính cho nút nhỏ nổi trên ảnh/video: Liquid Glass từ iOS 26, `ultraThinMaterial` ở iOS 17–18 |
 | `MeasurementField` | Ô nhập số có đơn vị, bàn phím decimalPad, nút Xong |
 | `RPEPicker` | Chọn mức mệt 1–10, mô tả ngắn mỗi mức |
 | `StepProgressBar` | Thanh tiến độ các bước + "Bước x/y" (luồng nhiều bước mẫu E) |
@@ -130,7 +143,7 @@ Mỗi màn PHẢI thuộc đúng một mẫu dưới đây.
 | **B. Danh sách** | NavigationStack, `List(.insetGrouped)`, hàng chuẩn có chevron, search nếu nhiều mục | Lịch, Thư viện, Cài đặt, Lịch sử buổi tập |
 | **C. Chi tiết** | Push từ A/B, title inline, `FitScreen`, media ở đầu, BottomActionBar nếu có hành động | Chi tiết động tác, chi tiết buổi, so sánh ảnh |
 | **D. Nhập liệu (sheet)** | `.sheet`, NavigationStack, Huỷ trái / Lưu phải, `Form` insetGrouped dùng MeasurementField | Check-in tuần, sửa hồ sơ, dời buổi |
-| **E. Toàn màn hình tập trung** | `.fullScreenCover`, không tab bar, nút đóng (xmark) trái trên, nội dung giữa, BottomActionBar | Onboarding, Workout Player, test thể lực, chụp ảnh |
+| **E. Toàn màn hình tập trung** | `.fullScreenCover`, không tab bar, nút đóng (xmark) trái trên, nội dung giữa, BottomActionBar | Onboarding (màn chào + 4 bước), Workout Player, test thể lực, chụp ảnh |
 
 Điều hướng: tab bar 4 tab cố định; mỗi tab một NavigationStack riêng; không push từ tab này sang tab khác (dùng deep link/đổi tab).
 
@@ -139,7 +152,16 @@ Mỗi màn PHẢI thuộc đúng một mẫu dưới đây.
 - Mọi màn có dữ liệu phải có trạng thái rỗng (`FitEmptyState`), và lỗi (`FitErrorState`) nếu có thể lỗi.
 - Xoá dữ liệu: confirmationDialog, nút xoá màu đỏ, có Huỷ.
 - Haptic chỉ khi: xong hiệp (light), xong buổi (success), hết giờ nghỉ (warning). Không haptic khi bấm thường.
-- Animation: mặc định hệ thống; tôn trọng Reduce Motion.
+- Animation: mặc định hệ thống; tôn trọng Reduce Motion (chỉ đổi sang mờ dần, không trượt/nảy).
+  - Luồng nhiều bước mẫu E: trượt ngang theo hướng đi (tới: từ phải, lùi: từ trái).
+  - Số đổi giá trị: `.contentTransition(.numericText())`. Nút bấm: thu nhỏ 0,97 khi nhấn.
+  - Symbol: `.symbolEffect(.bounce)` một lần khi màn xuất hiện, chỉ ở màn chào và thẻ mục tiêu.
+
+## 5b. Video động tác
+
+- Không tự quay/vẽ ảnh động tác. Mỗi động tác trỏ tới một video YouTube đã duyệt: trong JSON nội dung `"video": { "youtube": "<link hoặc id>", "end": 45 }` (thời điểm bắt đầu lấy từ `?t=` trong link). `FitCore.YouTubeVideo(link:)` đọc mọi dạng link (youtu.be, watch, shorts, embed).
+- Phát bằng player `youtube-nocookie.com` nhúng trong trang có origin `https://<bundle id>` (YouTube từ chối nhúng không có Referer, lỗi 153). Không tự tải video khi chưa bấm.
+- Ghi nguồn (kênh) dưới video. Video bị chặn nhúng/không mạng: người dùng vẫn có "Mở YouTube".
 - Quyền (thông báo, camera): màn giải thích ngắn (mẫu E) trước khi hệ thống hỏi; bị từ chối thì app vẫn dùng được và có nút mở Cài đặt.
 
 ## 6. Văn phong
