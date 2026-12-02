@@ -8,5 +8,5 @@ python3 -I scripts/build_content.py
 DEST=Packages/FitKit/Sources/FitContent/Resources
 rm -rf "$DEST"
 mkdir -p "$DEST"
-cp content/build/exercises.json "$DEST/"
+cp content/build/exercises.json content/build/programs.json "$DEST/"
 echo "copied to $DEST"
