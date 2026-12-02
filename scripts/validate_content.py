@@ -2,13 +2,11 @@
 """Validate content/exercises/*.json against content/schema/exercise.schema.json.
 
 Stdlib only (no jsonschema): implements the subset of JSON Schema the exercise schema uses,
-plus cross-file rules (id = file name, easier/harder exist, media files exist and are 4:3 PNG,
-video is a valid YouTube link, style rules from docs/design-system.md §6). Exit code 1 on any error.
+plus cross-file rules (id = file name, easier/harder exist, video is a valid YouTube link, style rules from docs/design-system.md §6). Exit code 1 on any error.
 """
 
 import json
 import re
-import struct
 import sys
 from pathlib import Path
 
@@ -65,13 +63,6 @@ def check(value, schema, path, errors):
         for key, sub in props.items():
             if key in value:
                 check(value[key], sub, f"{path}.{key}", errors)
-
-
-def png_size(path):
-    data = path.read_bytes()[:24]
-    if data[:8] != b"\x89PNG\r\n\x1a\n":
-        return None
-    return struct.unpack(">II", data[16:24])
 
 
 YOUTUBE_ID = re.compile(r"^[A-Za-z0-9_-]{11}$")
@@ -148,13 +139,6 @@ def validate(exercises):
             ref = ex[key]
             if ref is not None and (ref not in ids or ref == ex["id"]):
                 errors.append(f"{rel}: {key} '{ref}' is not another exercise")
-        for frame, name in ex["media"].items():
-            media = CONTENT / "media" / name
-            size = png_size(media) if media.exists() else None
-            if size is None:
-                errors.append(f"{rel}: media.{frame} '{name}' missing or not PNG")
-            elif size[0] * 3 != size[1] * 4:
-                errors.append(f"{rel}: media.{frame} is {size[0]}x{size[1]}, must be 4:3")
         errors += video_errors(ex, rel)
         errors += style_errors(ex, rel)
     return errors

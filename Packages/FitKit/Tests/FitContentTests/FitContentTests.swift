@@ -34,8 +34,7 @@ private func fixture(
            "equipment": [], "muscles": ["Ngực"], "measure": "reps", "perSide": false,
            "summary": "Hạ ngực rồi đẩy lên", "steps": ["a", "b", "c"], "breathing": "Thở ra khi đẩy lên.",
            "mistakes": [{"mistake": "x", "fix": "y"}, {"mistake": "z", "fix": "w"}],
-           "easier": \(easierJSON), "harder": null,
-           "media": {"start": "push-up_start.png", "end": "push-up_end.png"}\(video)}
+           "easier": \(easierJSON), "harder": null\(video)}
         ]}
         """.utf8)
 }
@@ -43,9 +42,6 @@ private func fixture(
 @Test func bundledCatalogLoads() throws {
     let catalog = try ExerciseCatalog.bundled()
     #expect(catalog.exercises.allSatisfy { $0.reviewed })
-    for exercise in catalog.exercises {
-        #expect(catalog.frameURLs(for: exercise).count == 2)
-    }
 }
 
 @Test func catalogDecodesAndResolvesLinks() throws {
@@ -54,7 +50,6 @@ private func fixture(
     #expect(pushUp.pattern == .pushHorizontal)
     #expect(pushUp.measure == .reps)
     #expect(catalog.easier(than: pushUp) == nil)  // not in catalog
-    #expect(catalog.frameURLs(for: pushUp).isEmpty)
 }
 
 @Test func videoIsOptional() throws {
@@ -112,10 +107,6 @@ private func fixture(
         if let video = exercise.video {
             #expect(video.youTubeVideo != nil, "\(exercise.id) video link")
             #expect(!video.credit.isEmpty, "\(exercise.id) video credit")
-        }
-        for name in [exercise.media.start, exercise.media.end] {
-            let url = contentDirectory.appendingPathComponent("media").appendingPathComponent(name)
-            #expect(FileManager.default.fileExists(atPath: url.path), "\(name) missing")
         }
     }
 }

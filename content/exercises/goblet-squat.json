@@ -37,10 +37,6 @@
   ],
   "easier": "bodyweight-squat",
   "harder": "bulgarian-split-squat",
-  "media": {
-    "start": "goblet-squat_start.png",
-    "end": "goblet-squat_end.png"
-  },
   "video": {
     "youtube": "https://youtu.be/OmPAYXdeRAo",
     "credit": "MuscleWiki"

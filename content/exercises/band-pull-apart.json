@@ -36,10 +36,6 @@
   ],
   "easier": null,
   "harder": "band-row",
-  "media": {
-    "start": "band-pull-apart_start.png",
-    "end": "band-pull-apart_end.png"
-  },
   "video": {
     "youtube": "https://youtu.be/GdnB8B5RmzI",
     "credit": "LLL Exercise Library"

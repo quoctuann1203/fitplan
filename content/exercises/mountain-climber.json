@@ -35,10 +35,6 @@
   ],
   "easier": "plank",
   "harder": null,
-  "media": {
-    "start": "mountain-climber_start.png",
-    "end": "mountain-climber_end.png"
-  },
   "video": {
     "youtube": "https://youtu.be/kLh-uczlPLg",
     "credit": "PureGym"

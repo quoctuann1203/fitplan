@@ -34,10 +34,6 @@
   ],
   "easier": null,
   "harder": "single-leg-glute-bridge",
-  "media": {
-    "start": "glute-bridge_start.png",
-    "end": "glute-bridge_end.png"
-  },
   "video": {
     "youtube": "https://youtu.be/MD_-0I7LIiQ",
     "credit": "Travis Tarrant"

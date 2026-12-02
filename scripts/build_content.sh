@@ -9,7 +9,4 @@ DEST=Packages/FitKit/Sources/FitContent/Resources
 rm -rf "$DEST"
 mkdir -p "$DEST"
 cp content/build/exercises.json "$DEST/"
-if [ -n "$(ls content/build/media)" ]; then
-    cp -R content/build/media "$DEST/"
-fi
 echo "copied to $DEST"

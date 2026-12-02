@@ -23,12 +23,6 @@ public struct Exercise: Codable, Hashable, Identifiable, Sendable {
         public let fix: String
     }
 
-    /// File names of the start and end frames, under `Resources/media`.
-    public struct Media: Codable, Hashable, Sendable {
-        public let start: String
-        public let end: String
-    }
-
     /// A YouTube demo (`content/schema`: `video`). The link is checked by the validator;
     /// use `youTubeVideo` to get the parsed id and clip.
     public struct Video: Codable, Hashable, Sendable {
@@ -61,14 +55,13 @@ public struct Exercise: Codable, Hashable, Identifiable, Sendable {
     public let measure: Measure
     /// Reps or seconds count per side.
     public let perSide: Bool
-    /// One line describing the movement, used as the media accessibility label.
+    /// One line describing the movement, used as the video accessibility label.
     public let summary: String
     public let steps: [String]
     public let breathing: String
     public let mistakes: [Mistake]
     public let easier: String?
     public let harder: String?
-    public let media: Media
     /// Demo video; nil until one is chosen and reviewed.
     public let video: Video?
 }

@@ -83,7 +83,3 @@ Mỗi động tác có `"video": {"youtube": "<link>", "credit": "<kênh>"}`, ph
 | Mountain Climber | https://youtu.be/kLh-uczlPLg | PureGym |
 
 Video có thể bị chủ kênh xoá hoặc tắt nhúng sau này; khi đó app vẫn hiện nút "Mở YouTube" và người dùng thấy "Không phát được video". Thay link trong JSON rồi `make content`.
-
-## Ảnh minh hoạ (tạm, không còn hiện trong app)
-
-Mọi động tác vẫn có ảnh tạm PNG 1200×900 (4:3) trong `content/media/` vì `media` còn bắt buộc trong schema, nhưng app đã chuyển sang video (`ExerciseMedia` đã bị bỏ). Có thể bỏ trường `media` và thư mục ảnh tạm ở một thay đổi sau. Tạo lại ảnh tạm: `make placeholders`.

@@ -7,7 +7,7 @@
   "additionalProperties": false,
   "required": [
     "id", "name", "reviewed", "pattern", "equipment", "muscles", "measure", "perSide",
-    "summary", "steps", "breathing", "mistakes", "easier", "harder", "media"
+    "summary", "steps", "breathing", "mistakes", "easier", "harder"
   ],
   "properties": {
     "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Trùng tên file, không đổi sau khi phát hành." },
@@ -42,16 +42,6 @@
     },
     "easier": { "type": ["string", "null"], "description": "id động tác dễ hơn, phải có trong content/exercises." },
     "harder": { "type": ["string", "null"], "description": "id động tác khó hơn, phải có trong content/exercises." },
-    "media": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["start", "end"],
-      "properties": {
-        "start": { "type": "string", "pattern": "\\.png$" },
-        "end": { "type": "string", "pattern": "\\.png$" }
-      },
-      "description": "Tên file trong content/media, ảnh 4:3."
-    },
     "video": {
       "type": "object",
       "additionalProperties": false,
