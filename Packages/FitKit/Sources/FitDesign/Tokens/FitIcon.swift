@@ -59,4 +59,16 @@ public enum FitIcon {
     public static let easier = "tortoise"
     public static let harder = "hare"
     public static let equipment = "dumbbell"
+
+    // Workout Player
+    public static let pause = "pause.fill"
+    public static let previous = "backward.end.fill"
+    public static let skip = "forward.end.fill"
+    public static let addTime = "plus"
+    public static let done = "checkmark"
+    public static let water = "drop"
+    public static let carbs = "leaf"
+    public static let soundOn = "speaker.wave.2"
+    public static let soundOff = "speaker.slash"
+    public static let record = "square.and.pencil"
 }

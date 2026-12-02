@@ -18,7 +18,7 @@ public enum WorkoutStatus: String, Sendable, Codable, CaseIterable {
 }
 
 /// Adds the program calendar. `UserProfile`, `Measurement` and `FitnessTest` are unchanged and
-/// shared with `SchemaV1`. Never edit after release: add `SchemaV3` plus a migration stage.
+/// shared with `SchemaV1` (`FitnessTest` here is the V1 shape; V3 changes it). Never edit after release: add `SchemaV3` plus a migration stage.
 public enum SchemaV2: VersionedSchema {
     public static let versionIdentifier = Schema.Version(2, 0, 0)
 

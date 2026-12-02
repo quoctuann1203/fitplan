@@ -57,3 +57,51 @@ extension EnrollmentRepository {
             startDate: profile.programStartDate, now: now, calendar: calendar)
     }
 }
+
+/// One calendar day of the program, numbered from 1 (the start date), for the Day 1…84 grid.
+public struct ProgramDay: Identifiable {
+    /// 1-based day number.
+    public let number: Int
+    /// Start of the day.
+    public let date: Date
+    /// Program week (day 1–7 = week 1).
+    public let week: Int
+    /// The session on this day, or nil for a rest day.
+    public let workout: ScheduledWorkout?
+
+    public var id: Int { number }
+}
+
+extension Enrollment {
+    /// Number of days the grid shows: every day of every program week.
+    public var dayCount: Int { lastWeek * 7 }
+
+    /// Every program day from the start date, with the session on that day (the first one if
+    /// a reschedule put two on a day). Sessions moved outside the program weeks are not shown.
+    public func programDays(calendar: Calendar) -> [ProgramDay] {
+        let start = calendar.startOfDay(for: startDate)
+        var byDay: [Date: ScheduledWorkout] = [:]
+        for workout in sortedWorkouts {
+            let day = calendar.startOfDay(for: workout.date)
+            if byDay[day] == nil { byDay[day] = workout }
+        }
+        return (0..<dayCount).compactMap { offset in
+            guard let date = calendar.date(byAdding: .day, value: offset, to: start) else {
+                return nil
+            }
+            let day = calendar.startOfDay(for: date)
+            return ProgramDay(
+                number: offset + 1, date: day, week: offset / 7 + 1, workout: byDay[day])
+        }
+    }
+
+    /// 1-based program day of `day`, clamped to `1...dayCount`.
+    public func dayNumber(of day: Date, calendar: Calendar) -> Int {
+        let days =
+            calendar.dateComponents(
+                [.day], from: calendar.startOfDay(for: startDate),
+                to: calendar.startOfDay(for: day)
+            ).day ?? 0
+        return min(max(days + 1, 1), dayCount)
+    }
+}

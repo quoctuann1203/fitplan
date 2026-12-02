@@ -174,4 +174,3 @@ public enum SchemaV1: VersionedSchema {
 public typealias UserProfile = SchemaV1.UserProfile
 /// Named `BodyMeasurement` so it does not clash with `Foundation.Measurement`.
 public typealias BodyMeasurement = SchemaV1.Measurement
-public typealias FitnessTest = SchemaV1.FitnessTest

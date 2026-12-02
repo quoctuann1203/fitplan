@@ -38,7 +38,7 @@
             "colors", "colors2", "type", "spacing", "format", "icons", "card", "metrics",
             "metrics2", "gauge",
             "buttons", "status", "timer", "timerDone", "workout", "workout2", "exerciseRow",
-            "workoutRow", "stepList", "media",
+            "workoutRow", "dayCell", "stepList", "media",
             "media2", "field", "rpe", "steps", "states", "statesError", "comparison", "charts",
             "charts2",
         ]
@@ -278,6 +278,15 @@
                 CircularTimer(endsAt: .distantPast, duration: 90).frame(maxWidth: .infinity)
             }
             .id("timerDone")
+            FitCard {
+                Text("Động tác tính giờ, tạm dừng").font(FitFont.cardTitle)
+                CircularTimer(
+                    endsAt: .now, duration: 30, caption: "Đã tạm dừng",
+                    systemImage: FitIcon.pause, accessibilityLabel: "Thời gian còn lại",
+                    pausedRemaining: 18
+                )
+                .frame(maxWidth: .infinity)
+            }
         }
 
         @ViewBuilder private var workout: some View {
@@ -333,6 +342,18 @@
                 Divider()
                 WorkoutRow(
                     title: "Kiểm tra thể lực", dateText: "T6, 1/1", chips: [.deload, .fitnessTest])
+            }
+
+            SectionHeader("DayCell")
+                .id("dayCell")
+            HStack(spacing: FitSpacing.xs) {
+                DayCell(number: 8, status: .completed)
+                DayCell(number: 9, status: .rest)
+                DayCell(number: 10, status: .missed)
+                DayCell(number: 11, status: .rest)
+                DayCell(number: 12, status: .planned, isToday: true)
+                DayCell(number: 13, status: .rest)
+                DayCell(number: 28, status: .test)
             }
 
             SectionHeader("FitStepList")

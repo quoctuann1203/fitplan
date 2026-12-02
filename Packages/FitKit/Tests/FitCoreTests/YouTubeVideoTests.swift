@@ -78,6 +78,15 @@ struct YouTubeVideoTests {
         #expect(items["start"] == "12")
         #expect(items["end"] == "40")
         #expect(items["origin"] == "https://com.example.app")
+        #expect(items["mute"] == nil)
+
+        let looping = video.embedURL(loopsMuted: true)
+        let loopItems = Dictionary(
+            uniqueKeysWithValues: (URLComponents(url: looping, resolvingAgainstBaseURL: false)?
+                .queryItems ?? []).map { ($0.name, $0.value) })
+        #expect(loopItems["mute"] == "1")
+        #expect(loopItems["loop"] == "1")
+        #expect(loopItems["playlist"] == "l83R5PblSMA")
     }
 
     @Test func watchAndThumbnailURLs() throws {

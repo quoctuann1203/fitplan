@@ -79,15 +79,17 @@ public final class MeasurementRepository {
         pushUps: Int,
         squatsIn60s: Int,
         plankSeconds: Int,
+        tableRows: Int? = nil,
         note: String? = nil
     ) throws -> FitnessTest {
         guard pushUps >= 0 else { throw FormulaError.outOfRange(field: "pushUps") }
         guard squatsIn60s >= 0 else { throw FormulaError.outOfRange(field: "squatsIn60s") }
         guard plankSeconds >= 0 else { throw FormulaError.outOfRange(field: "plankSeconds") }
+        if let tableRows, tableRows < 0 { throw FormulaError.outOfRange(field: "tableRows") }
 
         let test = FitnessTest(
             date: date, kind: kind, pushUps: pushUps, squatsIn60s: squatsIn60s,
-            plankSeconds: plankSeconds, note: note)
+            plankSeconds: plankSeconds, tableRows: tableRows, note: note)
         context.insert(test)
         try context.save()
         return test

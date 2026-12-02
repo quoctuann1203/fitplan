@@ -22,4 +22,7 @@ public enum FitSize {
     public static let minTapTarget: CGFloat = 44
     /// Minimum height of primary and secondary buttons.
     public static let buttonHeight: CGFloat = 50
+    /// Width of the icon column in a list of `Label`s, so texts line up whatever the symbol's
+    /// own width. Wrap in `@ScaledMetric(relativeTo: .body)`.
+    public static let iconColumn: CGFloat = 28
 }

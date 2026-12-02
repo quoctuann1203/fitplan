@@ -26,6 +26,20 @@ struct FitFormatTests {
         #expect(FitFormat.change(-0.04, unit: "kg") == nb("0 kg"))
     }
 
+    @Test func player() {
+        #expect(FitFormat.reps(12) == "×12")
+        #expect(FitFormat.times(12) == nb("12 lần"))
+        #expect(FitFormat.programDay(17, of: 84) == nb("Ngày 17/84"))
+        #expect(FitFormat.set(2, of: 3) == nb("Hiệp 2/3"))
+        #expect(FitFormat.round(1, of: 4) == nb("Vòng 1/4"))
+        #expect(FitFormat.milliliters(400...600) == nb("400–600 ml"))
+        #expect(FitFormat.durationValue(44) == "44")
+        #expect(FitFormat.durationUnit(44) == "giây")
+        #expect(FitFormat.durationValue(754) == "13")
+        #expect(FitFormat.durationUnit(754) == "phút")
+        #expect(FitFormat.durationValue(60) == "1")
+    }
+
     @Test func timer() {
         #expect(FitFormat.timer(90) == "1:30")
         #expect(FitFormat.timer(5) == "0:05")

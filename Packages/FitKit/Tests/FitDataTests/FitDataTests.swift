@@ -40,15 +40,17 @@ struct SchemaTests: InMemoryStore {
 
     init() throws { container = try makeContainer(inMemory: true) }
 
-    @Test func migrationPlanRunsV1ToV2() {
+    @Test func migrationPlanRunsV1ToV3() {
         #expect(
             FitMigrationPlan.schemas.map { ObjectIdentifier($0) } == [
                 ObjectIdentifier(SchemaV1.self), ObjectIdentifier(SchemaV2.self),
+                ObjectIdentifier(SchemaV3.self),
             ])
-        #expect(FitMigrationPlan.stages.count == 1)
+        #expect(FitMigrationPlan.stages.count == 2)
         #expect(SchemaV1.versionIdentifier == Schema.Version(1, 0, 0))
         #expect(SchemaV2.versionIdentifier == Schema.Version(2, 0, 0))
-        #expect(CurrentSchema.self == SchemaV2.self)
+        #expect(SchemaV3.versionIdentifier == Schema.Version(3, 0, 0))
+        #expect(CurrentSchema.self == SchemaV3.self)
     }
 
     @Test func inMemoryContainerStartsEmpty() throws {
@@ -213,6 +215,21 @@ struct MeasurementRepositoryTests: InMemoryStore {
         #expect(tests.last?.pushUps == 30)
     }
 
+    @Test func fitnessTestKeepsTableRows() throws {
+        let repo = MeasurementRepository(context: context)
+        try repo.addFitnessTest(
+            kind: .weekly, date: day0, pushUps: 12, squatsIn60s: 30, plankSeconds: 40,
+            tableRows: 8)
+        try repo.addFitnessTest(
+            kind: .weekly, date: day(1), pushUps: 12, squatsIn60s: 30, plankSeconds: 40)
+        #expect(try repo.fitnessTests().map(\.tableRows) == [8, nil])
+        #expect(throws: FormulaError.outOfRange(field: "tableRows")) {
+            try repo.addFitnessTest(
+                kind: .weekly, date: day0, pushUps: 1, squatsIn60s: 1, plankSeconds: 1,
+                tableRows: -1)
+        }
+    }
+
     @Test func fitnessTestRejectsNegativeValues() throws {
         let repo = MeasurementRepository(context: context)
         #expect(throws: FormulaError.outOfRange(field: "plankSeconds")) {
@@ -289,5 +306,34 @@ struct ProfilePreferencesTests: InMemoryStore {
                 ProfileInput(sex: .male, birthYear: 2000, heightCm: 168, parqAnswers: [false]),
                 programStartDate: day0, now: day0, calendar: calendar)
         }
+    }
+}
+
+@Suite("Migration V2 → V3")
+@MainActor
+struct MigrationV3Tests {
+    /// A store written by SchemaV2 opens on the current schema with its rows kept.
+    @Test func v2StoreOpensOnV3() throws {
+        let dir = FileManager.default.temporaryDirectory
+            .appendingPathComponent("fitplan-migration-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let url = dir.appendingPathComponent("store.sqlite")
+
+        do {
+            let schema = Schema(versionedSchema: SchemaV2.self)
+            let v2 = try ModelContainer(
+                for: schema, configurations: [ModelConfiguration(schema: schema, url: url)])
+            v2.mainContext.insert(
+                SchemaV1.FitnessTest(
+                    date: day0, kind: .baseline, pushUps: 15, squatsIn60s: 35, plankSeconds: 45))
+            try v2.mainContext.save()
+        }
+
+        let v3 = try makeContainer(url: url)
+        let tests = try MeasurementRepository(context: v3.mainContext).fitnessTests()
+        #expect(tests.count == 1)
+        #expect(tests.first?.pushUps == 15)
+        #expect(tests.first?.tableRows == nil)
     }
 }
