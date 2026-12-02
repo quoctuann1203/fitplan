@@ -28,6 +28,7 @@ let package = Package(
         .testTarget(name: "FitCoreTests", dependencies: ["FitCore"]),
         .testTarget(name: "FitContentTests", dependencies: ["FitContent"]),
         .testTarget(name: "FitDataTests", dependencies: ["FitData"]),
+        .testTarget(name: "FitDesignTests", dependencies: ["FitDesign"]),
     ]
         + featureTargets.map { name in
             .target(

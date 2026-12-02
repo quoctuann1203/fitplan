@@ -1,0 +1,57 @@
+import Foundation
+import Testing
+
+@testable import FitDesign
+
+/// Expected strings are written with a normal space; FitFormat uses U+00A0 before units.
+private func nb(_ s: String) -> String { s.replacingOccurrences(of: " ", with: "\u{00A0}") }
+
+@Suite("FitFormat vi_VN")
+struct FitFormatTests {
+    @Test func unitsMatchDesignSystemExamples() {
+        #expect(FitFormat.weight(69) == nb("69,0 kg"))
+        #expect(FitFormat.length(84) == nb("84 cm"))
+        #expect(FitFormat.length(84.5) == nb("84,5 cm"))
+        #expect(FitFormat.percent(18.148) == "18,1%")
+        #expect(FitFormat.kcal(1920) == nb("1.920 kcal"))
+        #expect(FitFormat.kcal(1720.625...1920.625) == nb("1.721–1.921 kcal"))
+        #expect(FitFormat.grams(110.4...138) == nb("110–138 g"))
+    }
+
+    @Test func signedChanges() {
+        #expect(FitFormat.change(0.5, unit: "kg") == nb("+0,5 kg"))
+        #expect(FitFormat.change(-1, unit: "cm") == nb("\u{2212}1 cm"))
+        #expect(FitFormat.change(-0.8, unit: "%") == "\u{2212}0,8%")
+        #expect(FitFormat.change(0.04, unit: "kg") == nb("0 kg"))
+        #expect(FitFormat.change(-0.04, unit: "kg") == nb("0 kg"))
+    }
+
+    @Test func timer() {
+        #expect(FitFormat.timer(90) == "1:30")
+        #expect(FitFormat.timer(5) == "0:05")
+        #expect(FitFormat.timer(4.2) == "0:05")
+        #expect(FitFormat.timer(0) == "0:00")
+        #expect(FitFormat.timer(-3) == "0:00")
+    }
+
+    @Test func workout() {
+        #expect(FitFormat.setsReps(sets: 3, reps: 12) == "3\u{00A0}hiệp × 12")
+        #expect(FitFormat.minutes(45) == nb("45 phút"))
+    }
+
+    @Test func dayAndTime() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try #require(TimeZone(identifier: "Asia/Ho_Chi_Minh"))
+        // Monday 8 Dec 2025, 18:30 local.
+        let monday = try #require(
+            calendar.date(from: DateComponents(year: 2025, month: 12, day: 8, hour: 18, minute: 30))
+        )
+        #expect(FitFormat.day(monday, calendar: calendar) == "T2, 8/12")
+        #expect(FitFormat.time(monday, calendar: calendar) == "18:30")
+
+        let sunday = try #require(
+            calendar.date(from: DateComponents(year: 2025, month: 12, day: 14, hour: 7, minute: 5)))
+        #expect(FitFormat.day(sunday, calendar: calendar) == "CN, 14/12")
+        #expect(FitFormat.time(sunday, calendar: calendar) == "07:05")
+    }
+}
