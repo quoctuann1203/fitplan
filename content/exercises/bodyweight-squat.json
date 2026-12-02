@@ -1,0 +1,41 @@
+{
+  "id": "bodyweight-squat",
+  "name": "Bodyweight Squat",
+  "reviewed": false,
+  "pattern": "squat",
+  "equipment": [],
+  "muscles": [
+    "Đùi trước",
+    "Mông"
+  ],
+  "measure": "reps",
+  "perSide": false,
+  "summary": "Hạ hông xuống rồi đứng lên",
+  "steps": [
+    "Đứng hai chân rộng bằng vai, mũi chân hơi mở ra ngoài.",
+    "Đẩy hông ra sau và gập gối, hạ người đến khi đùi gần song song sàn.",
+    "Giữ ngực mở, gót chân bám sàn.",
+    "Đạp cả bàn chân xuống sàn để đứng lên."
+  ],
+  "breathing": "Hít vào khi hạ xuống, thở ra khi đứng lên.",
+  "mistakes": [
+    {
+      "mistake": "Gối chụm vào trong khi đứng lên.",
+      "fix": "Đẩy gối hướng theo mũi chân suốt động tác."
+    },
+    {
+      "mistake": "Gót chân nhấc khỏi sàn.",
+      "fix": "Dồn trọng tâm về giữa bàn chân, hạ nông hơn đến khi giữ được gót."
+    },
+    {
+      "mistake": "Lưng cong tròn ở cuối động tác.",
+      "fix": "Chỉ hạ đến độ sâu bạn còn giữ lưng thẳng."
+    }
+  ],
+  "easier": null,
+  "harder": "goblet-squat",
+  "media": {
+    "start": "bodyweight-squat_start.png",
+    "end": "bodyweight-squat_end.png"
+  }
+}

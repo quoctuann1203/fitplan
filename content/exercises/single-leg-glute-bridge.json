@@ -1,0 +1,41 @@
+{
+  "id": "single-leg-glute-bridge",
+  "name": "Single-Leg Glute Bridge",
+  "reviewed": false,
+  "pattern": "hinge",
+  "equipment": [],
+  "muscles": [
+    "Mông",
+    "Đùi sau"
+  ],
+  "measure": "reps",
+  "perSide": true,
+  "summary": "Nằm ngửa, đẩy hông lên bằng một chân",
+  "steps": [
+    "Nằm ngửa, co một gối, chân kia duỗi thẳng nâng khỏi sàn.",
+    "Đạp gót chân trụ và đẩy hông lên đến khi thân người thẳng.",
+    "Giữ hai hông ngang bằng trong 1 giây.",
+    "Hạ xuống chậm rồi lặp lại."
+  ],
+  "breathing": "Thở ra khi đẩy hông lên, hít vào khi hạ xuống.",
+  "mistakes": [
+    {
+      "mistake": "Hông bên chân nâng bị xệ xuống.",
+      "fix": "Siết bụng và mông bên chân trụ, đẩy lên thấp hơn nếu cần."
+    },
+    {
+      "mistake": "Dùng chân nâng vung lên để lấy đà.",
+      "fix": "Giữ chân nâng yên ở một độ cao trong suốt hiệp."
+    },
+    {
+      "mistake": "Ưỡn lưng dưới.",
+      "fix": "Dừng khi vai, hông, gối thẳng hàng."
+    }
+  ],
+  "easier": "glute-bridge",
+  "harder": null,
+  "media": {
+    "start": "single-leg-glute-bridge_start.png",
+    "end": "single-leg-glute-bridge_end.png"
+  }
+}

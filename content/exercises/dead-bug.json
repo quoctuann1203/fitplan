@@ -1,0 +1,40 @@
+{
+  "id": "dead-bug",
+  "name": "Dead Bug",
+  "reviewed": false,
+  "pattern": "core",
+  "equipment": [],
+  "muscles": [
+    "Cơ bụng"
+  ],
+  "measure": "reps",
+  "perSide": true,
+  "summary": "Nằm ngửa, duỗi tay và chân đối bên",
+  "steps": [
+    "Nằm ngửa, hai tay đưa thẳng lên trần, hai gối co 90 độ trên hông.",
+    "Ép lưng dưới xuống sàn.",
+    "Duỗi một tay ra sau đầu và chân đối bên ra xa, gần chạm sàn.",
+    "Đưa về giữa rồi đổi bên."
+  ],
+  "breathing": "Thở ra khi duỗi tay chân ra, hít vào khi đưa về.",
+  "mistakes": [
+    {
+      "mistake": "Lưng dưới nhấc khỏi sàn.",
+      "fix": "Duỗi chân cao hơn, chỉ đến mức lưng vẫn ép sàn."
+    },
+    {
+      "mistake": "Làm quá nhanh.",
+      "fix": "Duỗi ra trong khoảng 2 giây, đưa về chậm."
+    },
+    {
+      "mistake": "Nín thở.",
+      "fix": "Thở ra hết khi duỗi để bụng siết chặt hơn."
+    }
+  ],
+  "easier": "bird-dog",
+  "harder": "plank",
+  "media": {
+    "start": "dead-bug_start.png",
+    "end": "dead-bug_end.png"
+  }
+}

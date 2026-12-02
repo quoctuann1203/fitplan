@@ -1,0 +1,44 @@
+{
+  "id": "goblet-squat",
+  "name": "Goblet Squat",
+  "reviewed": false,
+  "pattern": "squat",
+  "equipment": [
+    "dumbbell"
+  ],
+  "muscles": [
+    "Đùi trước",
+    "Mông",
+    "Cơ bụng"
+  ],
+  "measure": "reps",
+  "perSide": false,
+  "summary": "Ôm tạ trước ngực, hạ hông rồi đứng lên",
+  "steps": [
+    "Ôm một đầu tạ đơn sát ngực, hai khuỷu tay hướng xuống.",
+    "Đứng hai chân rộng hơn vai một chút, mũi chân hơi mở.",
+    "Đẩy hông ra sau và gập gối, hạ đến khi khuỷu tay chạm nhẹ vào gối.",
+    "Đạp sàn để đứng lên, giữ tạ sát người."
+  ],
+  "breathing": "Hít vào và giữ bụng chắc khi hạ xuống, thở ra khi đứng lên.",
+  "mistakes": [
+    {
+      "mistake": "Tạ trôi ra xa người, lưng gập về trước.",
+      "fix": "Giữ tạ chạm ngực và khuỷu tay hướng xuống sàn."
+    },
+    {
+      "mistake": "Gối chụm vào trong.",
+      "fix": "Đẩy gối ra theo hướng mũi chân."
+    },
+    {
+      "mistake": "Hạ quá nhanh rồi bật lên.",
+      "fix": "Hạ chậm khoảng 2 giây, dừng ngắn ở dưới rồi mới đứng lên."
+    }
+  ],
+  "easier": "bodyweight-squat",
+  "harder": "bulgarian-split-squat",
+  "media": {
+    "start": "goblet-squat_start.png",
+    "end": "goblet-squat_end.png"
+  }
+}

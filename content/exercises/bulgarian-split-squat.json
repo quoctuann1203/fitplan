@@ -1,0 +1,43 @@
+{
+  "id": "bulgarian-split-squat",
+  "name": "Bulgarian Split Squat",
+  "reviewed": false,
+  "pattern": "lunge",
+  "equipment": [
+    "chair"
+  ],
+  "muscles": [
+    "Đùi trước",
+    "Mông"
+  ],
+  "measure": "reps",
+  "perSide": true,
+  "summary": "Gác mu bàn chân sau lên ghế, hạ người bằng chân trước",
+  "steps": [
+    "Đứng quay lưng vào ghế, gác mu bàn chân sau lên mặt ghế.",
+    "Bước chân trước ra xa ghế khoảng một sải dài.",
+    "Hạ người thẳng xuống đến khi đùi trước gần song song sàn.",
+    "Đạp cả bàn chân trước để đứng lên."
+  ],
+  "breathing": "Hít vào khi hạ xuống, thở ra khi đứng lên.",
+  "mistakes": [
+    {
+      "mistake": "Chân trước đặt quá gần ghế, gối lao về trước.",
+      "fix": "Lùi chân trước ra xa hơn rồi thử lại một lần ở tư thế thấp nhất."
+    },
+    {
+      "mistake": "Đẩy người lên bằng chân sau.",
+      "fix": "Thả lỏng chân sau, dồn lực vào gót chân trước."
+    },
+    {
+      "mistake": "Hông xoay lệch sang một bên.",
+      "fix": "Giữ hai hông hướng thẳng về trước, chống tay vào tường nếu cần."
+    }
+  ],
+  "easier": "reverse-lunge",
+  "harder": null,
+  "media": {
+    "start": "bulgarian-split-squat_start.png",
+    "end": "bulgarian-split-squat_end.png"
+  }
+}

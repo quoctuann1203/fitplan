@@ -1,0 +1,42 @@
+{
+  "id": "bird-dog",
+  "name": "Bird Dog",
+  "reviewed": false,
+  "pattern": "core",
+  "equipment": [],
+  "muscles": [
+    "Cơ bụng",
+    "Lưng dưới",
+    "Mông"
+  ],
+  "measure": "reps",
+  "perSide": true,
+  "summary": "Quỳ bốn điểm, duỗi tay và chân đối bên",
+  "steps": [
+    "Quỳ bốn điểm, tay dưới vai, gối dưới hông.",
+    "Giữ lưng thẳng như mặt bàn.",
+    "Duỗi một tay về trước và chân đối bên ra sau, ngang thân người.",
+    "Giữ 1–2 giây, đưa về rồi đổi bên."
+  ],
+  "breathing": "Thở ra khi duỗi tay chân, hít vào khi đưa về.",
+  "mistakes": [
+    {
+      "mistake": "Hông xoay lên khi duỗi chân.",
+      "fix": "Giữ hai hông ngang bằng, như có cốc nước đặt trên lưng."
+    },
+    {
+      "mistake": "Nâng chân quá cao, ưỡn lưng.",
+      "fix": "Chỉ nâng chân ngang hông."
+    },
+    {
+      "mistake": "Vung nhanh.",
+      "fix": "Duỗi chậm và giữ tư thế trước khi đổi bên."
+    }
+  ],
+  "easier": null,
+  "harder": "dead-bug",
+  "media": {
+    "start": "bird-dog_start.png",
+    "end": "bird-dog_end.png"
+  }
+}

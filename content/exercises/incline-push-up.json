@@ -1,0 +1,44 @@
+{
+  "id": "incline-push-up",
+  "name": "Incline Push-Up",
+  "reviewed": false,
+  "pattern": "push_horizontal",
+  "equipment": [
+    "table"
+  ],
+  "muscles": [
+    "Ngực",
+    "Tay sau",
+    "Vai trước"
+  ],
+  "measure": "reps",
+  "perSide": false,
+  "summary": "Chống tay lên mép bàn, hạ ngực rồi đẩy lên",
+  "steps": [
+    "Chống hai tay lên mép bàn hoặc ghế chắc chắn, rộng hơn vai một chút.",
+    "Lùi chân ra sau để người thành một đường thẳng từ đầu đến gót.",
+    "Hạ ngực đến gần mép bàn.",
+    "Đẩy mạnh để duỗi thẳng tay."
+  ],
+  "breathing": "Hít vào khi hạ xuống, thở ra khi đẩy lên.",
+  "mistakes": [
+    {
+      "mistake": "Hông võng xuống.",
+      "fix": "Siết bụng và mông như khi giữ plank."
+    },
+    {
+      "mistake": "Đầu chúi về trước.",
+      "fix": "Giữ cổ thẳng theo lưng, ngực chạm trước."
+    },
+    {
+      "mistake": "Bàn hoặc ghế bị trượt.",
+      "fix": "Kê sát tường hoặc dùng mặt phẳng cố định."
+    }
+  ],
+  "easier": null,
+  "harder": "knee-push-up",
+  "media": {
+    "start": "incline-push-up_start.png",
+    "end": "incline-push-up_end.png"
+  }
+}

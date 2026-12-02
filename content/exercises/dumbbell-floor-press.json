@@ -1,0 +1,43 @@
+{
+  "id": "dumbbell-floor-press",
+  "name": "Dumbbell Floor Press",
+  "reviewed": false,
+  "pattern": "push_horizontal",
+  "equipment": [
+    "dumbbell"
+  ],
+  "muscles": [
+    "Ngực",
+    "Tay sau"
+  ],
+  "measure": "reps",
+  "perSide": false,
+  "summary": "Nằm sàn, đẩy hai tạ lên rồi hạ xuống",
+  "steps": [
+    "Nằm ngửa trên sàn, co gối, mỗi tay cầm một tạ đơn ở ngang ngực.",
+    "Đẩy hai tạ thẳng lên trên ngực.",
+    "Hạ tạ chậm đến khi bắp tay sau chạm nhẹ sàn.",
+    "Dừng một nhịp rồi đẩy lên."
+  ],
+  "breathing": "Hít vào khi hạ tạ, thở ra khi đẩy lên.",
+  "mistakes": [
+    {
+      "mistake": "Thả khuỷu tay rơi mạnh xuống sàn.",
+      "fix": "Hạ chậm khoảng 2 giây, chạm sàn thật nhẹ."
+    },
+    {
+      "mistake": "Khuỷu tay bè ngang vai.",
+      "fix": "Khép khuỷu tay khoảng 45 độ so với thân."
+    },
+    {
+      "mistake": "Cổ tay gập ra sau.",
+      "fix": "Giữ cổ tay thẳng, tạ nằm trên cẳng tay."
+    }
+  ],
+  "easier": null,
+  "harder": null,
+  "media": {
+    "start": "dumbbell-floor-press_start.png",
+    "end": "dumbbell-floor-press_end.png"
+  }
+}

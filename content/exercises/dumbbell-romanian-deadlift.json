@@ -1,0 +1,44 @@
+{
+  "id": "dumbbell-romanian-deadlift",
+  "name": "Dumbbell Romanian Deadlift",
+  "reviewed": false,
+  "pattern": "hinge",
+  "equipment": [
+    "dumbbell"
+  ],
+  "muscles": [
+    "Đùi sau",
+    "Mông",
+    "Lưng dưới"
+  ],
+  "measure": "reps",
+  "perSide": false,
+  "summary": "Cầm tạ, đẩy hông ra sau rồi đứng thẳng",
+  "steps": [
+    "Đứng hai chân rộng bằng hông, hai tay cầm tạ đơn trước đùi.",
+    "Hơi chùng gối, đẩy hông ra sau và cúi người, tạ trượt sát theo đùi.",
+    "Hạ đến khi thấy căng đùi sau, thường khoảng giữa ống chân.",
+    "Đẩy hông về trước để đứng thẳng, siết mông ở trên."
+  ],
+  "breathing": "Hít vào khi cúi xuống, thở ra khi đứng lên.",
+  "mistakes": [
+    {
+      "mistake": "Lưng cong tròn.",
+      "fix": "Giữ ngực mở, hạ ít hơn, chỉ đến mức lưng còn thẳng."
+    },
+    {
+      "mistake": "Gập gối như squat.",
+      "fix": "Giữ gối hơi chùng cố định, chuyển động chủ yếu ở hông."
+    },
+    {
+      "mistake": "Tạ đi xa khỏi chân.",
+      "fix": "Giữ tạ chạm nhẹ đùi và ống chân suốt động tác."
+    }
+  ],
+  "easier": "glute-bridge",
+  "harder": null,
+  "media": {
+    "start": "dumbbell-romanian-deadlift_start.png",
+    "end": "dumbbell-romanian-deadlift_end.png"
+  }
+}

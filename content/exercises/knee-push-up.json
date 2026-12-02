@@ -1,0 +1,42 @@
+{
+  "id": "knee-push-up",
+  "name": "Knee Push-Up",
+  "reviewed": false,
+  "pattern": "push_horizontal",
+  "equipment": [],
+  "muscles": [
+    "Ngực",
+    "Tay sau",
+    "Vai trước"
+  ],
+  "measure": "reps",
+  "perSide": false,
+  "summary": "Chống gối, hạ ngực xuống rồi đẩy lên",
+  "steps": [
+    "Chống hai tay rộng hơn vai một chút, hai gối đặt sàn.",
+    "Giữ thân người thẳng từ đầu đến gối.",
+    "Gập khuỷu tay, hạ ngực xuống gần sàn.",
+    "Đẩy sàn ra xa để về vị trí đầu."
+  ],
+  "breathing": "Hít vào khi hạ xuống, thở ra khi đẩy lên.",
+  "mistakes": [
+    {
+      "mistake": "Gập hông, mông chổng lên.",
+      "fix": "Siết mông và bụng để hông thẳng hàng với vai và gối."
+    },
+    {
+      "mistake": "Khuỷu tay bè ngang vai.",
+      "fix": "Khép khuỷu tay chéo về phía sau khoảng 45 độ."
+    },
+    {
+      "mistake": "Chỉ hạ được nửa đường.",
+      "fix": "Hạ chậm hết biên độ, ít lần hơn cũng được."
+    }
+  ],
+  "easier": "incline-push-up",
+  "harder": "push-up",
+  "media": {
+    "start": "knee-push-up_start.png",
+    "end": "knee-push-up_end.png"
+  }
+}

@@ -20,7 +20,9 @@ let package = Package(
     targets: [
         // Pure logic: Foundation only.
         .target(name: "FitCore"),
-        .target(name: "FitContent", dependencies: ["FitCore"]),
+        .target(
+            name: "FitContent", dependencies: ["FitCore"],
+            resources: [.copy("Resources")]),
         .target(name: "FitData", dependencies: ["FitCore"]),
         .target(name: "FitReminders", dependencies: ["FitCore"]),
         .target(name: "FitDesign"),

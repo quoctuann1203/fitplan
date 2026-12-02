@@ -1,0 +1,44 @@
+{
+  "id": "band-row",
+  "name": "Band Row",
+  "reviewed": false,
+  "pattern": "pull",
+  "equipment": [
+    "band"
+  ],
+  "muscles": [
+    "Lưng giữa",
+    "Xô",
+    "Vai sau"
+  ],
+  "measure": "reps",
+  "perSide": false,
+  "summary": "Kéo dây kháng lực về bụng",
+  "steps": [
+    "Ngồi duỗi chân, quấn dây kháng lực qua lòng bàn chân, hai tay cầm hai đầu dây.",
+    "Ngồi thẳng lưng, vai thả xuống.",
+    "Kéo dây về phía bụng, ép hai bả vai lại.",
+    "Duỗi tay về trước chậm, giữ dây luôn căng."
+  ],
+  "breathing": "Thở ra khi kéo về, hít vào khi duỗi tay.",
+  "mistakes": [
+    {
+      "mistake": "Ngả người ra sau để kéo.",
+      "fix": "Giữ thân yên, chọn dây nhẹ hơn nếu phải ngả người."
+    },
+    {
+      "mistake": "Nhún vai khi kéo.",
+      "fix": "Kéo vai xuống và ra sau, cổ thả lỏng."
+    },
+    {
+      "mistake": "Thả dây bật về.",
+      "fix": "Duỗi tay chậm khoảng 2 giây."
+    }
+  ],
+  "easier": "band-pull-apart",
+  "harder": "one-arm-dumbbell-row",
+  "media": {
+    "start": "band-row_start.png",
+    "end": "band-row_end.png"
+  }
+}

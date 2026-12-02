@@ -1,0 +1,44 @@
+{
+  "id": "decline-push-up",
+  "name": "Decline Push-Up",
+  "reviewed": false,
+  "pattern": "push_horizontal",
+  "equipment": [
+    "chair"
+  ],
+  "muscles": [
+    "Ngực trên",
+    "Vai trước",
+    "Tay sau"
+  ],
+  "measure": "reps",
+  "perSide": false,
+  "summary": "Gác chân lên ghế, hạ ngực rồi đẩy lên",
+  "steps": [
+    "Gác mũi chân lên ghế, hai tay chống sàn rộng hơn vai.",
+    "Giữ người thẳng từ đầu đến gót.",
+    "Gập khuỷu tay, hạ ngực về phía sàn.",
+    "Đẩy lên đến khi duỗi thẳng tay."
+  ],
+  "breathing": "Hít vào khi hạ xuống, thở ra khi đẩy lên.",
+  "mistakes": [
+    {
+      "mistake": "Hông võng xuống do chân cao.",
+      "fix": "Siết bụng nhiều hơn, dùng ghế thấp hơn nếu vẫn võng."
+    },
+    {
+      "mistake": "Đầu chạm sàn trước ngực.",
+      "fix": "Nhìn xuống sàn hơi trước tay, ngực hạ trước."
+    },
+    {
+      "mistake": "Ghế bị trượt.",
+      "fix": "Kê ghế sát tường trên sàn không trơn."
+    }
+  ],
+  "easier": "push-up",
+  "harder": null,
+  "media": {
+    "start": "decline-push-up_start.png",
+    "end": "decline-push-up_end.png"
+  }
+}
