@@ -22,11 +22,11 @@ public struct ProgramCatalog: Sendable {
         programs = payload.programs
     }
 
-    /// The catalog bundled in FitContent's `Resources`.
+    /// The catalog bundled in FitContent's `BundledContent`.
     public static func bundled() throws -> ProgramCatalog {
         guard
             let url = Bundle.module.url(
-                forResource: "programs", withExtension: "json", subdirectory: "Resources")
+                forResource: "programs", withExtension: "json", subdirectory: "BundledContent")
         else { throw ContentError.missingResource("programs.json") }
         return try ProgramCatalog(data: Data(contentsOf: url))
     }

@@ -32,11 +32,11 @@ public struct ExerciseCatalog: Sendable {
         byID = Dictionary(payload.exercises.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
     }
 
-    /// The catalog bundled in FitContent's `Resources`.
+    /// The catalog bundled in FitContent's `BundledContent`.
     public static func bundled() throws -> ExerciseCatalog {
         guard
             let url = Bundle.module.url(
-                forResource: "exercises", withExtension: "json", subdirectory: "Resources")
+                forResource: "exercises", withExtension: "json", subdirectory: "BundledContent")
         else { throw ContentError.missingResource("exercises.json") }
         return try ExerciseCatalog(data: Data(contentsOf: url))
     }
