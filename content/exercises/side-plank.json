@@ -1,7 +1,7 @@
 {
   "id": "side-plank",
   "name": "Side Plank",
-  "reviewed": false,
+  "reviewed": true,
   "pattern": "core",
   "equipment": [],
   "muscles": [

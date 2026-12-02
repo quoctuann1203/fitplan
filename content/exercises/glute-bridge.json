@@ -1,7 +1,7 @@
 {
   "id": "glute-bridge",
   "name": "Glute Bridge",
-  "reviewed": false,
+  "reviewed": true,
   "pattern": "hinge",
   "equipment": [],
   "muscles": [

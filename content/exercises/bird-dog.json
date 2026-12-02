@@ -1,7 +1,7 @@
 {
   "id": "bird-dog",
   "name": "Bird Dog",
-  "reviewed": false,
+  "reviewed": true,
   "pattern": "core",
   "equipment": [],
   "muscles": [

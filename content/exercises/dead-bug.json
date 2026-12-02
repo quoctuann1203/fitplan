@@ -1,7 +1,7 @@
 {
   "id": "dead-bug",
   "name": "Dead Bug",
-  "reviewed": false,
+  "reviewed": true,
   "pattern": "core",
   "equipment": [],
   "muscles": [

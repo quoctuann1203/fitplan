@@ -1,7 +1,7 @@
 {
   "id": "dumbbell-floor-press",
   "name": "Dumbbell Floor Press",
-  "reviewed": false,
+  "reviewed": true,
   "pattern": "push_horizontal",
   "equipment": [
     "dumbbell"

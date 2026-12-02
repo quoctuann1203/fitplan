@@ -1,7 +1,7 @@
 {
   "id": "inverted-table-row",
   "name": "Inverted Table Row",
-  "reviewed": false,
+  "reviewed": true,
   "pattern": "pull",
   "equipment": [
     "table"

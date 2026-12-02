@@ -1,7 +1,7 @@
 {
   "id": "dumbbell-shoulder-press",
   "name": "Dumbbell Shoulder Press",
-  "reviewed": false,
+  "reviewed": true,
   "pattern": "push_vertical",
   "equipment": [
     "dumbbell"
@@ -31,7 +31,7 @@
     },
     {
       "mistake": "Hạ tạ quá thấp hoặc quá nhanh.",
-      "fix": "Hạ chậm đến ngang tai hoặc ngang vai rồi dừng."
+      "fix": "Hạ chậm khoảng 2 giây về ngang vai rồi dừng."
     }
   ],
   "easier": null,

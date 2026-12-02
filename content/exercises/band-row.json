@@ -1,7 +1,7 @@
 {
   "id": "band-row",
   "name": "Band Row",
-  "reviewed": false,
+  "reviewed": true,
   "pattern": "pull",
   "equipment": [
     "band"

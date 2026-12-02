@@ -1,4 +1,1062 @@
 {
   "formatVersion": 1,
-  "exercises": []
+  "exercises": [
+    {
+      "id": "band-pull-apart",
+      "name": "Band Pull-Apart",
+      "reviewed": true,
+      "pattern": "pull",
+      "equipment": [
+        "band"
+      ],
+      "muscles": [
+        "Vai sau",
+        "Lưng trên"
+      ],
+      "measure": "reps",
+      "perSide": false,
+      "summary": "Kéo dây kháng lực sang hai bên ngang ngực",
+      "steps": [
+        "Đứng thẳng, hai tay cầm dây kháng lực trước ngực, rộng bằng vai.",
+        "Duỗi gần thẳng tay, hơi chùng khuỷu.",
+        "Kéo dây sang hai bên đến khi dây chạm ngực, ép hai bả vai lại.",
+        "Đưa tay về giữa chậm, giữ dây căng."
+      ],
+      "breathing": "Thở ra khi kéo dây ra, hít vào khi đưa tay về.",
+      "mistakes": [
+        {
+          "mistake": "Nhún vai lên tai.",
+          "fix": "Giữ vai thả xuống, cổ dài."
+        },
+        {
+          "mistake": "Ưỡn lưng khi kéo.",
+          "fix": "Siết bụng nhẹ, hạ tay thấp hơn một chút."
+        },
+        {
+          "mistake": "Gập khuỷu tay nhiều thành động tác kéo.",
+          "fix": "Giữ khuỷu tay gần thẳng, cầm dây rộng hơn nếu quá nặng."
+        }
+      ],
+      "easier": null,
+      "harder": "band-row",
+      "video": {
+        "youtube": "https://youtu.be/GdnB8B5RmzI",
+        "credit": "LLL Exercise Library"
+      }
+    },
+    {
+      "id": "band-row",
+      "name": "Band Row",
+      "reviewed": true,
+      "pattern": "pull",
+      "equipment": [
+        "band"
+      ],
+      "muscles": [
+        "Lưng giữa",
+        "Xô",
+        "Vai sau"
+      ],
+      "measure": "reps",
+      "perSide": false,
+      "summary": "Kéo dây kháng lực về bụng",
+      "steps": [
+        "Ngồi duỗi chân, quấn dây kháng lực qua lòng bàn chân, hai tay cầm hai đầu dây.",
+        "Ngồi thẳng lưng, vai thả xuống.",
+        "Kéo dây về phía bụng, ép hai bả vai lại.",
+        "Duỗi tay về trước chậm, giữ dây luôn căng."
+      ],
+      "breathing": "Thở ra khi kéo về, hít vào khi duỗi tay.",
+      "mistakes": [
+        {
+          "mistake": "Ngả người ra sau để kéo.",
+          "fix": "Giữ thân yên, chọn dây nhẹ hơn nếu phải ngả người."
+        },
+        {
+          "mistake": "Nhún vai khi kéo.",
+          "fix": "Kéo vai xuống và ra sau, cổ thả lỏng."
+        },
+        {
+          "mistake": "Thả dây bật về.",
+          "fix": "Duỗi tay chậm khoảng 2 giây."
+        }
+      ],
+      "easier": "band-pull-apart",
+      "harder": "one-arm-dumbbell-row",
+      "video": {
+        "youtube": "https://youtu.be/pnIhONUd1iU",
+        "credit": "aifitmate"
+      }
+    },
+    {
+      "id": "bird-dog",
+      "name": "Bird Dog",
+      "reviewed": true,
+      "pattern": "core",
+      "equipment": [],
+      "muscles": [
+        "Cơ bụng",
+        "Lưng dưới",
+        "Mông"
+      ],
+      "measure": "reps",
+      "perSide": true,
+      "summary": "Quỳ bốn điểm, duỗi tay và chân đối bên",
+      "steps": [
+        "Quỳ bốn điểm, tay dưới vai, gối dưới hông.",
+        "Giữ lưng thẳng như mặt bàn.",
+        "Duỗi một tay về trước và chân đối bên ra sau, ngang thân người.",
+        "Giữ 1–2 giây, đưa về rồi đổi bên."
+      ],
+      "breathing": "Thở ra khi duỗi tay chân, hít vào khi đưa về.",
+      "mistakes": [
+        {
+          "mistake": "Hông xoay lên khi duỗi chân.",
+          "fix": "Giữ hai hông ngang bằng, như có cốc nước đặt trên lưng."
+        },
+        {
+          "mistake": "Nâng chân quá cao, ưỡn lưng.",
+          "fix": "Chỉ nâng chân ngang hông."
+        },
+        {
+          "mistake": "Vung nhanh.",
+          "fix": "Duỗi chậm và giữ tư thế trước khi đổi bên."
+        }
+      ],
+      "easier": null,
+      "harder": "dead-bug",
+      "video": {
+        "youtube": "https://youtu.be/QABW99qPiNM",
+        "credit": "Muscle & Motion"
+      }
+    },
+    {
+      "id": "bodyweight-squat",
+      "name": "Bodyweight Squat",
+      "reviewed": true,
+      "pattern": "squat",
+      "equipment": [],
+      "muscles": [
+        "Đùi trước",
+        "Mông"
+      ],
+      "measure": "reps",
+      "perSide": false,
+      "summary": "Hạ hông xuống rồi đứng lên",
+      "steps": [
+        "Đứng hai chân rộng bằng vai, mũi chân hơi mở ra ngoài.",
+        "Đẩy hông ra sau và gập gối, hạ người đến khi đùi gần song song sàn.",
+        "Giữ ngực mở, gót chân bám sàn.",
+        "Đạp cả bàn chân xuống sàn để đứng lên."
+      ],
+      "breathing": "Hít vào khi hạ xuống, thở ra khi đứng lên.",
+      "mistakes": [
+        {
+          "mistake": "Gối chụm vào trong khi đứng lên.",
+          "fix": "Đẩy gối hướng theo mũi chân suốt động tác."
+        },
+        {
+          "mistake": "Gót chân nhấc khỏi sàn.",
+          "fix": "Dồn trọng tâm về giữa bàn chân, hạ nông hơn đến khi giữ được gót."
+        },
+        {
+          "mistake": "Lưng cong tròn ở cuối động tác.",
+          "fix": "Chỉ hạ đến độ sâu bạn còn giữ lưng thẳng."
+        }
+      ],
+      "easier": null,
+      "harder": "goblet-squat",
+      "video": {
+        "youtube": "https://youtu.be/l83R5PblSMA",
+        "credit": "PureGym"
+      }
+    },
+    {
+      "id": "bulgarian-split-squat",
+      "name": "Bulgarian Split Squat",
+      "reviewed": true,
+      "pattern": "lunge",
+      "equipment": [
+        "chair"
+      ],
+      "muscles": [
+        "Đùi trước",
+        "Mông"
+      ],
+      "measure": "reps",
+      "perSide": true,
+      "summary": "Gác mu bàn chân sau lên ghế, hạ người bằng chân trước",
+      "steps": [
+        "Đứng quay lưng vào ghế, gác mu bàn chân sau lên mặt ghế.",
+        "Bước chân trước ra xa ghế khoảng một sải dài.",
+        "Hạ người thẳng xuống đến khi đùi trước gần song song sàn.",
+        "Đạp cả bàn chân trước để đứng lên."
+      ],
+      "breathing": "Hít vào khi hạ xuống, thở ra khi đứng lên.",
+      "mistakes": [
+        {
+          "mistake": "Chân trước đặt quá gần ghế, gối lao về trước.",
+          "fix": "Lùi chân trước ra xa hơn rồi thử lại một lần ở tư thế thấp nhất."
+        },
+        {
+          "mistake": "Đẩy người lên bằng chân sau.",
+          "fix": "Thả lỏng chân sau, dồn lực vào gót chân trước."
+        },
+        {
+          "mistake": "Hông xoay lệch sang một bên.",
+          "fix": "Giữ hai hông hướng thẳng về trước, chống tay vào tường nếu cần."
+        }
+      ],
+      "easier": "reverse-lunge",
+      "harder": null,
+      "video": {
+        "youtube": "https://youtu.be/TEXl2b3__S4",
+        "credit": "PureGym"
+      }
+    },
+    {
+      "id": "calf-raise",
+      "name": "Calf Raise",
+      "reviewed": true,
+      "pattern": "calf",
+      "equipment": [],
+      "muscles": [
+        "Bắp chân"
+      ],
+      "measure": "reps",
+      "perSide": false,
+      "summary": "Nhón gót lên cao rồi hạ xuống",
+      "steps": [
+        "Đứng thẳng, hai chân rộng bằng hông, tay vịn tường hoặc ghế.",
+        "Nhón gót lên cao hết mức.",
+        "Giữ 1 giây ở trên.",
+        "Hạ gót xuống chậm trong khoảng 2 giây."
+      ],
+      "breathing": "Thở ra khi nhón lên, hít vào khi hạ xuống.",
+      "mistakes": [
+        {
+          "mistake": "Nhún nhanh, dùng đà.",
+          "fix": "Đếm 1 giây lên, 1 giây giữ, 2 giây xuống."
+        },
+        {
+          "mistake": "Mắt cá đổ ra ngoài.",
+          "fix": "Dồn lực vào ngón cái và ngón thứ hai."
+        },
+        {
+          "mistake": "Nhón chưa hết biên độ.",
+          "fix": "Đứng mũi chân trên bậc cầu thang, vịn tay vào tường hoặc lan can, để hạ gót thấp hơn."
+        }
+      ],
+      "easier": null,
+      "harder": null,
+      "video": {
+        "youtube": "https://youtu.be/Wh8EXjjr6JU",
+        "credit": "Horton Barbell"
+      }
+    },
+    {
+      "id": "dead-bug",
+      "name": "Dead Bug",
+      "reviewed": true,
+      "pattern": "core",
+      "equipment": [],
+      "muscles": [
+        "Cơ bụng"
+      ],
+      "measure": "reps",
+      "perSide": true,
+      "summary": "Nằm ngửa, duỗi tay và chân đối bên",
+      "steps": [
+        "Nằm ngửa, hai tay đưa thẳng lên trần, hai gối co 90 độ trên hông.",
+        "Ép lưng dưới xuống sàn.",
+        "Duỗi một tay ra sau đầu và chân đối bên ra xa, gần chạm sàn.",
+        "Đưa về giữa rồi đổi bên."
+      ],
+      "breathing": "Thở ra khi duỗi tay chân ra, hít vào khi đưa về.",
+      "mistakes": [
+        {
+          "mistake": "Lưng dưới nhấc khỏi sàn.",
+          "fix": "Duỗi chân cao hơn, chỉ đến mức lưng vẫn ép sàn."
+        },
+        {
+          "mistake": "Làm quá nhanh.",
+          "fix": "Duỗi ra trong khoảng 2 giây, đưa về chậm."
+        },
+        {
+          "mistake": "Nín thở.",
+          "fix": "Thở ra hết khi duỗi để bụng siết chặt hơn."
+        }
+      ],
+      "easier": "bird-dog",
+      "harder": "plank",
+      "video": {
+        "youtube": "https://youtu.be/TyqJaYqDvaE",
+        "credit": "LLL Exercise Library"
+      }
+    },
+    {
+      "id": "decline-push-up",
+      "name": "Decline Push-Up",
+      "reviewed": true,
+      "pattern": "push_horizontal",
+      "equipment": [
+        "chair"
+      ],
+      "muscles": [
+        "Ngực trên",
+        "Vai trước",
+        "Tay sau"
+      ],
+      "measure": "reps",
+      "perSide": false,
+      "summary": "Gác chân lên ghế, hạ ngực rồi đẩy lên",
+      "steps": [
+        "Gác mũi chân lên ghế, hai tay chống sàn rộng hơn vai.",
+        "Giữ người thẳng từ đầu đến gót.",
+        "Gập khuỷu tay, hạ ngực về phía sàn.",
+        "Đẩy lên đến khi duỗi thẳng tay."
+      ],
+      "breathing": "Hít vào khi hạ xuống, thở ra khi đẩy lên.",
+      "mistakes": [
+        {
+          "mistake": "Hông võng xuống do chân cao.",
+          "fix": "Siết bụng nhiều hơn, dùng ghế thấp hơn nếu vẫn võng."
+        },
+        {
+          "mistake": "Đầu chạm sàn trước ngực.",
+          "fix": "Nhìn xuống sàn hơi trước tay, ngực hạ trước."
+        },
+        {
+          "mistake": "Ghế bị trượt.",
+          "fix": "Kê ghế sát tường trên sàn không trơn."
+        }
+      ],
+      "easier": "push-up",
+      "harder": null,
+      "video": {
+        "youtube": "https://youtu.be/SKPab2YC8BE",
+        "credit": "ScottHermanFitness"
+      }
+    },
+    {
+      "id": "dumbbell-floor-press",
+      "name": "Dumbbell Floor Press",
+      "reviewed": true,
+      "pattern": "push_horizontal",
+      "equipment": [
+        "dumbbell"
+      ],
+      "muscles": [
+        "Ngực",
+        "Tay sau"
+      ],
+      "measure": "reps",
+      "perSide": false,
+      "summary": "Nằm sàn, đẩy hai tạ lên rồi hạ xuống",
+      "steps": [
+        "Nằm ngửa trên sàn, co gối, mỗi tay cầm một tạ đơn ở ngang ngực.",
+        "Đẩy hai tạ thẳng lên trên ngực.",
+        "Hạ tạ chậm đến khi bắp tay sau chạm nhẹ sàn.",
+        "Dừng một nhịp rồi đẩy lên."
+      ],
+      "breathing": "Hít vào khi hạ tạ, thở ra khi đẩy lên.",
+      "mistakes": [
+        {
+          "mistake": "Thả khuỷu tay rơi mạnh xuống sàn.",
+          "fix": "Hạ chậm khoảng 2 giây, chạm sàn thật nhẹ."
+        },
+        {
+          "mistake": "Khuỷu tay bè ngang vai.",
+          "fix": "Khép khuỷu tay khoảng 45 độ so với thân."
+        },
+        {
+          "mistake": "Cổ tay gập ra sau.",
+          "fix": "Giữ cổ tay thẳng, tạ nằm trên cẳng tay."
+        }
+      ],
+      "easier": null,
+      "harder": null,
+      "video": {
+        "youtube": "https://youtu.be/T0Y3OBF1bNI",
+        "credit": "PureGym"
+      }
+    },
+    {
+      "id": "dumbbell-romanian-deadlift",
+      "name": "Dumbbell Romanian Deadlift",
+      "reviewed": true,
+      "pattern": "hinge",
+      "equipment": [
+        "dumbbell"
+      ],
+      "muscles": [
+        "Đùi sau",
+        "Mông",
+        "Lưng dưới"
+      ],
+      "measure": "reps",
+      "perSide": false,
+      "summary": "Cầm tạ, đẩy hông ra sau rồi đứng thẳng",
+      "steps": [
+        "Đứng hai chân rộng bằng hông, hai tay cầm tạ đơn trước đùi.",
+        "Hơi chùng gối, đẩy hông ra sau và cúi người, tạ trượt sát theo đùi.",
+        "Hạ đến khi thấy căng đùi sau, thường khoảng giữa ống chân.",
+        "Đẩy hông về trước để đứng thẳng, siết mông ở trên."
+      ],
+      "breathing": "Hít vào khi cúi xuống, thở ra khi đứng lên.",
+      "mistakes": [
+        {
+          "mistake": "Lưng cong tròn.",
+          "fix": "Giữ ngực mở, hạ ít hơn, chỉ đến mức lưng còn thẳng."
+        },
+        {
+          "mistake": "Gập gối như squat.",
+          "fix": "Giữ gối hơi chùng cố định, chuyển động chủ yếu ở hông."
+        },
+        {
+          "mistake": "Tạ đi xa khỏi chân.",
+          "fix": "Giữ tạ chạm nhẹ đùi và ống chân suốt động tác."
+        }
+      ],
+      "easier": "glute-bridge",
+      "harder": null,
+      "video": {
+        "youtube": "https://youtu.be/zIJ2E001FgI",
+        "credit": "J2FIT Strength & Conditioning"
+      }
+    },
+    {
+      "id": "dumbbell-shoulder-press",
+      "name": "Dumbbell Shoulder Press",
+      "reviewed": true,
+      "pattern": "push_vertical",
+      "equipment": [
+        "dumbbell"
+      ],
+      "muscles": [
+        "Vai",
+        "Tay sau"
+      ],
+      "measure": "reps",
+      "perSide": false,
+      "summary": "Đẩy hai tạ từ vai lên đầu",
+      "steps": [
+        "Đứng hoặc ngồi thẳng, mỗi tay cầm một tạ đơn ngang vai, lòng bàn tay hướng về trước.",
+        "Siết bụng và mông.",
+        "Đẩy hai tạ thẳng lên đến khi duỗi tay trên đầu.",
+        "Hạ tạ chậm về ngang vai."
+      ],
+      "breathing": "Thở ra khi đẩy lên, hít vào khi hạ xuống.",
+      "mistakes": [
+        {
+          "mistake": "Ưỡn lưng để đẩy tạ.",
+          "fix": "Siết bụng và mông, giảm mức tạ nếu vẫn ưỡn."
+        },
+        {
+          "mistake": "Tạ đi chéo ra trước mặt.",
+          "fix": "Đẩy tạ thẳng lên, đầu hơi lùi ra sau khi tạ đi qua."
+        },
+        {
+          "mistake": "Hạ tạ quá thấp hoặc quá nhanh.",
+          "fix": "Hạ chậm khoảng 2 giây về ngang vai rồi dừng."
+        }
+      ],
+      "easier": null,
+      "harder": "pike-push-up",
+      "video": {
+        "youtube": "https://youtu.be/aI2hGzsAMXs",
+        "credit": "PureGym"
+      }
+    },
+    {
+      "id": "glute-bridge",
+      "name": "Glute Bridge",
+      "reviewed": true,
+      "pattern": "hinge",
+      "equipment": [],
+      "muscles": [
+        "Mông",
+        "Đùi sau"
+      ],
+      "measure": "reps",
+      "perSide": false,
+      "summary": "Nằm ngửa, đẩy hông lên rồi hạ xuống",
+      "steps": [
+        "Nằm ngửa, co gối, bàn chân đặt sàn rộng bằng hông.",
+        "Siết mông và đẩy hông lên đến khi vai, hông, gối thành một đường thẳng.",
+        "Giữ 1 giây ở trên.",
+        "Hạ hông xuống chậm, chạm nhẹ sàn rồi lặp lại."
+      ],
+      "breathing": "Thở ra khi đẩy hông lên, hít vào khi hạ xuống.",
+      "mistakes": [
+        {
+          "mistake": "Ưỡn lưng dưới khi lên cao.",
+          "fix": "Siết bụng, dừng khi thân người thẳng, không đẩy cao hơn."
+        },
+        {
+          "mistake": "Cảm thấy đùi sau bị chuột rút.",
+          "fix": "Kéo bàn chân gần mông hơn."
+        },
+        {
+          "mistake": "Đẩy bằng mũi chân.",
+          "fix": "Dồn lực vào gót chân, có thể nhấc nhẹ mũi chân để cảm nhận."
+        }
+      ],
+      "easier": null,
+      "harder": "single-leg-glute-bridge",
+      "video": {
+        "youtube": "https://youtu.be/MD_-0I7LIiQ",
+        "credit": "Travis Tarrant"
+      }
+    },
+    {
+      "id": "goblet-squat",
+      "name": "Goblet Squat",
+      "reviewed": true,
+      "pattern": "squat",
+      "equipment": [
+        "dumbbell"
+      ],
+      "muscles": [
+        "Đùi trước",
+        "Mông",
+        "Cơ bụng"
+      ],
+      "measure": "reps",
+      "perSide": false,
+      "summary": "Ôm tạ trước ngực, hạ hông rồi đứng lên",
+      "steps": [
+        "Ôm một đầu tạ đơn sát ngực, hai khuỷu tay hướng xuống.",
+        "Đứng hai chân rộng hơn vai một chút, mũi chân hơi mở.",
+        "Đẩy hông ra sau và gập gối, hạ đến khi khuỷu tay chạm nhẹ vào gối.",
+        "Đạp sàn để đứng lên, giữ tạ sát người."
+      ],
+      "breathing": "Hít vào và giữ bụng chắc khi hạ xuống, thở ra khi đứng lên.",
+      "mistakes": [
+        {
+          "mistake": "Tạ trôi ra xa người, lưng gập về trước.",
+          "fix": "Giữ tạ chạm ngực và khuỷu tay hướng xuống sàn."
+        },
+        {
+          "mistake": "Gối chụm vào trong.",
+          "fix": "Đẩy gối ra theo hướng mũi chân."
+        },
+        {
+          "mistake": "Hạ quá nhanh rồi bật lên.",
+          "fix": "Hạ chậm khoảng 2 giây, dừng ngắn ở dưới rồi mới đứng lên."
+        }
+      ],
+      "easier": "bodyweight-squat",
+      "harder": "bulgarian-split-squat",
+      "video": {
+        "youtube": "https://youtu.be/OmPAYXdeRAo",
+        "credit": "MuscleWiki"
+      }
+    },
+    {
+      "id": "incline-push-up",
+      "name": "Incline Push-Up",
+      "reviewed": true,
+      "pattern": "push_horizontal",
+      "equipment": [
+        "table"
+      ],
+      "muscles": [
+        "Ngực",
+        "Tay sau",
+        "Vai trước"
+      ],
+      "measure": "reps",
+      "perSide": false,
+      "summary": "Chống tay lên mép bàn, hạ ngực rồi đẩy lên",
+      "steps": [
+        "Chống hai tay lên mép bàn chắc chắn (cao khoảng 75 cm), rộng hơn vai một chút.",
+        "Lùi chân ra sau để người thành một đường thẳng từ đầu đến gót.",
+        "Hạ ngực đến gần mép bàn.",
+        "Đẩy mạnh để duỗi thẳng tay."
+      ],
+      "breathing": "Hít vào khi hạ xuống, thở ra khi đẩy lên.",
+      "mistakes": [
+        {
+          "mistake": "Hông võng xuống.",
+          "fix": "Siết bụng và mông như khi giữ plank."
+        },
+        {
+          "mistake": "Đầu chúi về trước.",
+          "fix": "Giữ cổ thẳng theo lưng, ngực chạm trước."
+        },
+        {
+          "mistake": "Bàn hoặc ghế bị trượt.",
+          "fix": "Kê sát tường hoặc dùng mặt phẳng cố định."
+        }
+      ],
+      "easier": null,
+      "harder": "knee-push-up",
+      "video": {
+        "youtube": "https://youtu.be/yAbg3_pJKvw",
+        "credit": "PureGym"
+      }
+    },
+    {
+      "id": "inverted-table-row",
+      "name": "Inverted Table Row",
+      "reviewed": true,
+      "pattern": "pull",
+      "equipment": [
+        "table"
+      ],
+      "muscles": [
+        "Lưng giữa",
+        "Xô",
+        "Tay trước"
+      ],
+      "measure": "reps",
+      "perSide": false,
+      "summary": "Nằm dưới gầm bàn, kéo ngực lên mép bàn",
+      "steps": [
+        "Nằm ngửa dưới một chiếc bàn chắc chắn, hai tay nắm mép bàn rộng hơn vai.",
+        "Duỗi thẳng chân hoặc co gối, người thành một đường thẳng.",
+        "Kéo ngực lên sát mép bàn, ép hai bả vai lại.",
+        "Hạ người xuống chậm đến khi duỗi thẳng tay."
+      ],
+      "breathing": "Thở ra khi kéo lên, hít vào khi hạ xuống.",
+      "mistakes": [
+        {
+          "mistake": "Bàn không chắc, bị nghiêng.",
+          "fix": "Kiểm tra bàn trước khi tập, đặt vật nặng lên mặt bàn nếu cần."
+        },
+        {
+          "mistake": "Hông võng xuống.",
+          "fix": "Siết mông và bụng, co gối để dễ hơn."
+        },
+        {
+          "mistake": "Chỉ kéo được nửa đường.",
+          "fix": "Co gối gần hơn để kéo được hết biên độ."
+        }
+      ],
+      "easier": "one-arm-dumbbell-row",
+      "harder": null,
+      "video": {
+        "youtube": "https://youtu.be/4mgx5wCw49M",
+        "credit": "Reiver Performance"
+      }
+    },
+    {
+      "id": "knee-push-up",
+      "name": "Knee Push-Up",
+      "reviewed": true,
+      "pattern": "push_horizontal",
+      "equipment": [],
+      "muscles": [
+        "Ngực",
+        "Tay sau",
+        "Vai trước"
+      ],
+      "measure": "reps",
+      "perSide": false,
+      "summary": "Chống gối, hạ ngực xuống rồi đẩy lên",
+      "steps": [
+        "Chống hai tay rộng hơn vai một chút, hai gối đặt sàn.",
+        "Giữ thân người thẳng từ đầu đến gối.",
+        "Gập khuỷu tay, hạ ngực xuống gần sàn.",
+        "Đẩy sàn ra xa để về vị trí đầu."
+      ],
+      "breathing": "Hít vào khi hạ xuống, thở ra khi đẩy lên.",
+      "mistakes": [
+        {
+          "mistake": "Gập hông, mông chổng lên.",
+          "fix": "Siết mông và bụng để hông thẳng hàng với vai và gối."
+        },
+        {
+          "mistake": "Khuỷu tay bè ngang vai.",
+          "fix": "Khép khuỷu tay chéo về phía sau khoảng 45 độ."
+        },
+        {
+          "mistake": "Chỉ hạ được nửa đường.",
+          "fix": "Hạ chậm hết biên độ, ít lần hơn cũng được."
+        }
+      ],
+      "easier": "incline-push-up",
+      "harder": "push-up",
+      "video": {
+        "youtube": "https://youtu.be/KFxW5amBbsw",
+        "credit": "Leap Fitness"
+      }
+    },
+    {
+      "id": "mountain-climber",
+      "name": "Mountain Climber",
+      "reviewed": true,
+      "pattern": "core",
+      "equipment": [],
+      "muscles": [
+        "Cơ bụng",
+        "Vai",
+        "Đùi trước"
+      ],
+      "measure": "time",
+      "perSide": false,
+      "summary": "Chống thẳng tay, kéo gối luân phiên về ngực",
+      "steps": [
+        "Bắt đầu ở tư thế chống thẳng tay, tay dưới vai, người thẳng.",
+        "Kéo một gối về phía ngực.",
+        "Đưa chân về và đổi chân liên tục.",
+        "Giữ hông thấp và vai trên tay suốt hiệp."
+      ],
+      "breathing": "Thở đều theo nhịp chân, không nín thở.",
+      "mistakes": [
+        {
+          "mistake": "Hông nhấp nhô lên xuống.",
+          "fix": "Siết bụng, giảm tốc độ đến khi hông giữ yên."
+        },
+        {
+          "mistake": "Vai lùi ra sau tay.",
+          "fix": "Giữ vai ngay trên cổ tay."
+        },
+        {
+          "mistake": "Mũi chân không chạm sàn khi đổi chân.",
+          "fix": "Làm chậm lại, mỗi bước chạm nhẹ mũi chân xuống sàn."
+        }
+      ],
+      "easier": "plank",
+      "harder": null,
+      "video": {
+        "youtube": "https://youtu.be/kLh-uczlPLg",
+        "credit": "PureGym"
+      }
+    },
+    {
+      "id": "one-arm-dumbbell-row",
+      "name": "One-Arm Dumbbell Row",
+      "reviewed": true,
+      "pattern": "pull",
+      "equipment": [
+        "dumbbell",
+        "chair"
+      ],
+      "muscles": [
+        "Lưng giữa",
+        "Xô",
+        "Tay trước"
+      ],
+      "measure": "reps",
+      "perSide": true,
+      "summary": "Chống tay lên ghế, kéo tạ về hông",
+      "steps": [
+        "Chống một tay và một gối lên ghế, lưng thẳng gần song song sàn.",
+        "Tay còn lại cầm tạ đơn, buông thẳng xuống.",
+        "Kéo tạ về phía hông, khuỷu tay sát người.",
+        "Hạ tạ chậm đến khi duỗi thẳng tay."
+      ],
+      "breathing": "Thở ra khi kéo lên, hít vào khi hạ xuống.",
+      "mistakes": [
+        {
+          "mistake": "Xoay thân để kéo tạ lên.",
+          "fix": "Giữ hai vai ngang bằng, giảm mức tạ nếu cần."
+        },
+        {
+          "mistake": "Kéo tạ về ngực thay vì về hông.",
+          "fix": "Hình dung đưa khuỷu tay về túi quần sau."
+        },
+        {
+          "mistake": "Nhún vai lên tai.",
+          "fix": "Kéo vai xuống và ra sau trước khi kéo tạ."
+        }
+      ],
+      "easier": "band-row",
+      "harder": "inverted-table-row",
+      "video": {
+        "youtube": "https://youtu.be/2AUbzsDCgaQ",
+        "credit": "Horton Barbell"
+      }
+    },
+    {
+      "id": "pike-push-up",
+      "name": "Pike Push-Up",
+      "reviewed": true,
+      "pattern": "push_vertical",
+      "equipment": [],
+      "muscles": [
+        "Vai",
+        "Tay sau"
+      ],
+      "measure": "reps",
+      "perSide": false,
+      "summary": "Chổng hông cao, hạ đầu xuống sàn rồi đẩy lên",
+      "steps": [
+        "Từ tư thế chống đẩy, đi chân lại gần tay để hông nâng cao thành hình chữ V ngược.",
+        "Hai tay rộng bằng vai, đầu nằm giữa hai cánh tay.",
+        "Gập khuỷu tay, hạ đỉnh đầu xuống phía trước hai tay.",
+        "Đẩy sàn để duỗi thẳng tay, giữ hông cao."
+      ],
+      "breathing": "Hít vào khi hạ xuống, thở ra khi đẩy lên.",
+      "mistakes": [
+        {
+          "mistake": "Hông hạ thấp, thành chống đẩy thường.",
+          "fix": "Đi chân gần tay hơn để hông cao và thân dốc hơn."
+        },
+        {
+          "mistake": "Khuỷu tay bè rộng.",
+          "fix": "Giữ khuỷu tay hướng về phía sau, hơi khép."
+        },
+        {
+          "mistake": "Hạ quá nhanh, đầu đập xuống sàn.",
+          "fix": "Hạ chậm 2 giây, đặt gối hoặc khăn gấp dưới đầu."
+        }
+      ],
+      "easier": null,
+      "harder": null,
+      "video": {
+        "youtube": "https://youtu.be/XckEEwa1BPI",
+        "credit": "NASM"
+      }
+    },
+    {
+      "id": "plank",
+      "name": "Plank",
+      "reviewed": true,
+      "pattern": "core",
+      "equipment": [],
+      "muscles": [
+        "Cơ bụng",
+        "Vai"
+      ],
+      "measure": "time",
+      "perSide": false,
+      "summary": "Giữ người thẳng trên khuỷu tay",
+      "steps": [
+        "Chống hai cẳng tay xuống sàn, khuỷu tay dưới vai.",
+        "Duỗi thẳng chân, người thành một đường thẳng từ đầu đến gót.",
+        "Siết bụng và mông, giữ nguyên tư thế."
+      ],
+      "breathing": "Thở đều, chậm qua mũi. Không nín thở.",
+      "mistakes": [
+        {
+          "mistake": "Hông võng xuống.",
+          "fix": "Siết mông và kéo rốn vào trong."
+        },
+        {
+          "mistake": "Hông chổng cao.",
+          "fix": "Hạ hông đến khi thẳng hàng với vai và gót."
+        },
+        {
+          "mistake": "Giữ quá lâu khi tư thế đã hỏng.",
+          "fix": "Dừng hiệp khi hông bắt đầu võng, nghỉ rồi làm tiếp."
+        }
+      ],
+      "easier": "dead-bug",
+      "harder": "side-plank",
+      "video": {
+        "youtube": "https://youtu.be/q4rDeHYMcIg",
+        "credit": "PureGym"
+      }
+    },
+    {
+      "id": "push-up",
+      "name": "Push-Up",
+      "reviewed": true,
+      "pattern": "push_horizontal",
+      "equipment": [],
+      "muscles": [
+        "Ngực",
+        "Tay sau",
+        "Vai trước",
+        "Cơ bụng"
+      ],
+      "measure": "reps",
+      "perSide": false,
+      "summary": "Hạ ngực xuống sàn rồi đẩy lên",
+      "steps": [
+        "Chống hai tay rộng hơn vai một chút, duỗi thẳng chân, người thành một đường thẳng.",
+        "Siết bụng và mông.",
+        "Gập khuỷu tay, hạ ngực đến cách sàn khoảng một nắm tay.",
+        "Đẩy sàn ra xa để duỗi thẳng tay."
+      ],
+      "breathing": "Hít vào khi hạ xuống, thở ra khi đẩy lên.",
+      "mistakes": [
+        {
+          "mistake": "Hông võng hoặc chổng lên.",
+          "fix": "Siết bụng, mông và giữ người thẳng như một tấm ván."
+        },
+        {
+          "mistake": "Khuỷu tay bè ngang.",
+          "fix": "Khép khuỷu tay khoảng 45 độ so với thân."
+        },
+        {
+          "mistake": "Hạ nông để làm được nhiều lần.",
+          "fix": "Hạ hết biên độ; nếu không đủ sức, chuyển sang Knee Push-Up."
+        }
+      ],
+      "easier": "knee-push-up",
+      "harder": "decline-push-up",
+      "video": {
+        "youtube": "https://youtu.be/IODxDxX7oi4",
+        "credit": "Calisthenicmovement"
+      }
+    },
+    {
+      "id": "reverse-lunge",
+      "name": "Reverse Lunge",
+      "reviewed": true,
+      "pattern": "lunge",
+      "equipment": [],
+      "muscles": [
+        "Đùi trước",
+        "Mông"
+      ],
+      "measure": "reps",
+      "perSide": true,
+      "summary": "Bước một chân ra sau, hạ gối rồi về đứng",
+      "steps": [
+        "Đứng thẳng, hai chân rộng bằng hông.",
+        "Bước một chân ra sau khoảng một sải dài.",
+        "Hạ người đến khi gối sau gần chạm sàn, gối trước ở trên cổ chân.",
+        "Đạp gót chân trước để kéo người về tư thế đứng."
+      ],
+      "breathing": "Hít vào khi bước lùi và hạ xuống, thở ra khi về đứng.",
+      "mistakes": [
+        {
+          "mistake": "Gối trước lao quá mũi chân.",
+          "fix": "Bước chân sau dài hơn để ống chân trước gần thẳng đứng."
+        },
+        {
+          "mistake": "Người đổ về trước.",
+          "fix": "Giữ ngực mở, mắt nhìn thẳng."
+        },
+        {
+          "mistake": "Mất thăng bằng khi bước.",
+          "fix": "Đứng hai chân rộng bằng hông như đi trên hai đường ray, không trên một đường."
+        }
+      ],
+      "easier": "split-squat",
+      "harder": "bulgarian-split-squat",
+      "video": {
+        "youtube": "https://youtu.be/xrPteyQLGAo",
+        "credit": "PureGym"
+      }
+    },
+    {
+      "id": "side-plank",
+      "name": "Side Plank",
+      "reviewed": true,
+      "pattern": "core",
+      "equipment": [],
+      "muscles": [
+        "Cơ liên sườn",
+        "Cơ bụng",
+        "Mông"
+      ],
+      "measure": "time",
+      "perSide": true,
+      "summary": "Nằm nghiêng, nâng hông lên trên một khuỷu tay",
+      "steps": [
+        "Nằm nghiêng, khuỷu tay dưới vai, hai chân duỗi chồng lên nhau.",
+        "Nâng hông lên để người thành một đường thẳng từ đầu đến chân.",
+        "Giữ nguyên, tay còn lại đặt lên hông."
+      ],
+      "breathing": "Thở đều, chậm. Không nín thở.",
+      "mistakes": [
+        {
+          "mistake": "Hông xệ xuống sàn.",
+          "fix": "Đẩy hông lên cao, co gối dưới để dễ hơn."
+        },
+        {
+          "mistake": "Người đổ về trước.",
+          "fix": "Giữ vai, hông, gót trên cùng một mặt phẳng."
+        },
+        {
+          "mistake": "Khuỷu tay đặt lệch khỏi vai.",
+          "fix": "Đặt khuỷu tay ngay dưới vai."
+        }
+      ],
+      "easier": "plank",
+      "harder": null,
+      "video": {
+        "youtube": "https://youtu.be/ZpBJIRLGEgg",
+        "credit": "NASM"
+      }
+    },
+    {
+      "id": "single-leg-glute-bridge",
+      "name": "Single-Leg Glute Bridge",
+      "reviewed": true,
+      "pattern": "hinge",
+      "equipment": [],
+      "muscles": [
+        "Mông",
+        "Đùi sau"
+      ],
+      "measure": "reps",
+      "perSide": true,
+      "summary": "Nằm ngửa, đẩy hông lên bằng một chân",
+      "steps": [
+        "Nằm ngửa, co một gối, chân kia duỗi thẳng nâng khỏi sàn.",
+        "Đạp gót chân trụ và đẩy hông lên đến khi thân người thẳng.",
+        "Giữ hai hông ngang bằng trong 1 giây.",
+        "Hạ xuống chậm rồi lặp lại."
+      ],
+      "breathing": "Thở ra khi đẩy hông lên, hít vào khi hạ xuống.",
+      "mistakes": [
+        {
+          "mistake": "Hông bên chân nâng bị xệ xuống.",
+          "fix": "Siết bụng và mông bên chân trụ, đẩy lên thấp hơn nếu cần."
+        },
+        {
+          "mistake": "Dùng chân nâng vung lên để lấy đà.",
+          "fix": "Giữ chân nâng yên ở một độ cao trong suốt hiệp."
+        },
+        {
+          "mistake": "Ưỡn lưng dưới.",
+          "fix": "Dừng khi vai, hông, gối thẳng hàng."
+        }
+      ],
+      "easier": "glute-bridge",
+      "harder": null,
+      "video": {
+        "youtube": "https://youtu.be/kZwLhgwfkwc",
+        "credit": "Horton Barbell"
+      }
+    },
+    {
+      "id": "split-squat",
+      "name": "Split Squat",
+      "reviewed": true,
+      "pattern": "lunge",
+      "equipment": [],
+      "muscles": [
+        "Đùi trước",
+        "Mông"
+      ],
+      "measure": "reps",
+      "perSide": true,
+      "summary": "Đứng tấn trước sau, hạ gối sau xuống rồi đứng lên",
+      "steps": [
+        "Đứng một chân trước một chân sau, cách nhau khoảng một sải dài.",
+        "Nhón gót chân sau, giữ người thẳng.",
+        "Hạ thẳng người xuống đến khi gối sau gần chạm sàn.",
+        "Đạp chân trước để đứng lên, giữ nguyên vị trí hai chân."
+      ],
+      "breathing": "Hít vào khi hạ xuống, thở ra khi đứng lên.",
+      "mistakes": [
+        {
+          "mistake": "Hai chân đứng trên một đường thẳng nên bị lắc.",
+          "fix": "Tách hai chân rộng bằng hông theo chiều ngang."
+        },
+        {
+          "mistake": "Dồn lực vào chân sau.",
+          "fix": "Giữ phần lớn trọng lượng ở chân trước, chân sau chỉ để giữ thăng bằng."
+        },
+        {
+          "mistake": "Gối trước đổ vào trong.",
+          "fix": "Hướng gối theo ngón chân thứ hai."
+        }
+      ],
+      "easier": "bodyweight-squat",
+      "harder": "reverse-lunge",
+      "video": {
+        "youtube": "https://youtu.be/qtblVwEz2a8",
+        "credit": "Travis Tarrant"
+      }
+    }
+  ]
 }

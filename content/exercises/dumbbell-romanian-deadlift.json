@@ -1,7 +1,7 @@
 {
   "id": "dumbbell-romanian-deadlift",
   "name": "Dumbbell Romanian Deadlift",
-  "reviewed": false,
+  "reviewed": true,
   "pattern": "hinge",
   "equipment": [
     "dumbbell"

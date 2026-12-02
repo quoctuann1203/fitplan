@@ -1,7 +1,7 @@
 {
   "id": "plank",
   "name": "Plank",
-  "reviewed": false,
+  "reviewed": true,
   "pattern": "core",
   "equipment": [],
   "muscles": [

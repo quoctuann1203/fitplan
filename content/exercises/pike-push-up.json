@@ -1,7 +1,7 @@
 {
   "id": "pike-push-up",
   "name": "Pike Push-Up",
-  "reviewed": false,
+  "reviewed": true,
   "pattern": "push_vertical",
   "equipment": [],
   "muscles": [
@@ -32,7 +32,7 @@
       "fix": "Hạ chậm 2 giây, đặt gối hoặc khăn gấp dưới đầu."
     }
   ],
-  "easier": "dumbbell-shoulder-press",
+  "easier": null,
   "harder": null,
   "video": {
     "youtube": "https://youtu.be/XckEEwa1BPI",

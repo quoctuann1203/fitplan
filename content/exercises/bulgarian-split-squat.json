@@ -1,7 +1,7 @@
 {
   "id": "bulgarian-split-squat",
   "name": "Bulgarian Split Squat",
-  "reviewed": false,
+  "reviewed": true,
   "pattern": "lunge",
   "equipment": [
     "chair"

@@ -1,7 +1,7 @@
 {
   "id": "decline-push-up",
   "name": "Decline Push-Up",
-  "reviewed": false,
+  "reviewed": true,
   "pattern": "push_horizontal",
   "equipment": [
     "chair"

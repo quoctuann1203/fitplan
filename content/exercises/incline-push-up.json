@@ -1,7 +1,7 @@
 {
   "id": "incline-push-up",
   "name": "Incline Push-Up",
-  "reviewed": false,
+  "reviewed": true,
   "pattern": "push_horizontal",
   "equipment": [
     "table"
@@ -15,7 +15,7 @@
   "perSide": false,
   "summary": "Chống tay lên mép bàn, hạ ngực rồi đẩy lên",
   "steps": [
-    "Chống hai tay lên mép bàn hoặc ghế chắc chắn, rộng hơn vai một chút.",
+    "Chống hai tay lên mép bàn chắc chắn (cao khoảng 75\u00a0cm), rộng hơn vai một chút.",
     "Lùi chân ra sau để người thành một đường thẳng từ đầu đến gót.",
     "Hạ ngực đến gần mép bàn.",
     "Đẩy mạnh để duỗi thẳng tay."

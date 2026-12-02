@@ -1,4 +1,819 @@
 {
   "formatVersion": 1,
-  "programs": []
+  "programs": [
+    {
+      "id": "home-recomp-12w",
+      "name": "Giảm mỡ, tăng cơ tại nhà 12 tuần",
+      "summary": "Ba giai đoạn bốn tuần: làm quen bằng trọng lượng cơ thể, thêm tạ đơn, rồi tăng cường độ kèm bài kết thúc. Tuần 4 và 8 giảm tải và kiểm tra, tuần 12 kiểm tra cuối.",
+      "weeks": 12,
+      "progression": "double",
+      "sessionLengths": [
+        {
+          "minutes": 30,
+          "mainSets": "min",
+          "accessories": false,
+          "finisher": false
+        },
+        {
+          "minutes": 45,
+          "mainSets": "min",
+          "accessories": true,
+          "finisher": true
+        },
+        {
+          "minutes": 60,
+          "mainSets": "max",
+          "accessories": true,
+          "finisher": true
+        }
+      ],
+      "phases": [
+        {
+          "id": "foundation",
+          "name": "Nền tảng",
+          "fromWeek": 1,
+          "toWeek": 4,
+          "load": "bodyweight",
+          "sets": {
+            "min": 2,
+            "max": 3
+          },
+          "reps": {
+            "min": 10,
+            "max": 15
+          },
+          "holdSeconds": {
+            "min": 20,
+            "max": 30
+          },
+          "restSeconds": {
+            "min": 60,
+            "max": 90
+          },
+          "finisher": null
+        },
+        {
+          "id": "build",
+          "name": "Tăng sức",
+          "fromWeek": 5,
+          "toWeek": 8,
+          "load": "dumbbell",
+          "sets": {
+            "min": 3,
+            "max": 4
+          },
+          "reps": {
+            "min": 8,
+            "max": 12
+          },
+          "holdSeconds": {
+            "min": 30,
+            "max": 45
+          },
+          "restSeconds": {
+            "min": 60,
+            "max": 90
+          },
+          "finisher": null
+        },
+        {
+          "id": "peak",
+          "name": "Tăng tốc",
+          "fromWeek": 9,
+          "toWeek": 12,
+          "load": "dumbbell",
+          "sets": {
+            "min": 3,
+            "max": 4
+          },
+          "reps": {
+            "min": 8,
+            "max": 12
+          },
+          "holdSeconds": {
+            "min": 30,
+            "max": 45
+          },
+          "restSeconds": {
+            "min": 60,
+            "max": 90
+          },
+          "finisher": {
+            "name": "Vòng kết thúc",
+            "minutes": {
+              "min": 8,
+              "max": 10
+            },
+            "rounds": {
+              "min": 4,
+              "max": 5
+            },
+            "workSeconds": 30,
+            "restSecondsAfterRound": 30,
+            "exercises": [
+              "bodyweight-squat",
+              "push-up",
+              "mountain-climber"
+            ],
+            "note": "Mỗi động tác 30 giây, nối liền nhau, hết vòng nghỉ 30 giây. 4 vòng là 8 phút, 5 vòng là 10 phút.",
+            "templates": [
+              "fullbody-a",
+              "fullbody-b",
+              "fullbody-c"
+            ]
+          }
+        }
+      ],
+      "schedule": [
+        {
+          "week": 1,
+          "phase": "foundation",
+          "kind": "normal",
+          "test": null
+        },
+        {
+          "week": 2,
+          "phase": "foundation",
+          "kind": "normal",
+          "test": null
+        },
+        {
+          "week": 3,
+          "phase": "foundation",
+          "kind": "normal",
+          "test": null
+        },
+        {
+          "week": 4,
+          "phase": "foundation",
+          "kind": "deload",
+          "test": "checkpoint"
+        },
+        {
+          "week": 5,
+          "phase": "build",
+          "kind": "normal",
+          "test": null
+        },
+        {
+          "week": 6,
+          "phase": "build",
+          "kind": "normal",
+          "test": null
+        },
+        {
+          "week": 7,
+          "phase": "build",
+          "kind": "normal",
+          "test": null
+        },
+        {
+          "week": 8,
+          "phase": "build",
+          "kind": "deload",
+          "test": "checkpoint"
+        },
+        {
+          "week": 9,
+          "phase": "peak",
+          "kind": "normal",
+          "test": null
+        },
+        {
+          "week": 10,
+          "phase": "peak",
+          "kind": "normal",
+          "test": null
+        },
+        {
+          "week": 11,
+          "phase": "peak",
+          "kind": "normal",
+          "test": null
+        },
+        {
+          "week": 12,
+          "phase": "peak",
+          "kind": "normal",
+          "test": "final"
+        }
+      ],
+      "deload": {
+        "sets": "min",
+        "reps": "min",
+        "rest": "max",
+        "loadPercent": 70,
+        "finisher": false,
+        "note": "Tuần giảm tải: làm số hiệp và số lần thấp nhất, tạ nhẹ hơn khoảng 30%, nghỉ đủ. Cardio giữ nguyên ở mức nhẹ."
+      },
+      "test": {
+        "replaces": "lastSessionOfWeek",
+        "items": [
+          {
+            "exercise": "push-up",
+            "metric": "maxReps",
+            "note": "Một lần làm đến khi không giữ được kỹ thuật đúng."
+          },
+          {
+            "exercise": "bodyweight-squat",
+            "metric": "repsIn60Seconds",
+            "note": "Đếm số lần đúng kỹ thuật trong 60 giây."
+          },
+          {
+            "exercise": "plank",
+            "metric": "maxHoldSeconds",
+            "note": "Giữ đến khi hông bắt đầu võng."
+          },
+          {
+            "exercise": "inverted-table-row",
+            "metric": "maxReps",
+            "note": "Cùng một mặt bàn và tư thế chân ở mọi lần kiểm tra."
+          }
+        ],
+        "restSecondsBetween": 180,
+        "measurements": [
+          "weight",
+          "waist",
+          "neck"
+        ]
+      },
+      "templates": [
+        {
+          "id": "fullbody-a",
+          "name": "Toàn thân A",
+          "kind": "strength",
+          "focus": "Gập gối, đẩy ngang, kéo",
+          "warmup": {
+            "minutes": 5,
+            "items": [
+              {
+                "name": "Xoay khớp cổ, vai, hông, gối",
+                "seconds": 60
+              },
+              {
+                "exercise": "bodyweight-squat",
+                "seconds": 60,
+                "note": "Nhịp chậm, biên độ tăng dần."
+              },
+              {
+                "exercise": "glute-bridge",
+                "seconds": 45
+              },
+              {
+                "exercise": "bird-dog",
+                "seconds": 60
+              },
+              {
+                "exercise": "knee-push-up",
+                "seconds": 45
+              },
+              {
+                "exercise": "mountain-climber",
+                "seconds": 30,
+                "note": "Nhịp vừa phải."
+              }
+            ]
+          },
+          "slots": [
+            {
+              "id": "squat",
+              "accessory": false,
+              "options": {
+                "foundation": [
+                  "bodyweight-squat"
+                ],
+                "build": [
+                  "goblet-squat",
+                  "bulgarian-split-squat"
+                ],
+                "peak": [
+                  "goblet-squat",
+                  "bulgarian-split-squat"
+                ]
+              }
+            },
+            {
+              "id": "push",
+              "accessory": false,
+              "options": {
+                "foundation": [
+                  "push-up"
+                ],
+                "build": [
+                  "dumbbell-floor-press",
+                  "decline-push-up"
+                ],
+                "peak": [
+                  "dumbbell-floor-press",
+                  "decline-push-up"
+                ]
+              }
+            },
+            {
+              "id": "pull",
+              "accessory": false,
+              "options": {
+                "foundation": [
+                  "inverted-table-row",
+                  "band-row"
+                ],
+                "build": [
+                  "one-arm-dumbbell-row",
+                  "band-row",
+                  "inverted-table-row"
+                ],
+                "peak": [
+                  "one-arm-dumbbell-row",
+                  "band-row",
+                  "inverted-table-row"
+                ]
+              }
+            },
+            {
+              "id": "hinge",
+              "accessory": true,
+              "options": {
+                "foundation": [
+                  "glute-bridge"
+                ],
+                "build": [
+                  "dumbbell-romanian-deadlift",
+                  "single-leg-glute-bridge"
+                ],
+                "peak": [
+                  "dumbbell-romanian-deadlift",
+                  "single-leg-glute-bridge"
+                ]
+              }
+            },
+            {
+              "id": "core",
+              "accessory": true,
+              "options": {
+                "foundation": [
+                  "plank"
+                ],
+                "build": [
+                  "plank"
+                ],
+                "peak": [
+                  "plank"
+                ]
+              }
+            }
+          ],
+          "cooldown": {
+            "minutes": 5,
+            "items": [
+              {
+                "name": "Giãn đùi trước khi đứng",
+                "seconds": 60,
+                "note": "Mỗi bên 30 giây."
+              },
+              {
+                "name": "Giãn đùi sau khi ngồi duỗi chân",
+                "seconds": 60
+              },
+              {
+                "name": "Giãn ngực tựa khung cửa",
+                "seconds": 60,
+                "note": "Mỗi bên 30 giây."
+              },
+              {
+                "name": "Giãn lưng tư thế em bé",
+                "seconds": 60
+              },
+              {
+                "name": "Nằm ngửa thở chậm bằng bụng",
+                "seconds": 60
+              }
+            ]
+          }
+        },
+        {
+          "id": "fullbody-b",
+          "name": "Toàn thân B",
+          "kind": "strength",
+          "focus": "Gập hông, đẩy lên, chùng chân",
+          "warmup": {
+            "minutes": 5,
+            "items": [
+              {
+                "name": "Xoay khớp cổ, vai, hông, gối",
+                "seconds": 60
+              },
+              {
+                "exercise": "glute-bridge",
+                "seconds": 60,
+                "note": "Dừng 1 giây ở trên."
+              },
+              {
+                "exercise": "reverse-lunge",
+                "seconds": 60,
+                "note": "Đổi bên liên tục, bước ngắn."
+              },
+              {
+                "exercise": "dead-bug",
+                "seconds": 60
+              },
+              {
+                "exercise": "pike-push-up",
+                "seconds": 30,
+                "note": "Biên độ ngắn, chỉ để làm nóng vai."
+              },
+              {
+                "exercise": "calf-raise",
+                "seconds": 30
+              }
+            ]
+          },
+          "slots": [
+            {
+              "id": "hinge",
+              "accessory": false,
+              "options": {
+                "foundation": [
+                  "glute-bridge"
+                ],
+                "build": [
+                  "dumbbell-romanian-deadlift",
+                  "single-leg-glute-bridge"
+                ],
+                "peak": [
+                  "dumbbell-romanian-deadlift",
+                  "single-leg-glute-bridge"
+                ]
+              }
+            },
+            {
+              "id": "push-vertical",
+              "accessory": false,
+              "options": {
+                "foundation": [
+                  "pike-push-up"
+                ],
+                "build": [
+                  "dumbbell-shoulder-press",
+                  "pike-push-up"
+                ],
+                "peak": [
+                  "dumbbell-shoulder-press",
+                  "pike-push-up"
+                ]
+              }
+            },
+            {
+              "id": "lunge",
+              "accessory": false,
+              "options": {
+                "foundation": [
+                  "reverse-lunge"
+                ],
+                "build": [
+                  "bulgarian-split-squat"
+                ],
+                "peak": [
+                  "bulgarian-split-squat"
+                ]
+              }
+            },
+            {
+              "id": "pull",
+              "accessory": true,
+              "options": {
+                "foundation": [
+                  "band-row",
+                  "inverted-table-row"
+                ],
+                "build": [
+                  "band-row",
+                  "inverted-table-row"
+                ],
+                "peak": [
+                  "band-row",
+                  "inverted-table-row"
+                ]
+              }
+            },
+            {
+              "id": "core",
+              "accessory": true,
+              "options": {
+                "foundation": [
+                  "dead-bug"
+                ],
+                "build": [
+                  "side-plank"
+                ],
+                "peak": [
+                  "side-plank"
+                ]
+              }
+            }
+          ],
+          "cooldown": {
+            "minutes": 5,
+            "items": [
+              {
+                "name": "Giãn đùi sau khi ngồi duỗi chân",
+                "seconds": 60
+              },
+              {
+                "name": "Giãn cơ gập hông tư thế quỳ một gối",
+                "seconds": 60,
+                "note": "Mỗi bên 30 giây."
+              },
+              {
+                "name": "Giãn vai kéo tay ngang ngực",
+                "seconds": 60,
+                "note": "Mỗi bên 30 giây."
+              },
+              {
+                "name": "Giãn mông nằm ngửa bắt chéo chân",
+                "seconds": 60,
+                "note": "Mỗi bên 30 giây."
+              },
+              {
+                "name": "Nằm ngửa thở chậm bằng bụng",
+                "seconds": 60
+              }
+            ]
+          }
+        },
+        {
+          "id": "fullbody-c",
+          "name": "Toàn thân C",
+          "kind": "strength",
+          "focus": "Chân một bên, đẩy ngang, kéo",
+          "warmup": {
+            "minutes": 5,
+            "items": [
+              {
+                "name": "Xoay khớp cổ, vai, hông, gối",
+                "seconds": 60
+              },
+              {
+                "exercise": "split-squat",
+                "seconds": 60,
+                "note": "Mỗi bên 30 giây, biên độ tăng dần."
+              },
+              {
+                "exercise": "bird-dog",
+                "seconds": 60
+              },
+              {
+                "exercise": "incline-push-up",
+                "seconds": 45
+              },
+              {
+                "exercise": "glute-bridge",
+                "seconds": 45
+              },
+              {
+                "exercise": "mountain-climber",
+                "seconds": 30,
+                "note": "Nhịp vừa phải."
+              }
+            ]
+          },
+          "slots": [
+            {
+              "id": "single-leg",
+              "accessory": false,
+              "options": {
+                "foundation": [
+                  "split-squat"
+                ],
+                "build": [
+                  "goblet-squat",
+                  "split-squat"
+                ],
+                "peak": [
+                  "goblet-squat",
+                  "split-squat"
+                ]
+              }
+            },
+            {
+              "id": "push",
+              "accessory": false,
+              "options": {
+                "foundation": [
+                  "incline-push-up",
+                  "knee-push-up"
+                ],
+                "build": [
+                  "decline-push-up"
+                ],
+                "peak": [
+                  "decline-push-up"
+                ]
+              }
+            },
+            {
+              "id": "pull",
+              "accessory": false,
+              "options": {
+                "foundation": [
+                  "band-row",
+                  "inverted-table-row"
+                ],
+                "build": [
+                  "one-arm-dumbbell-row",
+                  "band-row",
+                  "inverted-table-row"
+                ],
+                "peak": [
+                  "one-arm-dumbbell-row",
+                  "band-row",
+                  "inverted-table-row"
+                ]
+              }
+            },
+            {
+              "id": "hinge",
+              "accessory": true,
+              "options": {
+                "foundation": [
+                  "single-leg-glute-bridge"
+                ],
+                "build": [
+                  "single-leg-glute-bridge"
+                ],
+                "peak": [
+                  "single-leg-glute-bridge"
+                ]
+              }
+            },
+            {
+              "id": "core",
+              "accessory": true,
+              "options": {
+                "foundation": [
+                  "bird-dog"
+                ],
+                "build": [
+                  "mountain-climber"
+                ],
+                "peak": [
+                  "mountain-climber"
+                ]
+              }
+            },
+            {
+              "id": "calf",
+              "accessory": true,
+              "options": {
+                "foundation": [
+                  "calf-raise"
+                ],
+                "build": [
+                  "calf-raise"
+                ],
+                "peak": [
+                  "calf-raise"
+                ]
+              }
+            }
+          ],
+          "cooldown": {
+            "minutes": 5,
+            "items": [
+              {
+                "name": "Giãn cơ gập hông tư thế quỳ một gối",
+                "seconds": 60,
+                "note": "Mỗi bên 30 giây."
+              },
+              {
+                "name": "Giãn bắp chân tựa tường",
+                "seconds": 60,
+                "note": "Mỗi bên 30 giây."
+              },
+              {
+                "name": "Giãn ngực tựa khung cửa",
+                "seconds": 60,
+                "note": "Mỗi bên 30 giây."
+              },
+              {
+                "name": "Giãn lưng tư thế em bé",
+                "seconds": 60
+              },
+              {
+                "name": "Nằm ngửa thở chậm bằng bụng",
+                "seconds": 60
+              }
+            ]
+          }
+        },
+        {
+          "id": "cardio-z2",
+          "name": "Cardio vùng 2",
+          "kind": "cardio",
+          "focus": "Tim phổi nhẹ, đốt mỡ, hồi phục",
+          "warmup": {
+            "minutes": 5,
+            "items": [
+              {
+                "name": "Xoay khớp cổ, vai, hông, gối",
+                "seconds": 60
+              },
+              {
+                "name": "Đi bộ tại chỗ, tăng dần nhịp",
+                "seconds": 120
+              },
+              {
+                "exercise": "bodyweight-squat",
+                "seconds": 60,
+                "note": "Nhịp chậm."
+              },
+              {
+                "exercise": "calf-raise",
+                "seconds": 60
+              }
+            ]
+          },
+          "cardio": {
+            "heartRatePercentMax": {
+              "min": 60,
+              "max": 70
+            },
+            "talkTest": "Thở nhanh hơn bình thường nhưng vẫn nói được trọn câu.",
+            "options": [
+              {
+                "name": "Đi bộ nhanh ngoài trời hoặc trong nhà",
+                "exercises": []
+              },
+              {
+                "name": "Vòng nhẹ tại nhà",
+                "exercises": [
+                  "bodyweight-squat",
+                  "reverse-lunge",
+                  "calf-raise",
+                  "glute-bridge"
+                ],
+                "workSeconds": 60,
+                "note": "Làm liên tục, mỗi động tác 60 giây, nhịp chậm đều, không nghỉ giữa các động tác."
+              }
+            ]
+          },
+          "cooldown": {
+            "minutes": 5,
+            "items": [
+              {
+                "name": "Đi bộ chậm tại chỗ",
+                "seconds": 60
+              },
+              {
+                "name": "Giãn bắp chân tựa tường",
+                "seconds": 60,
+                "note": "Mỗi bên 30 giây."
+              },
+              {
+                "name": "Giãn đùi trước khi đứng",
+                "seconds": 60,
+                "note": "Mỗi bên 30 giây."
+              },
+              {
+                "name": "Giãn đùi sau khi ngồi duỗi chân",
+                "seconds": 60
+              },
+              {
+                "name": "Nằm ngửa thở chậm bằng bụng",
+                "seconds": 60
+              }
+            ]
+          }
+        }
+      ],
+      "weeklyLayouts": [
+        {
+          "daysPerWeek": 3,
+          "templates": [
+            "fullbody-a",
+            "fullbody-b",
+            "fullbody-c"
+          ]
+        },
+        {
+          "daysPerWeek": 4,
+          "templates": [
+            "fullbody-a",
+            "cardio-z2",
+            "fullbody-b",
+            "fullbody-c"
+          ]
+        },
+        {
+          "daysPerWeek": 5,
+          "templates": [
+            "fullbody-a",
+            "cardio-z2",
+            "fullbody-b",
+            "cardio-z2",
+            "fullbody-c"
+          ]
+        }
+      ]
+    }
+  ]
 }
