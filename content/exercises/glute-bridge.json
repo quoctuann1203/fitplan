@@ -1,0 +1,41 @@
+{
+  "id": "glute-bridge",
+  "name": "Glute Bridge",
+  "reviewed": false,
+  "pattern": "hinge",
+  "equipment": [],
+  "muscles": [
+    "Mông",
+    "Đùi sau"
+  ],
+  "measure": "reps",
+  "perSide": false,
+  "summary": "Nằm ngửa, đẩy hông lên rồi hạ xuống",
+  "steps": [
+    "Nằm ngửa, co gối, bàn chân đặt sàn rộng bằng hông.",
+    "Siết mông và đẩy hông lên đến khi vai, hông, gối thành một đường thẳng.",
+    "Giữ 1 giây ở trên.",
+    "Hạ hông xuống chậm, chạm nhẹ sàn rồi lặp lại."
+  ],
+  "breathing": "Thở ra khi đẩy hông lên, hít vào khi hạ xuống.",
+  "mistakes": [
+    {
+      "mistake": "Ưỡn lưng dưới khi lên cao.",
+      "fix": "Siết bụng, dừng khi thân người thẳng, không đẩy cao hơn."
+    },
+    {
+      "mistake": "Cảm thấy đùi sau bị chuột rút.",
+      "fix": "Kéo bàn chân gần mông hơn."
+    },
+    {
+      "mistake": "Đẩy bằng mũi chân.",
+      "fix": "Dồn lực vào gót chân, có thể nhấc nhẹ mũi chân để cảm nhận."
+    }
+  ],
+  "easier": null,
+  "harder": "single-leg-glute-bridge",
+  "media": {
+    "start": "glute-bridge_start.png",
+    "end": "glute-bridge_end.png"
+  }
+}

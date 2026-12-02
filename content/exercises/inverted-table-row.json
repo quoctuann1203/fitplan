@@ -1,0 +1,44 @@
+{
+  "id": "inverted-table-row",
+  "name": "Inverted Table Row",
+  "reviewed": false,
+  "pattern": "pull",
+  "equipment": [
+    "table"
+  ],
+  "muscles": [
+    "Lưng giữa",
+    "Xô",
+    "Tay trước"
+  ],
+  "measure": "reps",
+  "perSide": false,
+  "summary": "Nằm dưới gầm bàn, kéo ngực lên mép bàn",
+  "steps": [
+    "Nằm ngửa dưới một chiếc bàn chắc chắn, hai tay nắm mép bàn rộng hơn vai.",
+    "Duỗi thẳng chân hoặc co gối, người thành một đường thẳng.",
+    "Kéo ngực lên sát mép bàn, ép hai bả vai lại.",
+    "Hạ người xuống chậm đến khi duỗi thẳng tay."
+  ],
+  "breathing": "Thở ra khi kéo lên, hít vào khi hạ xuống.",
+  "mistakes": [
+    {
+      "mistake": "Bàn không chắc, bị nghiêng.",
+      "fix": "Kiểm tra bàn trước khi tập, đặt vật nặng lên mặt bàn nếu cần."
+    },
+    {
+      "mistake": "Hông võng xuống.",
+      "fix": "Siết mông và bụng, co gối để dễ hơn."
+    },
+    {
+      "mistake": "Chỉ kéo được nửa đường.",
+      "fix": "Co gối gần hơn để kéo được hết biên độ."
+    }
+  ],
+  "easier": "one-arm-dumbbell-row",
+  "harder": null,
+  "media": {
+    "start": "inverted-table-row_start.png",
+    "end": "inverted-table-row_end.png"
+  }
+}

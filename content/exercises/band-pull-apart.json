@@ -1,0 +1,43 @@
+{
+  "id": "band-pull-apart",
+  "name": "Band Pull-Apart",
+  "reviewed": false,
+  "pattern": "pull",
+  "equipment": [
+    "band"
+  ],
+  "muscles": [
+    "Vai sau",
+    "Lưng trên"
+  ],
+  "measure": "reps",
+  "perSide": false,
+  "summary": "Kéo dây kháng lực sang hai bên ngang ngực",
+  "steps": [
+    "Đứng thẳng, hai tay cầm dây kháng lực trước ngực, rộng bằng vai.",
+    "Duỗi gần thẳng tay, hơi chùng khuỷu.",
+    "Kéo dây sang hai bên đến khi dây chạm ngực, ép hai bả vai lại.",
+    "Đưa tay về giữa chậm, giữ dây căng."
+  ],
+  "breathing": "Thở ra khi kéo dây ra, hít vào khi đưa tay về.",
+  "mistakes": [
+    {
+      "mistake": "Nhún vai lên tai.",
+      "fix": "Giữ vai thả xuống, cổ dài."
+    },
+    {
+      "mistake": "Ưỡn lưng khi kéo.",
+      "fix": "Siết bụng nhẹ, hạ tay thấp hơn một chút."
+    },
+    {
+      "mistake": "Gập khuỷu tay nhiều thành động tác kéo.",
+      "fix": "Giữ khuỷu tay gần thẳng, cầm dây rộng hơn nếu quá nặng."
+    }
+  ],
+  "easier": null,
+  "harder": "band-row",
+  "media": {
+    "start": "band-pull-apart_start.png",
+    "end": "band-pull-apart_end.png"
+  }
+}

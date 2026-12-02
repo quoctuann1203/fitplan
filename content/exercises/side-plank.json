@@ -1,0 +1,41 @@
+{
+  "id": "side-plank",
+  "name": "Side Plank",
+  "reviewed": false,
+  "pattern": "core",
+  "equipment": [],
+  "muscles": [
+    "Cơ liên sườn",
+    "Cơ bụng",
+    "Mông"
+  ],
+  "measure": "time",
+  "perSide": true,
+  "summary": "Nằm nghiêng, nâng hông lên trên một khuỷu tay",
+  "steps": [
+    "Nằm nghiêng, khuỷu tay dưới vai, hai chân duỗi chồng lên nhau.",
+    "Nâng hông lên để người thành một đường thẳng từ đầu đến chân.",
+    "Giữ nguyên, tay còn lại đặt lên hông."
+  ],
+  "breathing": "Thở đều, chậm. Không nín thở.",
+  "mistakes": [
+    {
+      "mistake": "Hông xệ xuống sàn.",
+      "fix": "Đẩy hông lên cao, co gối dưới để dễ hơn."
+    },
+    {
+      "mistake": "Người đổ về trước.",
+      "fix": "Giữ vai, hông, gót trên cùng một mặt phẳng."
+    },
+    {
+      "mistake": "Khuỷu tay đặt lệch khỏi vai.",
+      "fix": "Đặt khuỷu tay ngay dưới vai."
+    }
+  ],
+  "easier": "plank",
+  "harder": null,
+  "media": {
+    "start": "side-plank_start.png",
+    "end": "side-plank_end.png"
+  }
+}

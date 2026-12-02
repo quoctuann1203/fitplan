@@ -1,0 +1,43 @@
+{
+  "id": "dumbbell-shoulder-press",
+  "name": "Dumbbell Shoulder Press",
+  "reviewed": false,
+  "pattern": "push_vertical",
+  "equipment": [
+    "dumbbell"
+  ],
+  "muscles": [
+    "Vai",
+    "Tay sau"
+  ],
+  "measure": "reps",
+  "perSide": false,
+  "summary": "Đẩy hai tạ từ vai lên đầu",
+  "steps": [
+    "Đứng hoặc ngồi thẳng, mỗi tay cầm một tạ đơn ngang vai, lòng bàn tay hướng về trước.",
+    "Siết bụng và mông.",
+    "Đẩy hai tạ thẳng lên đến khi duỗi tay trên đầu.",
+    "Hạ tạ chậm về ngang vai."
+  ],
+  "breathing": "Thở ra khi đẩy lên, hít vào khi hạ xuống.",
+  "mistakes": [
+    {
+      "mistake": "Ưỡn lưng để đẩy tạ.",
+      "fix": "Siết bụng và mông, giảm mức tạ nếu vẫn ưỡn."
+    },
+    {
+      "mistake": "Tạ đi chéo ra trước mặt.",
+      "fix": "Đẩy tạ thẳng lên, đầu hơi lùi ra sau khi tạ đi qua."
+    },
+    {
+      "mistake": "Hạ tạ quá thấp hoặc quá nhanh.",
+      "fix": "Hạ chậm đến ngang tai hoặc ngang vai rồi dừng."
+    }
+  ],
+  "easier": null,
+  "harder": "pike-push-up",
+  "media": {
+    "start": "dumbbell-shoulder-press_start.png",
+    "end": "dumbbell-shoulder-press_end.png"
+  }
+}
