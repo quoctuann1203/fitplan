@@ -56,6 +56,18 @@ struct BMITests {
     }
 }
 
+@Suite("BMI band bounds")
+struct BMIBandBoundsTests {
+    @Test func boundsMatchClassification() throws {
+        for category in BMICategoryAsian.allCases {
+            guard let bound = category.upperBound else { continue }
+            #expect(try BodyFormulas.bmiCategoryAsian(bound - 0.01) == category)
+            #expect(try BodyFormulas.bmiCategoryAsian(bound) != category)
+        }
+        #expect(BMICategoryAsian.obese.upperBound == nil)
+    }
+}
+
 @Suite("Waist-to-height")
 struct WaistToHeightTests {
     @Test func referenceCase() throws {
