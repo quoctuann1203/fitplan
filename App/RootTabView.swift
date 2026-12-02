@@ -26,6 +26,7 @@ struct RootTabView: View {
     @State private var tab: Tab = {
         #if DEBUG
             if DesignGalleryLaunch.section != nil { return .settings }
+            if let tab = StartTabLaunch.tab { return tab }
         #endif
         return .today
     }()
@@ -121,6 +122,22 @@ struct RootTabView: View {
         }
     }
 }
+
+#if DEBUG
+    /// DEBUG launch hook: `-startTab today|schedule|progress|settings` opens that tab, so
+    /// `scripts/ui_snapshots.sh` can screenshot each tab without tapping.
+    enum StartTabLaunch {
+        static var tab: RootTabView.Tab? {
+            switch UserDefaults.standard.string(forKey: "startTab") {
+            case "today": .today
+            case "schedule": .schedule
+            case "progress": .progress
+            case "settings": .settings
+            default: nil
+            }
+        }
+    }
+#endif
 
 /// Placeholder for tabs whose feature is not built yet.
 private struct ComingSoonTab: View {

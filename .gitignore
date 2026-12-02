@@ -8,3 +8,6 @@ DerivedData/
 content/build/*
 !content/build/.gitkeep
 __pycache__/
+
+# Local simulator builds and UI snapshots (scripts/ui_snapshots.sh)
+/build/
