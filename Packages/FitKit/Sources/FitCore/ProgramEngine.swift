@@ -21,6 +21,19 @@ public struct PlannedWorkout: Hashable, Sendable {
     public let deload: Bool
     /// Non-nil: this session is the test, not the template's workout.
     public let test: ProgramDefinition.TestKind?
+
+    public init(
+        date: Date, week: Int, sessionInWeek: Int, phaseID: String, templateID: String,
+        deload: Bool, test: ProgramDefinition.TestKind?
+    ) {
+        self.date = date
+        self.week = week
+        self.sessionInWeek = sessionInWeek
+        self.phaseID = phaseID
+        self.templateID = templateID
+        self.deload = deload
+        self.test = test
+    }
 }
 
 /// One exercise picked for a slot, with this session's targets.
