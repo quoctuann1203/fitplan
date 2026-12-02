@@ -30,15 +30,24 @@ struct RootTabView: View {
 
     var body: some View {
         TabView(selection: $tab) {
-            ComingSoonTab(title: "Hôm nay", systemImage: FitIcon.today)
-                .tabItem { Label("Hôm nay", systemImage: FitIcon.today) }
-                .tag(Tab.today)
-            ComingSoonTab(title: "Lịch", systemImage: FitIcon.schedule)
-                .tabItem { Label("Lịch", systemImage: FitIcon.schedule) }
-                .tag(Tab.schedule)
-            ComingSoonTab(title: "Tiến trình", systemImage: FitIcon.progress)
-                .tabItem { Label("Tiến trình", systemImage: FitIcon.progress) }
-                .tag(Tab.progress)
+            ComingSoonTab(
+                title: "Hôm nay", systemImage: FitIcon.today,
+                message: "Buổi tập hôm nay sẽ hiện ở đây, kèm video hướng dẫn từng động tác."
+            )
+            .tabItem { Label("Hôm nay", systemImage: FitIcon.today) }
+            .tag(Tab.today)
+            ComingSoonTab(
+                title: "Lịch", systemImage: FitIcon.schedule,
+                message: "Lịch 12 tuần theo những ngày bạn đã chọn sẽ hiện ở đây."
+            )
+            .tabItem { Label("Lịch", systemImage: FitIcon.schedule) }
+            .tag(Tab.schedule)
+            ComingSoonTab(
+                title: "Tiến trình", systemImage: FitIcon.progress,
+                message: "Biểu đồ vòng eo, cân nặng và % mỡ so với số đo đầu vào sẽ hiện ở đây."
+            )
+            .tabItem { Label("Tiến trình", systemImage: FitIcon.progress) }
+            .tag(Tab.progress)
             SettingsRootView()
                 .tabItem { Label("Cài đặt", systemImage: FitIcon.settings) }
                 .tag(Tab.settings)
@@ -54,10 +63,11 @@ struct RootTabView: View {
 private struct ComingSoonTab: View {
     let title: String
     let systemImage: String
+    let message: String
 
     var body: some View {
         NavigationStack {
-            FitEmptyState(title, systemImage: systemImage, message: "Tính năng này sắp có.")
+            FitEmptyState("Sắp có", systemImage: systemImage, message: message)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .background(FitColor.background)
                 .navigationTitle(title)
