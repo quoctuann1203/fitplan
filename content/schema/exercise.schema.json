@@ -7,7 +7,7 @@
   "additionalProperties": false,
   "required": [
     "id", "name", "reviewed", "pattern", "equipment", "muscles", "measure", "perSide",
-    "summary", "steps", "breathing", "mistakes", "easier", "harder"
+    "summary", "steps", "breathing", "mistakes", "easier", "harder", "video"
   ],
   "properties": {
     "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Trùng tên file, không đổi sau khi phát hành." },
