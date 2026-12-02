@@ -1,7 +1,9 @@
 // Mẫu: thanh tab gốc (4 tab cố định). Các tab chưa làm dùng mẫu A với FitEmptyState.
 import FitData
 import FitDesign
+import FitFeatureOnboarding
 import FitFeatureSettings
+import SwiftData
 import SwiftUI
 
 struct RootTabView: View {
@@ -13,6 +15,18 @@ struct RootTabView: View {
         #endif
         return .today
     }()
+
+    @Query private var profiles: [UserProfile]
+
+    /// Onboarding covers the app until a profile exists. DEBUG launch arguments can force it
+    /// (`-onboardingPreviewStep`) or skip it (`-designGallerySection`).
+    private var needsOnboarding: Bool {
+        #if DEBUG
+            if OnboardingDebugLaunch.step != nil { return true }
+            if DesignGalleryLaunch.section != nil { return false }
+        #endif
+        return profiles.isEmpty
+    }
 
     var body: some View {
         TabView(selection: $tab) {
@@ -30,6 +44,9 @@ struct RootTabView: View {
                 .tag(Tab.settings)
         }
         .tint(FitColor.accent)
+        .fullScreenCover(isPresented: .constant(needsOnboarding)) {
+            OnboardingRootView()
+        }
     }
 }
 
@@ -48,6 +65,9 @@ private struct ComingSoonTab: View {
     }
 }
 
+#Preview("Onboarding (chưa có hồ sơ)") {
+    RootTabView().modelContainer(try! makeContainer(inMemory: true))  // Preview only.
+}
 #Preview("Light") {
     RootTabView().modelContainer(SampleData.makePreviewContainer())
 }

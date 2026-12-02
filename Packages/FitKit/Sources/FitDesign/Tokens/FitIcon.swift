@@ -11,6 +11,12 @@ public enum FitIcon {
     public static let waist = "ruler"
     public static let bodyFat = "percent"
     public static let duration = "clock"
+    public static let bmi = "figure.arms.open"
+    public static let energy = "flame"
+    public static let protein = "fork.knife"
+    public static let goal = "target"
+    public static let health = "heart.text.square"
+    public static let info = "info.circle"
 
     // Status
     public static let completed = "checkmark.circle.fill"
@@ -25,6 +31,7 @@ public enum FitIcon {
     public static let exercisePlaceholder = "photo"
     public static let chevron = "chevron.right"
     public static let close = "xmark"
+    public static let back = "chevron.left"
     public static let increase = "arrowtriangle.up.fill"
     public static let decrease = "arrowtriangle.down.fill"
     public static let unchanged = "equal"

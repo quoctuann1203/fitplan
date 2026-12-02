@@ -23,30 +23,73 @@ public enum SchemaV1: VersionedSchema {
         public var id: UUID
         public var createdAt: Date
         public var sexRaw: String
-        public var ageYears: Int
+        public var birthYear: Int
         public var heightCm: Double
         /// Day 1 of the 12-week program.
         public var programStartDate: Date
+        public var daysPerWeek: Int
+        /// `Calendar` weekday numbers (1 = Sunday … 7 = Saturday), sorted.
+        public var weekdays: [Int]
+        public var sessionMinutes: Int
+        public var reminderHour: Int
+        public var reminderMinute: Int
+        public var equipmentRaw: [String]
+        /// PAR-Q answers in question order; true = "Có".
+        public var parqAnswers: [Bool]
 
         public var sex: Sex {
             get { Sex(rawValue: sexRaw) ?? .male }
             set { sexRaw = newValue.rawValue }
         }
 
+        public var preferences: TrainingPreferences {
+            get {
+                TrainingPreferences(
+                    daysPerWeek: daysPerWeek, weekdays: Set(weekdays),
+                    sessionMinutes: sessionMinutes, reminderHour: reminderHour,
+                    reminderMinute: reminderMinute,
+                    equipment: Set(equipmentRaw.compactMap(Equipment.init(rawValue:))))
+            }
+            set {
+                daysPerWeek = newValue.daysPerWeek
+                weekdays = newValue.weekdays.sorted()
+                sessionMinutes = newValue.sessionMinutes
+                reminderHour = newValue.reminderHour
+                reminderMinute = newValue.reminderMinute
+                equipmentRaw = newValue.equipment.map(\.rawValue).sorted()
+            }
+        }
+
+        /// True if any PAR-Q answer was "Có": the app suggests seeing a doctor first.
+        public var parqNeedsDoctor: Bool { parqAnswers.contains(true) }
+
+        public func ageYears(at date: Date, calendar: Calendar) -> Int {
+            age(birthYear: birthYear, at: date, calendar: calendar)
+        }
+
         public init(
             id: UUID = UUID(),
             createdAt: Date,
             sex: Sex,
-            ageYears: Int,
+            birthYear: Int,
             heightCm: Double,
-            programStartDate: Date
+            programStartDate: Date,
+            preferences: TrainingPreferences,
+            parqAnswers: [Bool]
         ) {
             self.id = id
             self.createdAt = createdAt
             self.sexRaw = sex.rawValue
-            self.ageYears = ageYears
+            self.birthYear = birthYear
             self.heightCm = heightCm
             self.programStartDate = programStartDate
+            self.daysPerWeek = preferences.daysPerWeek
+            self.weekdays = preferences.weekdays.sorted()
+            self.sessionMinutes = preferences.sessionMinutes
+            self.reminderHour = preferences.reminderHour
+            self.reminderMinute = preferences.reminderMinute
+            self.equipmentRaw = preferences.equipment.map(\.rawValue).sorted()
+            self.parqAnswers = parqAnswers
         }
     }
 

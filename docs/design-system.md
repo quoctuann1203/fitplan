@@ -73,10 +73,17 @@ SF Symbols, cỡ theo chữ bên cạnh. Bộ icon cố định:
 | Test thể lực | stopwatch |
 | Nghỉ | pause.circle |
 | Ảnh tiến trình | camera |
+| BMI | figure.arms.open |
+| Năng lượng (BMR, TDEE, calo) | flame |
+| Đạm | fork.knife |
+| Mục tiêu | target |
+| Sức khoẻ (PAR-Q) | heart.text.square |
+| Thông tin, ghi chú | info.circle |
 | Động tác (chung) | figure.mixed.cardio |
 | Chưa có ảnh động tác | photo |
 | Mở chi tiết | chevron.right |
 | Đóng (mẫu E) | xmark |
+| Quay lại bước trước (luồng mẫu E) | chevron.left |
 | Tăng / Giảm / Không đổi | arrowtriangle.up.fill / arrowtriangle.down.fill / equal |
 | Lỗi | exclamationmark.triangle |
 | Design Gallery (DEBUG) | paintpalette |
@@ -91,7 +98,7 @@ Chỉ dùng những component này. Thiếu thì thêm vào `FitDesign` + `Desig
 | `FitScreen` | Khung màn kiểu thẻ: ScrollView, nền `background`, lề `l`, khoảng cách thẻ `m` |
 | `FitCard` | Thẻ nền `surface`, bo `card`, padding `l` |
 | `SectionHeader` | Tiêu đề nhóm + nút phụ tuỳ chọn ("Xem tất cả") |
-| `MetricCard` | Icon + nhãn + giá trị + đơn vị + thay đổi (▲/▼ có màu) |
+| `MetricCard` | Icon + nhãn + giá trị + đơn vị + thay đổi (▲/▼ có màu) + ghi chú tuỳ chọn (phân loại, hoặc cảnh báo có icon) |
 | `MetricGrid` | Lưới 2 cột MetricCard, tự chuyển 1 cột khi chữ lớn |
 | `PrimaryButton` | Nút chính full width, nền accent, chữ trắng, `.borderedProminent` style tuỳ biến |
 | `SecondaryButton` | Viền/tint accent, cùng kích thước PrimaryButton |
@@ -104,6 +111,8 @@ Chỉ dùng những component này. Thiếu thì thêm vào `FitDesign` + `Desig
 | `ExerciseMedia` | Khung ảnh 2 khung luân phiên, tỉ lệ 4:3, bo `card` |
 | `MeasurementField` | Ô nhập số có đơn vị, bàn phím decimalPad, nút Xong |
 | `RPEPicker` | Chọn mức mệt 1–10, mô tả ngắn mỗi mức |
+| `StepProgressBar` | Thanh tiến độ các bước + "Bước x/y" (luồng nhiều bước mẫu E) |
+| `WeekdayPicker` | Chọn thứ tập (T2…CN), khoá khi đủ số ngày |
 | `FitEmptyState` | Bọc `ContentUnavailableView` + 1 nút hành động |
 | `FitErrorState` | Lỗi + nút Thử lại |
 | `ComparisonRow` | Trước → Sau → Chênh lệch (màn Kết quả) |

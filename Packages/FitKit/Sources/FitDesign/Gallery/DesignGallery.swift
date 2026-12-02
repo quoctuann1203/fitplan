@@ -22,6 +22,8 @@
         @State private var showsSheet = false
         @State private var runningEndsAt = Date.now.addingTimeInterval(75)
         @State private var tapCount = 0
+        @State private var weekdaysFull: Set<Int> = [2, 4, 6]
+        @State private var weekdaysPartial: Set<Int> = [3]
 
         private let initialSection: String?
 
@@ -37,7 +39,8 @@
             "metrics2",
             "buttons", "status", "timer", "timerDone", "workout", "workout2", "exerciseRow",
             "media",
-            "media2", "field", "rpe", "states", "statesError", "comparison", "charts", "charts2",
+            "media2", "field", "rpe", "steps", "states", "statesError", "comparison", "charts",
+            "charts2",
         ]
 
         public var body: some View {
@@ -60,6 +63,7 @@
                 timers
                 workout
                 input
+                steps
                 states
                 results
             }
@@ -194,8 +198,10 @@
         @ViewBuilder private var metrics: some View {
             SectionHeader("MetricCard · MetricGrid")
                 .id("metrics")
-            Text("Có dữ liệu: tốt (▼ xanh), xấu (▲ đỏ); không có dữ liệu: —")
-                .font(FitFont.caption).foregroundStyle(FitColor.textSecondary)
+            Text(
+                "Có dữ liệu: tốt (▼ xanh), xấu (▲ đỏ); không có dữ liệu: —; ghi chú thường / cảnh báo"
+            )
+            .font(FitFont.caption).foregroundStyle(FitColor.textSecondary)
             MetricGrid(MetricItem.samples)
             MetricGrid(Array(MetricItem.samples.prefix(3)))
                 .id("metrics2")
@@ -326,6 +332,17 @@
             FitCard { RPEPicker(selection: $rpeSelected) }
         }
 
+        @ViewBuilder private var steps: some View {
+            SectionHeader("StepProgressBar · WeekdayPicker")
+                .id("steps")
+            FitCard {
+                StepProgressBar(current: 1, total: 4)
+                StepProgressBar(current: 3, total: 4)
+            }
+            FitCard { WeekdayPicker(selection: $weekdaysFull, maxCount: 3) }
+            FitCard { WeekdayPicker(selection: $weekdaysPartial, maxCount: 5) }
+        }
+
         @ViewBuilder private var states: some View {
             SectionHeader("FitEmptyState · FitErrorState")
                 .id("states")
@@ -415,13 +432,15 @@
             ("today", FitIcon.today), ("schedule", FitIcon.schedule),
             ("progress", FitIcon.progress),
             ("settings", FitIcon.settings), ("weight", FitIcon.weight), ("waist", FitIcon.waist),
-            ("bodyFat", FitIcon.bodyFat), ("duration", FitIcon.duration),
+            ("bodyFat", FitIcon.bodyFat), ("duration", FitIcon.duration), ("bmi", FitIcon.bmi),
+            ("energy", FitIcon.energy), ("protein", FitIcon.protein), ("goal", FitIcon.goal),
+            ("health", FitIcon.health), ("info", FitIcon.info),
             ("completed", FitIcon.completed), ("missed", FitIcon.missed),
             ("deload", FitIcon.deload),
             ("fitnessTest", FitIcon.fitnessTest), ("rest", FitIcon.rest),
             ("progressPhoto", FitIcon.progressPhoto), ("exercise", FitIcon.exercise),
             ("placeholder", FitIcon.exercisePlaceholder), ("chevron", FitIcon.chevron),
-            ("close", FitIcon.close), ("increase", FitIcon.increase),
+            ("close", FitIcon.close), ("back", FitIcon.back), ("increase", FitIcon.increase),
             ("decrease", FitIcon.decrease),
             ("unchanged", FitIcon.unchanged), ("error", FitIcon.error),
             ("designGallery", FitIcon.designGallery),

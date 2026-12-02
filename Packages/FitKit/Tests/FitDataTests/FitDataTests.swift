@@ -5,7 +5,13 @@ import Testing
 
 @testable import FitData
 
+/// 15 Jan 2027.
 private let day0 = Date(timeIntervalSince1970: 1_800_000_000)
+private let calendar: Calendar = {
+    var calendar = Calendar(identifier: .gregorian)
+    calendar.timeZone = TimeZone(identifier: "Asia/Ho_Chi_Minh")!
+    return calendar
+}()
 private func day(_ n: Int) -> Date { day0.addingTimeInterval(Double(n) * 86_400) }
 
 /// Each test gets a fresh in-memory store. The suite instance keeps the container alive:
@@ -23,7 +29,8 @@ extension InMemoryStore {
 @discardableResult
 private func referenceProfile(_ context: ModelContext) throws -> UserProfile {
     try ProfileRepository(context: context).save(
-        sex: .male, ageYears: 26, heightCm: 168, programStartDate: day0, now: day0)
+        ProfileInput(sex: .male, birthYear: 2000, heightCm: 168), programStartDate: day0,
+        now: day0, calendar: calendar)
 }
 
 @Suite("Schema")
@@ -72,7 +79,7 @@ struct ProfileRepositoryTests: InMemoryStore {
         let other = ModelContext(container)
         let profile = try #require(try ProfileRepository(context: other).current())
         #expect(profile.sex == .male)
-        #expect(profile.ageYears == 26)
+        #expect(profile.birthYear == 2000)
         #expect(profile.heightCm == 168)
         #expect(profile.programStartDate == day0)
     }
@@ -81,21 +88,26 @@ struct ProfileRepositoryTests: InMemoryStore {
         let repo = ProfileRepository(context: context)
         let first = try referenceProfile(context)
         let second = try repo.save(
-            sex: .male, ageYears: 27, heightCm: 169, programStartDate: day(7), now: day(7))
+            ProfileInput(sex: .male, birthYear: 1999, heightCm: 169), programStartDate: day(7),
+            now: day(7), calendar: calendar)
 
         #expect(first.id == second.id)
         #expect(try context.fetchCount(FetchDescriptor<UserProfile>()) == 1)
-        #expect(try repo.current()?.ageYears == 27)
+        #expect(try repo.current()?.birthYear == 1999)
         #expect(try repo.current()?.createdAt == day0)
     }
 
     @Test func saveRejectsInvalidInput() throws {
         let repo = ProfileRepository(context: context)
         #expect(throws: FormulaError.outOfRange(field: "ageYears")) {
-            try repo.save(sex: .male, ageYears: 5, heightCm: 168, programStartDate: day0, now: day0)
+            try repo.save(
+                ProfileInput(sex: .male, birthYear: 2020, heightCm: 168), programStartDate: day0,
+                now: day0, calendar: calendar)
         }
         #expect(throws: FormulaError.notPositive(field: "heightCm")) {
-            try repo.save(sex: .male, ageYears: 26, heightCm: 0, programStartDate: day0, now: day0)
+            try repo.save(
+                ProfileInput(sex: .male, birthYear: 2000, heightCm: 0), programStartDate: day0,
+                now: day0, calendar: calendar)
         }
         #expect(try repo.current() == nil)
     }
@@ -139,7 +151,8 @@ struct MeasurementRepositoryTests: InMemoryStore {
 
     @Test func femaleMeasurementNeedsHip() throws {
         let profile = try ProfileRepository(context: context).save(
-            sex: .female, ageYears: 26, heightCm: 165, programStartDate: day0, now: day0)
+            ProfileInput(sex: .female, birthYear: 2000, heightCm: 165), programStartDate: day0,
+            now: day0, calendar: calendar)
         let repo = MeasurementRepository(context: context)
 
         #expect(throws: FormulaError.missingHip) {
@@ -212,7 +225,7 @@ struct SampleDataTests: InMemoryStore {
     @Test func previewContainerHasReferenceUser() throws {
         let profile = try #require(try ProfileRepository(context: context).current())
         #expect(profile.sex == .male)
-        #expect(profile.ageYears == 26)
+        #expect(profile.birthYear == 2000)
         #expect(profile.heightCm == 168)
 
         let baseline = try #require(
@@ -221,5 +234,54 @@ struct SampleDataTests: InMemoryStore {
         #expect(baseline.waistCm == 84)
         #expect(baseline.neckCm == 37)
         #expect(try MeasurementRepository(context: context).fitnessTests().count == 1)
+    }
+}
+
+@Suite("Profile preferences and PAR-Q")
+@MainActor
+struct ProfilePreferencesTests: InMemoryStore {
+    let container: ModelContainer
+
+    init() throws { container = try makeContainer(inMemory: true) }
+
+    @Test func preferencesAndParqRoundTrip() throws {
+        let prefs = TrainingPreferences(
+            daysPerWeek: 4, weekdays: [2, 3, 5, 7], sessionMinutes: 60, reminderHour: 7,
+            reminderMinute: 15, equipment: [.mat, .dumbbell])
+        var parq = Array(repeating: false, count: 7)
+        parq[3] = true
+        try ProfileRepository(context: context).save(
+            ProfileInput(
+                sex: .male, birthYear: 2000, heightCm: 168, preferences: prefs, parqAnswers: parq),
+            programStartDate: day0, now: day0, calendar: calendar)
+
+        let other = ModelContext(container)
+        let profile = try #require(try ProfileRepository(context: other).current())
+        #expect(profile.preferences == prefs)
+        #expect(profile.weekdays == [2, 3, 5, 7])
+        #expect(profile.parqAnswers == parq)
+        #expect(profile.parqNeedsDoctor)
+        #expect(profile.ageYears(at: day0, calendar: calendar) == 27)
+    }
+
+    @Test func rejectsInvalidPreferences() throws {
+        var prefs = TrainingPreferences.defaults
+        prefs.weekdays = [2, 3]
+        let repo = ProfileRepository(context: context)
+        #expect(throws: FormulaError.outOfRange(field: "weekdays")) {
+            try repo.save(
+                ProfileInput(sex: .male, birthYear: 2000, heightCm: 168, preferences: prefs),
+                programStartDate: day0, now: day0, calendar: calendar)
+        }
+        #expect(try repo.current() == nil)
+    }
+
+    @Test func rejectsWrongParqCount() throws {
+        let repo = ProfileRepository(context: context)
+        #expect(throws: FormulaError.outOfRange(field: "parqAnswers")) {
+            try repo.save(
+                ProfileInput(sex: .male, birthYear: 2000, heightCm: 168, parqAnswers: [false]),
+                programStartDate: day0, now: day0, calendar: calendar)
+        }
     }
 }
