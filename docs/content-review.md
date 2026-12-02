@@ -1,6 +1,6 @@
 # Duyệt nội dung động tác
 
-25 động tác trong `content/exercises/` đều đang `"reviewed": false`, nên **chưa có động tác nào vào app**: `make content` hiện build 0 động tác. Duyệt xong động tác nào thì đổi `"reviewed": true` trong file đó, chạy `make content` và `make test`, rồi commit cả file JSON lẫn `Packages/FitKit/Sources/FitContent/Resources`.
+25 động tác trong `content/exercises/` đều đang `"reviewed": false`, nên **chưa có động tác nào vào app**: `make content` hiện build 0 động tác. Duyệt xong động tác nào thì đổi `"reviewed": true` trong file đó, chạy `make content` và `make test`, rồi commit cả file JSON lẫn `Packages/FitKit/Sources/FitContent/BundledContent`.
 
 Khi duyệt mỗi động tác, xem:
 - **Đúng kỹ thuật và an toàn**: các bước, nhịp thở, lỗi hay gặp và cách sửa.

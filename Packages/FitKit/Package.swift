@@ -22,7 +22,8 @@ let package = Package(
         .target(name: "FitCore"),
         .target(
             name: "FitContent", dependencies: ["FitCore"],
-            resources: [.copy("Resources")]),
+            // Not "Resources": codesign rejects an iOS bundle with a top-level Resources folder.
+            resources: [.copy("BundledContent")]),
         .target(name: "FitData", dependencies: ["FitCore"]),
         .target(name: "FitReminders", dependencies: ["FitCore"]),
         .target(name: "FitDesign"),

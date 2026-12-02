@@ -1,0 +1,243 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fitplan/program.schema.json",
+  "title": "FitPlan program",
+  "description": "Một chương trình nhiều tuần: phases (tuần, hiệp, số lần, nghỉ) × templates (buổi tập) × weeklyLayouts (theo số ngày/tuần). ProgramEngine ghép ba phần thành lịch cụ thể. scripts/validate_content.py kiểm cả ràng buộc chéo: id động tác có thật, tuần liên tục, khởi động/giãn cơ đủ phút.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id", "name", "summary", "weeks", "progression", "sessionLengths", "phases", "schedule",
+    "deload", "test", "templates", "weeklyLayouts"
+  ],
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "range": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["min", "max"],
+      "properties": { "min": { "type": "integer", "minimum": 1 }, "max": { "type": "integer", "minimum": 1 } },
+      "description": "Khoảng đóng [min, max], max ≥ min."
+    },
+    "pick": { "enum": ["min", "max"], "description": "Lấy đầu dưới hay đầu trên của khoảng trong phase." },
+    "exerciseList": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/id" },
+      "description": "id động tác theo thứ tự ưu tiên; chọn cái đầu tiên mà người dùng có đủ dụng cụ."
+    },
+    "routine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["minutes", "items"],
+      "properties": {
+        "minutes": { "type": "integer", "minimum": 1, "description": "Tổng giây của items phải bằng minutes × 60." },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["seconds"],
+            "properties": {
+              "exercise": { "$ref": "#/$defs/id" },
+              "name": { "type": "string", "minLength": 1, "description": "Dùng khi không phải động tác trong thư viện (xoay khớp, giãn cơ, đi bộ)." },
+              "seconds": { "type": "integer", "minimum": 10 },
+              "note": { "type": "string", "minLength": 1 }
+            },
+            "description": "Đúng một trong exercise hoặc name."
+          }
+        }
+      }
+    }
+  },
+  "properties": {
+    "id": { "$ref": "#/$defs/id", "description": "Trùng tên file." },
+    "name": { "type": "string", "minLength": 1 },
+    "summary": { "type": "string", "minLength": 1 },
+    "weeks": { "type": "integer", "minimum": 1 },
+    "progression": {
+      "enum": ["double"],
+      "description": "double: khi mọi hiệp đạt số lần cao nhất, buổi sau tăng tạ hoặc lên biến thể khó hơn và quay về số lần thấp nhất."
+    },
+    "sessionLengths": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["minutes", "mainSets", "accessories", "finisher"],
+        "properties": {
+          "minutes": { "enum": [30, 45, 60], "description": "Khớp TrainingPreferences.allowedSessionMinutes." },
+          "mainSets": { "$ref": "#/$defs/pick" },
+          "accessories": { "type": "boolean", "description": "false: bỏ các slot accessory." },
+          "finisher": { "type": "boolean", "description": "false: bỏ bài kết thúc." }
+        }
+      }
+    },
+    "phases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "fromWeek", "toWeek", "load", "sets", "reps", "holdSeconds", "restSeconds", "finisher"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "name": { "type": "string", "minLength": 1 },
+          "fromWeek": { "type": "integer", "minimum": 1 },
+          "toWeek": { "type": "integer", "minimum": 1 },
+          "load": { "enum": ["bodyweight", "dumbbell"] },
+          "sets": { "$ref": "#/$defs/range" },
+          "reps": { "$ref": "#/$defs/range", "description": "Cho động tác measure = reps." },
+          "holdSeconds": { "$ref": "#/$defs/range", "description": "Cho động tác measure = time." },
+          "restSeconds": { "$ref": "#/$defs/range" },
+          "finisher": {
+            "type": ["object", "null"],
+            "additionalProperties": false,
+            "required": ["name", "minutes", "rounds", "workSeconds", "restSecondsAfterRound", "exercises", "note", "templates"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "minutes": { "$ref": "#/$defs/range" },
+              "rounds": { "$ref": "#/$defs/range" },
+              "workSeconds": { "type": "integer", "minimum": 10 },
+              "restSecondsAfterRound": { "type": "integer", "minimum": 0 },
+              "exercises": { "$ref": "#/$defs/exerciseList" },
+              "note": { "type": "string", "minLength": 1 },
+              "templates": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/id" } }
+            }
+          }
+        }
+      }
+    },
+    "schedule": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["week", "phase", "kind", "test"],
+        "properties": {
+          "week": { "type": "integer", "minimum": 1 },
+          "phase": { "$ref": "#/$defs/id" },
+          "kind": { "enum": ["normal", "deload"] },
+          "test": { "enum": ["checkpoint", "final", null], "description": "Buổi cuối của tuần được thay bằng buổi kiểm tra." }
+        }
+      }
+    },
+    "deload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sets", "reps", "rest", "loadPercent", "finisher", "note"],
+      "properties": {
+        "sets": { "$ref": "#/$defs/pick" },
+        "reps": { "$ref": "#/$defs/pick" },
+        "rest": { "$ref": "#/$defs/pick" },
+        "loadPercent": { "type": "integer", "minimum": 1, "description": "% mức tạ tuần trước." },
+        "finisher": { "type": "boolean" },
+        "note": { "type": "string", "minLength": 1 }
+      }
+    },
+    "test": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["replaces", "items", "restSecondsBetween", "measurements"],
+      "properties": {
+        "replaces": { "enum": ["lastSessionOfWeek"] },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["exercise", "metric", "note"],
+            "properties": {
+              "exercise": { "$ref": "#/$defs/id" },
+              "metric": { "enum": ["maxReps", "repsIn60Seconds", "maxHoldSeconds"] },
+              "note": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "restSecondsBetween": { "type": "integer", "minimum": 0 },
+        "measurements": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["weight", "waist", "neck"] }
+        }
+      }
+    },
+    "templates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "kind", "focus", "warmup", "cooldown"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "name": { "type": "string", "minLength": 1 },
+          "kind": { "enum": ["strength", "cardio"], "description": "strength cần slots, cardio cần cardio." },
+          "focus": { "type": "string", "minLength": 1 },
+          "warmup": { "$ref": "#/$defs/routine" },
+          "cooldown": { "$ref": "#/$defs/routine" },
+          "slots": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "accessory", "options"],
+              "properties": {
+                "id": { "$ref": "#/$defs/id" },
+                "accessory": { "type": "boolean", "description": "Bài phụ: bị bỏ khi sessionLengths tương ứng có accessories = false (buổi 30 phút)." },
+                "options": {
+                  "type": "object",
+                  "additionalProperties": { "$ref": "#/$defs/exerciseList" },
+                  "description": "Khoá là id phase, phải đủ mọi phase."
+                }
+              }
+            }
+          },
+          "cardio": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["heartRatePercentMax", "talkTest", "options"],
+            "properties": {
+              "heartRatePercentMax": { "$ref": "#/$defs/range" },
+              "talkTest": { "type": "string", "minLength": 1 },
+              "options": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["name", "exercises"],
+                  "properties": {
+                    "name": { "type": "string", "minLength": 1 },
+                    "exercises": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/id" } },
+                    "workSeconds": { "type": "integer", "minimum": 10 },
+                    "note": { "type": "string", "minLength": 1 }
+                  }
+                }
+              }
+            },
+            "description": "Thời lượng phần chính = sessionMinutes − warmup − cooldown."
+          }
+        }
+      }
+    },
+    "weeklyLayouts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["daysPerWeek", "templates"],
+        "properties": {
+          "daysPerWeek": { "enum": [3, 4, 5], "description": "Khớp TrainingPreferences.allowedDaysPerWeek." },
+          "templates": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/id" }, "description": "Thứ tự buổi trong tuần, gán lần lượt vào các ngày người dùng chọn." }
+        }
+      }
+    }
+  }
+}

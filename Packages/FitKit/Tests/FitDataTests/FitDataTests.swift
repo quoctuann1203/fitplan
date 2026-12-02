@@ -40,17 +40,23 @@ struct SchemaTests: InMemoryStore {
 
     init() throws { container = try makeContainer(inMemory: true) }
 
-    @Test func migrationPlanHasOnlyV1() {
-        #expect(FitMigrationPlan.schemas.count == 1)
-        #expect(FitMigrationPlan.schemas.first == SchemaV1.self)
-        #expect(FitMigrationPlan.stages.isEmpty)
+    @Test func migrationPlanRunsV1ToV2() {
+        #expect(
+            FitMigrationPlan.schemas.map { ObjectIdentifier($0) } == [
+                ObjectIdentifier(SchemaV1.self), ObjectIdentifier(SchemaV2.self),
+            ])
+        #expect(FitMigrationPlan.stages.count == 1)
         #expect(SchemaV1.versionIdentifier == Schema.Version(1, 0, 0))
+        #expect(SchemaV2.versionIdentifier == Schema.Version(2, 0, 0))
+        #expect(CurrentSchema.self == SchemaV2.self)
     }
 
     @Test func inMemoryContainerStartsEmpty() throws {
         #expect(try context.fetchCount(FetchDescriptor<UserProfile>()) == 0)
         #expect(try context.fetchCount(FetchDescriptor<BodyMeasurement>()) == 0)
         #expect(try context.fetchCount(FetchDescriptor<FitnessTest>()) == 0)
+        #expect(try context.fetchCount(FetchDescriptor<Enrollment>()) == 0)
+        #expect(try context.fetchCount(FetchDescriptor<ScheduledWorkout>()) == 0)
     }
 
     @Test func enumsRoundTripThroughRawStorage() throws {

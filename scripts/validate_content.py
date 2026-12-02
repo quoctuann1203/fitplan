@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Validate content/exercises/*.json against content/schema/exercise.schema.json.
+"""Validate content/exercises/*.json and content/programs/*.json against content/schema/.
 
-Stdlib only (no jsonschema): implements the subset of JSON Schema the exercise schema uses,
-plus cross-file rules (id = file name, easier/harder exist, video is a valid YouTube link, style rules from docs/design-system.md §6). Exit code 1 on any error.
+Stdlib only (no jsonschema): implements the subset of JSON Schema the schemas use,
+plus cross-file rules (id = file name, easier/harder exist, video is a valid YouTube link, style rules from docs/design-system.md §6;
+programs only reference existing exercises, weeks and phases line up). Exit code 1 on any error.
 """
 
 import json
@@ -12,7 +13,29 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
-SCHEMA = json.loads((CONTENT / "schema" / "exercise.schema.json").read_text())
+
+
+def load_schema(name):
+    """Load a schema and inline local "$ref": "#/$defs/<name>" references."""
+    root = json.loads((CONTENT / "schema" / name).read_text())
+    defs = root.get("$defs", {})
+
+    def resolve(node):
+        if isinstance(node, dict):
+            if "$ref" in node:
+                ref = node["$ref"].removeprefix("#/$defs/")
+                merged = {**defs[ref], **{k: v for k, v in node.items() if k != "$ref"}}
+                return resolve(merged)
+            return {k: resolve(v) for k, v in node.items() if k != "$defs"}
+        if isinstance(node, list):
+            return [resolve(v) for v in node]
+        return node
+
+    return resolve(root)
+
+
+SCHEMA = load_schema("exercise.schema.json")
+PROGRAM_SCHEMA = load_schema("program.schema.json")
 
 
 def check(value, schema, path, errors):
@@ -57,9 +80,13 @@ def check(value, schema, path, errors):
         for key in schema.get("required", []):
             if key not in value:
                 errors.append(f"{path}: missing '{key}'")
-        if schema.get("additionalProperties") is False:
+        extra = schema.get("additionalProperties")
+        if extra is False:
             for key in value.keys() - props.keys():
                 errors.append(f"{path}: unknown key '{key}'")
+        elif isinstance(extra, dict):
+            for key in sorted(value.keys() - props.keys()):
+                check(value[key], extra, f"{path}.{key}", errors)
         for key, sub in props.items():
             if key in value:
                 check(value[key], sub, f"{path}.{key}", errors)
@@ -142,13 +169,175 @@ def validate(exercises):
     return errors
 
 
+def load_programs():
+    return {p: json.loads(p.read_text()) for p in sorted((CONTENT / "programs").glob("*.json"))}
+
+
+def program_exercise_ids(program):
+    """Every exercise id a program references, in any field."""
+    ids = set()
+    for ph in program["phases"]:
+        if ph.get("finisher"):
+            ids.update(ph["finisher"]["exercises"])
+    ids.update(item["exercise"] for item in program["test"]["items"])
+    for t in program["templates"]:
+        for routine in (t["warmup"], t["cooldown"]):
+            ids.update(item["exercise"] for item in routine["items"] if "exercise" in item)
+        for slot in t.get("slots", []):
+            for options in slot["options"].values():
+                ids.update(options)
+        for option in t.get("cardio", {}).get("options", []):
+            ids.update(option["exercises"])
+    return ids
+
+
+def program_text(program):
+    texts = [program["name"], program["summary"], program["deload"]["note"]]
+    texts += [ph["name"] for ph in program["phases"]]
+    texts += [t for ph in program["phases"] if ph["finisher"] for t in (ph["finisher"]["name"], ph["finisher"]["note"])]
+    texts += [item["note"] for item in program["test"]["items"]]
+    for t in program["templates"]:
+        texts += [t["name"], t["focus"]]
+        for routine in (t["warmup"], t["cooldown"]):
+            texts += [item.get(k) for item in routine["items"] for k in ("name", "note") if item.get(k)]
+        if "cardio" in t:
+            texts.append(t["cardio"]["talkTest"])
+            texts += [o.get(k) for o in t["cardio"]["options"] for k in ("name", "note") if o.get(k)]
+    return texts
+
+
+def program_errors(program, exercises_by_id, rel):
+    errors = []
+    if program["id"] != rel.stem:
+        errors.append(f"{rel}: id '{program['id']}' must equal file name")
+
+    for ex_id in sorted(program_exercise_ids(program) - exercises_by_id.keys()):
+        errors.append(f"{rel}: unknown exercise '{ex_id}'")
+
+    def check_range(r, where):
+        if r["max"] < r["min"]:
+            errors.append(f"{rel}: {where} max < min")
+
+    weeks = program["weeks"]
+    phases = program["phases"]
+    phase_ids = [ph["id"] for ph in phases]
+    if len(set(phase_ids)) != len(phase_ids):
+        errors.append(f"{rel}: duplicate phase id")
+    expected_from = 1
+    for ph in phases:
+        for key in ("sets", "reps", "holdSeconds", "restSeconds"):
+            check_range(ph[key], f"phase {ph['id']}.{key}")
+        if ph["fromWeek"] != expected_from or ph["toWeek"] < ph["fromWeek"]:
+            errors.append(f"{rel}: phase {ph['id']} weeks must follow on from week {expected_from}")
+        expected_from = ph["toWeek"] + 1
+        fin = ph["finisher"]
+        if fin:
+            check_range(fin["minutes"], f"phase {ph['id']}.finisher.minutes")
+            check_range(fin["rounds"], f"phase {ph['id']}.finisher.rounds")
+            per_round = fin["workSeconds"] * len(fin["exercises"]) + fin["restSecondsAfterRound"]
+            for bound in ("min", "max"):
+                if fin["rounds"][bound] * per_round != fin["minutes"][bound] * 60:
+                    errors.append(f"{rel}: phase {ph['id']} finisher rounds.{bound} does not add up to minutes.{bound}")
+    if expected_from - 1 != weeks:
+        errors.append(f"{rel}: phases cover {expected_from - 1} weeks, program has {weeks}")
+
+    schedule = program["schedule"]
+    if [w["week"] for w in schedule] != list(range(1, weeks + 1)):
+        errors.append(f"{rel}: schedule must list weeks 1…{weeks} in order")
+    by_id = {ph["id"]: ph for ph in phases}
+    for w in schedule:
+        ph = by_id.get(w["phase"])
+        if ph is None:
+            errors.append(f"{rel}: week {w['week']} has unknown phase '{w['phase']}'")
+        elif not ph["fromWeek"] <= w["week"] <= ph["toWeek"]:
+            errors.append(f"{rel}: week {w['week']} is outside phase {ph['id']}")
+
+    minutes = [s["minutes"] for s in program["sessionLengths"]]
+    if sorted(minutes) != [30, 45, 60]:
+        errors.append(f"{rel}: sessionLengths must cover 30, 45 and 60 minutes once each")
+
+    templates = {t["id"]: t for t in program["templates"]}
+    if len(templates) != len(program["templates"]):
+        errors.append(f"{rel}: duplicate template id")
+    for ph in phases:
+        for t_id in (ph["finisher"] or {}).get("templates", []):
+            if templates.get(t_id, {}).get("kind") != "strength":
+                errors.append(f"{rel}: finisher of {ph['id']} targets '{t_id}', not a strength template")
+    for t in program["templates"]:
+        where = f"{rel}: template {t['id']}"
+        for part in ("warmup", "cooldown"):
+            routine = t[part]
+            total = sum(item["seconds"] for item in routine["items"])
+            if total != routine["minutes"] * 60:
+                errors.append(f"{where}: {part} items add up to {total}s, not {routine['minutes']} minutes")
+            for item in routine["items"]:
+                if ("exercise" in item) == ("name" in item):
+                    errors.append(f"{where}: {part} item needs exactly one of exercise or name")
+        if t["kind"] == "strength":
+            if "slots" not in t or "cardio" in t:
+                errors.append(f"{where}: strength template needs slots and no cardio")
+                continue
+            if not any(not s["accessory"] for s in t["slots"]):
+                errors.append(f"{where}: needs at least one non-accessory slot for 30-minute sessions")
+            seen = set()
+            for slot in t["slots"]:
+                if slot["id"] in seen:
+                    errors.append(f"{where}: duplicate slot '{slot['id']}'")
+                seen.add(slot["id"])
+                if set(slot["options"]) != set(phase_ids):
+                    errors.append(f"{where}: slot {slot['id']} options must have exactly the phases {phase_ids}")
+                for ph_id, options in slot["options"].items():
+                    load = by_id.get(ph_id, {}).get("load")
+                    for ex_id in options:
+                        ex = exercises_by_id.get(ex_id)
+                        if load == "bodyweight" and ex and "dumbbell" in ex["equipment"]:
+                            errors.append(f"{where}: slot {slot['id']} uses '{ex_id}' in bodyweight phase {ph_id}")
+        else:
+            if "cardio" not in t or "slots" in t:
+                errors.append(f"{where}: cardio template needs cardio and no slots")
+                continue
+            check_range(t["cardio"]["heartRatePercentMax"], f"template {t['id']}.heartRatePercentMax")
+
+    layouts = program["weeklyLayouts"]
+    if sorted(layout["daysPerWeek"] for layout in layouts) != [3, 4, 5]:
+        errors.append(f"{rel}: weeklyLayouts must cover 3, 4 and 5 days once each")
+    for layout in layouts:
+        if len(layout["templates"]) != layout["daysPerWeek"]:
+            errors.append(f"{rel}: layout for {layout['daysPerWeek']} days lists {len(layout['templates'])} sessions")
+        for t_id in layout["templates"]:
+            if t_id not in templates:
+                errors.append(f"{rel}: layout for {layout['daysPerWeek']} days uses unknown template '{t_id}'")
+    used = {t_id for layout in layouts for t_id in layout["templates"]}
+    for t_id in sorted(templates.keys() - used):
+        errors.append(f"{rel}: template '{t_id}' is not used by any weekly layout")
+
+    for text in program_text(program):
+        if "!" in text:
+            errors.append(f"{rel}: no '!' allowed: {text}")
+    return errors
+
+
+def validate_programs(programs, exercises):
+    errors = []
+    exercises_by_id = {ex.get("id"): ex for ex in exercises.values()}
+    for path, program in programs.items():
+        rel = path.relative_to(ROOT)
+        before = len(errors)
+        check(program, PROGRAM_SCHEMA, str(rel), errors)
+        if len(errors) > before:
+            continue
+        errors += program_errors(program, exercises_by_id, rel)
+    return errors
+
+
 def main():
     exercises = load_exercises()
-    errors = validate(exercises)
+    programs = load_programs()
+    errors = validate(exercises) + validate_programs(programs, exercises)
     for e in errors:
         print("error:", e, file=sys.stderr)
     reviewed = sum(ex.get("reviewed") is True for ex in exercises.values())
-    print(f"{len(exercises)} exercises, {reviewed} reviewed, {len(errors)} errors")
+    print(f"{len(exercises)} exercises, {reviewed} reviewed, {len(programs)} programs, {len(errors)} errors")
     sys.exit(1 if errors else 0)
 
 

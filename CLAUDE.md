@@ -16,7 +16,7 @@ Tài liệu nghiệp vụ và kế hoạch kỹ thuật đầy đủ nằm trong
 App/                     # target Xcode mỏng: FitPlanApp, AppContainer (DI), RootTabView
 Packages/FitKit/         # 1 Package.swift, nhiều target
   Sources/FitCore        # chỉ Foundation: công thức, ProgramEngine, ProgressionRules, PlayerState, ReminderPlanner
-  Sources/FitContent     # nạp JSON từ Resources (copy từ content/build, KHÔNG sửa tay)
+  Sources/FitContent     # nạp JSON từ BundledContent (copy từ content/build, KHÔNG sửa tay)
   Sources/FitData        # @Model, schema, migration, repository
   Sources/FitReminders   # NotificationScheduler, BGAppRefreshTask
   Sources/FitDesign      # màu, font, component dùng chung
@@ -44,7 +44,7 @@ scripts/                 # generate_exercise.py, validate_content.py, build_cont
 
 ## Lệnh
 - `make test`   → `cd Packages/FitKit && swift test`
-- `make content` → validate + build nội dung vào FitContent/Resources
+- `make content` → validate + build nội dung vào FitContent/BundledContent
 - `make check`  → format + test (chạy trước mỗi commit)
 - Build app: `xcodebuild -scheme FitPlan -destination 'platform=iOS Simulator,name=iPhone 16,OS=18.6' build`
 

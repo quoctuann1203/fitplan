@@ -1,3 +1,4 @@
+import FitCore
 import Foundation
 import Testing
 
@@ -116,6 +117,52 @@ private func fixture(
     let ids = try sourceExercises().compactMap { $0.video.youTubeVideo?.id }
     #expect(ids.count == 25)
     #expect(Set(ids).count == ids.count)
+}
+
+@Test func bundledProgramsUseOnlyBundledExercises() throws {
+    let exercises = try ExerciseCatalog.bundled()
+    for program in try ProgramCatalog.bundled().programs {
+        for id in program.exerciseIDs {
+            #expect(exercises.exercise(id: id) != nil, "\(program.id) → \(id)")
+        }
+    }
+}
+
+@Test func sourceProgramsReferenceExistingExercises() throws {
+    let ids = Set(try sourceExercises().map(\.id))
+    let directory = contentDirectory.appendingPathComponent("programs")
+    let files = try FileManager.default.contentsOfDirectory(
+        at: directory, includingPropertiesForKeys: nil
+    )
+    .filter { $0.pathExtension == "json" }
+    #expect(!files.isEmpty)
+    for file in files {
+        let program = try JSONDecoder().decode(ProgramDefinition.self, from: Data(contentsOf: file))
+        #expect(program.id == file.deletingPathExtension().lastPathComponent)
+        #expect(program.exerciseIDs.isSubset(of: ids), "\(program.id)")
+    }
+}
+
+@Test func canDoChecksCatalogAndEquipment() throws {
+    let json = """
+        {"formatVersion": 1, "exercises": [
+          {"id": "goblet-squat", "name": "Goblet Squat", "reviewed": true, "pattern": "squat",
+           "equipment": ["dumbbell"], "muscles": ["Đùi"], "measure": "reps", "perSide": false,
+           "summary": "s", "steps": ["a", "b", "c"], "breathing": "b",
+           "mistakes": [{"mistake": "x", "fix": "y"}, {"mistake": "z", "fix": "w"}],
+           "easier": null, "harder": null, "video": {"youtube": "OmPAYXdeRAo", "credit": "c"}},
+          {"id": "inverted-table-row", "name": "Row", "reviewed": true, "pattern": "pull",
+           "equipment": ["table"], "muscles": ["Lưng"], "measure": "reps", "perSide": false,
+           "summary": "s", "steps": ["a", "b", "c"], "breathing": "b",
+           "mistakes": [{"mistake": "x", "fix": "y"}, {"mistake": "z", "fix": "w"}],
+           "easier": null, "harder": null, "video": {"youtube": "IODxDxX7oi4", "credit": "c"}}
+        ]}
+        """
+    let catalog = try ExerciseCatalog(data: Data(json.utf8))
+    #expect(catalog.canDo("goblet-squat", with: [.mat, .dumbbell]))
+    #expect(!catalog.canDo("goblet-squat", with: [.mat]))
+    #expect(catalog.canDo("inverted-table-row", with: []), "furniture needs nothing")
+    #expect(!catalog.canDo("push-up", with: [.dumbbell]), "not in catalog")
 }
 
 @Test(arguments: ["easier", "harder"])
