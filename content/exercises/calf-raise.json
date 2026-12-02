@@ -36,5 +36,9 @@
   "media": {
     "start": "calf-raise_start.png",
     "end": "calf-raise_end.png"
+  },
+  "video": {
+    "youtube": "https://youtu.be/Wh8EXjjr6JU",
+    "credit": "Horton Barbell"
   }
 }

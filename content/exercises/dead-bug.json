@@ -36,5 +36,9 @@
   "media": {
     "start": "dead-bug_start.png",
     "end": "dead-bug_end.png"
+  },
+  "video": {
+    "youtube": "https://youtu.be/TyqJaYqDvaE",
+    "credit": "LLL Exercise Library"
   }
 }

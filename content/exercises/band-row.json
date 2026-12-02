@@ -40,5 +40,9 @@
   "media": {
     "start": "band-row_start.png",
     "end": "band-row_end.png"
+  },
+  "video": {
+    "youtube": "https://youtu.be/pnIhONUd1iU",
+    "credit": "aifitmate"
   }
 }

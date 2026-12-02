@@ -39,5 +39,9 @@
   "media": {
     "start": "push-up_start.png",
     "end": "push-up_end.png"
+  },
+  "video": {
+    "youtube": "https://youtu.be/IODxDxX7oi4",
+    "credit": "Calisthenicmovement"
   }
 }

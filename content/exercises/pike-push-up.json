@@ -37,5 +37,9 @@
   "media": {
     "start": "pike-push-up_start.png",
     "end": "pike-push-up_end.png"
+  },
+  "video": {
+    "youtube": "https://youtu.be/XckEEwa1BPI",
+    "credit": "NASM"
   }
 }

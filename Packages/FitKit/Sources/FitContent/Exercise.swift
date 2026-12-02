@@ -1,3 +1,4 @@
+import FitCore
 import Foundation
 
 /// One exercise as authored in `content/exercises/<id>.json` (see `content/schema`).
@@ -28,6 +29,27 @@ public struct Exercise: Codable, Hashable, Identifiable, Sendable {
         public let end: String
     }
 
+    /// A YouTube demo (`content/schema`: `video`). The link is checked by the validator;
+    /// use `youTubeVideo` to get the parsed id and clip.
+    public struct Video: Codable, Hashable, Sendable {
+        /// YouTube link or bare 11-character id, as authored.
+        public let youtube: String
+        /// Start second; overrides `?t=` in the link.
+        public let start: Int?
+        /// Stop second.
+        public let end: Int?
+        /// Channel name, shown under the player.
+        public let credit: String
+
+        /// Parsed video, clipped to `start`…`end`; nil if the link is not a valid YouTube link.
+        public var youTubeVideo: YouTubeVideo? {
+            guard let parsed = YouTubeVideo(link: youtube) else { return nil }
+            return YouTubeVideo(
+                id: parsed.id, startSeconds: start ?? parsed.startSeconds,
+                endSeconds: end ?? parsed.endSeconds)
+        }
+    }
+
     public let id: String
     /// English name, shown as-is.
     public let name: String
@@ -47,4 +69,6 @@ public struct Exercise: Codable, Hashable, Identifiable, Sendable {
     public let easier: String?
     public let harder: String?
     public let media: Media
+    /// Demo video; nil until one is chosen and reviewed.
+    public let video: Video?
 }

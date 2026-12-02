@@ -38,5 +38,9 @@
   "media": {
     "start": "bird-dog_start.png",
     "end": "bird-dog_end.png"
+  },
+  "video": {
+    "youtube": "https://youtu.be/QABW99qPiNM",
+    "credit": "Muscle & Motion"
   }
 }

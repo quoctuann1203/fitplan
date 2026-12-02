@@ -36,5 +36,9 @@
   "media": {
     "start": "plank_start.png",
     "end": "plank_end.png"
+  },
+  "video": {
+    "youtube": "https://youtu.be/q4rDeHYMcIg",
+    "credit": "PureGym"
   }
 }

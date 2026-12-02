@@ -40,5 +40,9 @@
   "media": {
     "start": "inverted-table-row_start.png",
     "end": "inverted-table-row_end.png"
+  },
+  "video": {
+    "youtube": "https://youtu.be/4mgx5wCw49M",
+    "credit": "Reiver Performance"
   }
 }

@@ -41,5 +41,9 @@
   "media": {
     "start": "one-arm-dumbbell-row_start.png",
     "end": "one-arm-dumbbell-row_end.png"
+  },
+  "video": {
+    "youtube": "https://youtu.be/2AUbzsDCgaQ",
+    "credit": "Horton Barbell"
   }
 }

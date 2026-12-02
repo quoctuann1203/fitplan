@@ -40,5 +40,9 @@
   "media": {
     "start": "incline-push-up_start.png",
     "end": "incline-push-up_end.png"
+  },
+  "video": {
+    "youtube": "https://youtu.be/yAbg3_pJKvw",
+    "credit": "PureGym"
   }
 }

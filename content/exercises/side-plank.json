@@ -37,5 +37,9 @@
   "media": {
     "start": "side-plank_start.png",
     "end": "side-plank_end.png"
+  },
+  "video": {
+    "youtube": "https://youtu.be/ZpBJIRLGEgg",
+    "credit": "NASM"
   }
 }

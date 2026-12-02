@@ -37,5 +37,9 @@
   "media": {
     "start": "reverse-lunge_start.png",
     "end": "reverse-lunge_end.png"
+  },
+  "video": {
+    "youtube": "https://youtu.be/xrPteyQLGAo",
+    "credit": "PureGym"
   }
 }

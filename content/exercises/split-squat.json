@@ -37,5 +37,9 @@
   "media": {
     "start": "split-squat_start.png",
     "end": "split-squat_end.png"
+  },
+  "video": {
+    "youtube": "https://youtu.be/qtblVwEz2a8",
+    "credit": "Travis Tarrant"
   }
 }
